@@ -2696,14 +2696,13 @@ addEventListener('pagehide', cerrarTramo);
    Se abre solo una vez por versión; después se puede tocar a Alejandro para volver a verlas.
    ============================================================ */
 const NOVEDADES = {
-  version: '2026-11-30',
+  version: '2026-11-30b',
   mensajes: [
     '¡Mamá! Papá llenó tu rincón de cosas nuevas. Te las cuento rapidito. 🦀',
-    '📚 «Ábreme cuando» ahora es una repisa de libritos mágicos. Cada uno tiene su portada con dragones, varias hojas para leer y una nueva: «Ábreme cuando me extrañes» 🌙',
-    '🔖 Los libritos sin leer vienen sellados con lacre. Al abrirlos salta el sello, y pasas las hojas tocando la esquinita doblada o deslizando el dedo.',
+    '📚 «Ábreme cuando» ahora es una repisa de libritos mágicos, cada uno con su portada de dragones y varias hojas para leer. ¡Hay uno nuevo: «Ábreme cuando me extrañes»! 🌙',
     '🎟️ Dentro hay vales para canjear con papá: fotos, citas, tardes tranquilas… ¡Búscalos al final de los libritos!',
-    '⚽ Y en «Ábreme cuando estés orgullosa de ti» hay una celebración muy especial. ¡SIUUU! 😆',
-    '🔄 Si algo no te aparece, recarga la página (desliza hacia abajo o toca ↻).',
+    '⚽ Y en «Ábreme cuando estés orgullosa de ti» hay una celebración muy especial con alguien famoso. ¡SIUUU! 😆',
+    '✨ Desde ahora, cuando papá agregue algo nuevo, tu rincón te avisa y se actualiza solito. ¡Ya no tienes que recargar!',
     '¡Eso es todo! Si quieres mi secreto, mantenme presionado. 🤫'
   ]
 };
