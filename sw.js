@@ -1,8 +1,9 @@
-const CACHE_NAME = 'dallana-v4.17';
+const CACHE_NAME = 'dallana-v4.18';
 // Solo lo básico para abrir sin internet. Lo demás (fotos, GIF de recuerdos, stickers) se guarda
 // en la caché cuando ella lo ve, así cada actualización no vuelve a bajar varios MB por adelantado.
+// Ojo: no incluir './' — en GitHub Pages la carpeta no tiene index.html y responde 404, y eso
+// hacía fallar toda la instalación (sin modo sin conexión en la página publicada).
 const ASSETS_TO_CACHE = [
-  './',
   './Dallana.html',
   './Dallana.css?v=10.8',
   './Dallana.js?v=3.94',
@@ -22,7 +23,8 @@ const ASSETS_TO_CACHE = [
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS_TO_CACHE))
+    // de a uno: si algún archivo falla, los demás igual quedan guardados y la instalación no se cae
+    caches.open(CACHE_NAME).then(cache => Promise.allSettled(ASSETS_TO_CACHE.map(url => cache.add(url))))
   );
   self.skipWaiting();
 });
