@@ -1,12 +1,12 @@
-const CACHE_NAME = 'dallana-v4.19';
+const CACHE_NAME = 'dallana-v4.20';
 // Solo lo básico para abrir sin internet. Lo demás (fotos, GIF de recuerdos, stickers) se guarda
 // en la caché cuando ella lo ve, así cada actualización no vuelve a bajar varios MB por adelantado.
 // Ojo: no incluir './' — en GitHub Pages la carpeta no tiene index.html y responde 404, y eso
 // hacía fallar toda la instalación (sin modo sin conexión en la página publicada).
 const ASSETS_TO_CACHE = [
   './Dallana.html',
-  './Dallana.css?v=10.9',
-  './Dallana.js?v=3.95',
+  './Dallana.css?v=11.0',
+  './Dallana.js?v=3.96',
   './manifest.json',
   './assets/icons/icon-192.png',
   './assets/pixel/alejandro.png?v=5',
@@ -48,6 +48,8 @@ self.addEventListener('fetch', event => {
   // La música va directo a la red (y al caché normal del navegador): así funcionan las peticiones
   // por partes (Range) que usa el iPhone para reproducir y adelantar, y no se descargan 33 MB de una vez.
   if (request.headers.has('range') || url.pathname.includes('/assets/musica/')) return;
+  // la revisión de «¿hay versión nueva?» va siempre a la red y no se guarda (si no, llenaría la caché)
+  if (url.searchParams.has('comprobar')) return;
   event.respondWith(
     fetch(request).then(response => {
       if (mismoOrigen && response.ok && !url.pathname.includes('/api/')) {

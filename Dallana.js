@@ -1910,6 +1910,7 @@ async function cargarCarta() {
 /* ============================================================
    ENVELOPE / RANDOM / DAILY / FAVORITE
    ============================================================ */
+let portadaAutomatica = false;
 const openEnvelopeBtn = $('openEnvelope');
 if (openEnvelopeBtn) openEnvelopeBtn.onclick = () => {
   const cover = $('welcome');
@@ -1917,8 +1918,11 @@ if (openEnvelopeBtn) openEnvelopeBtn.onclick = () => {
   if (cover && cover.classList.contains('opening')) return;
   const rectSobre = (env || openEnvelopeBtn).getBoundingClientRect();
   if (cover) cover.classList.add('opening');
-  notificar('abrió el sobre de la portada', 'envelope_with_arrow');
-  const lento = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // tras una recarga por actualización la portada se abre sola, sin animación ni aviso
+  const automatica = portadaAutomatica; portadaAutomatica = false;
+  if (!automatica) notificar('abrió el sobre de la portada', 'envelope_with_arrow');
+  if (automatica && cover) { cover.style.transition = 'none'; cover.style.display = 'none'; }
+  const lento = !automatica && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (lento) {
     vibrar();
     chispasCorazon(document.querySelector('.sobre-sello'));
@@ -5004,6 +5008,84 @@ async function recuperarDesdeEnlace() {
     alert('Ese enlace de respaldo no se pudo leer. Pídele a papá el último que le llegó.');
   }
 }
+
+
+/* ============================================================
+   AVISO DE ACTUALIZACIÓN
+   Revisa si se publicó una versión nueva (compara la versión de Dallana.js de la página publicada con la cargada):
+   al entrar, cada 5 minutos con la página a la vista y cada vez que ella vuelve a la pestaña.
+   - Si estaba en otra app: al volver, la página se recarga sola (antes de que alcance a usarla).
+   - Si la está usando: aparece «Hay cosas nuevas en tu rincón ✨ · Toca para verlas» y se recarga sola a los pocos segundos,
+     salvo que esté ocupada (librito, carta o juego abiertos, o escribiendo): ahí el aviso espera a que toque.
+   Al recargar vuelve al mismo lugar de la página.
+   ============================================================ */
+(() => {
+  const versionDe = txt => (String(txt).match(/Dallana\.js\?v=([\d.]+)/) || [])[1] || '';
+  const actual = versionDe(document.querySelector('script[src*="Dallana.js"]')?.getAttribute('src'));
+  if (!actual) return;
+  let nueva = '', recargarAlVolver = false, aviso = null, cuenta = 0, revisando = false;
+
+  // después de una recarga por actualización: sin portada (ya la había abierto) y en el mismo lugar de la página
+  try {
+    if (sessionStorage.getItem('dallanaSaltarPortada')) {
+      sessionStorage.removeItem('dallanaSaltarPortada');
+      if ($('welcome') && openEnvelopeBtn) { portadaAutomatica = true; openEnvelopeBtn.click(); }
+    }
+  } catch {}
+  try {
+    const y = Number(sessionStorage.getItem('dallanaScrollAntes'));
+    if (y) { sessionStorage.removeItem('dallanaScrollAntes'); addEventListener('load', () => setTimeout(() => scrollTo({ top: y, behavior: 'instant' }), 700), { once: true }); }
+  } catch {}
+
+  const ocupada = () => Boolean(document.querySelector('dialog[open]') || $('welcome') && !$('welcome').classList.contains('closed')
+    || ['TEXTAREA', 'INPUT'].includes(document.activeElement?.tagName));
+  function recargar() {
+    try { sessionStorage.setItem('dallanaScrollAntes', String(Math.round(scrollY))); sessionStorage.setItem('dallanaSaltarPortada', '1'); } catch {}
+    location.reload();
+  }
+  function mostrarAviso() {
+    if (aviso) return;
+    aviso = document.createElement('button');
+    aviso.type = 'button';
+    aviso.className = 'aviso-novedad';
+    aviso.innerHTML = '<span class="aviso-novedad-brillo" aria-hidden="true">✨</span><span><strong>Hay cosas nuevas en tu rincón</strong><small>Toca para verlas</small></span>';
+    aviso.onclick = recargar;
+    document.body.append(aviso);
+    // si no está ocupada, se actualiza sola a los pocos segundos
+    clearInterval(cuenta);
+    let s = 8;
+    cuenta = setInterval(() => {
+      if (document.visibilityState !== 'visible' || ocupada()) { s = 8; return; }
+      if (--s <= 0) { clearInterval(cuenta); recargar(); }
+    }, 1000);
+  }
+  async function revisar() {
+    if (revisando || nueva) return;
+    revisando = true;
+    try {
+      const r = await fetch(`Dallana.html?comprobar=${Date.now()}`, { cache: 'no-store' });
+      if (r.ok) {
+        const v = versionDe(await r.text());
+        if (v && v !== actual) {
+          nueva = v;
+          if (document.visibilityState === 'hidden') recargarAlVolver = true;
+          else mostrarAviso();
+        }
+      }
+    } catch {}
+    revisando = false;
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    if (recargarAlVolver && !ocupada()) { recargar(); return; }
+    if (recargarAlVolver) { recargarAlVolver = false; mostrarAviso(); return; }
+    revisar();
+  });
+  // con la página en segundo plano, si ya se sabe que hay versión nueva, al volver se recarga
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && nueva && !aviso) recargarAlVolver = true; });
+  setTimeout(revisar, 20000);
+  setInterval(() => { if (document.visibilityState === 'visible') revisar(); }, 5 * 60000);
+})();
 
 /* ============================================================
    PANTALLA DE CARGA: los corazones se llenan según lo que va cargando

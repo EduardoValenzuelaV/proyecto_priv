@@ -1897,3 +1897,15 @@ dialog.libro-dialog::backdrop{background:radial-gradient(circle at 50% 40%,rgba(
 .lh-texto::first-letter{font-size:2.9em;line-height:.8;margin:.06em .12em 0 0}
 .lh-lista li{font:400 19px/1.45 var(--letra-carta);color:#3b2b2a}
 @media (max-width:599px){.lh-texto{font-size:17.5px;line-height:1.55}.lh-lista li{font-size:17.5px}}
+
+/* ---------- aviso de actualización ---------- */
+.aviso-novedad{position:fixed;z-index:10050;left:0;right:0;margin:0 auto;width:max-content;top:calc(12px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);
+  padding:10px 18px 10px 12px;border:2px solid var(--vino);border-radius:999px;background:#fffaf2;color:var(--tinta);text-align:left;cursor:pointer;
+  box-shadow:3px 3px 0 var(--vino),0 10px 24px rgba(60,20,30,.25);animation:aviso-baja .55s cubic-bezier(.2,1.4,.4,1) both,aviso-late 2.2s ease-in-out .6s infinite}
+.aviso-novedad strong{display:block;color:var(--vino);font:600 15px/1.15 var(--serif)}
+.aviso-novedad small{display:block;color:var(--tinta-suave);font:500 12px/1.2 var(--sans)}
+.aviso-novedad-brillo{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;background:var(--rosado);font-size:18px}
+.aviso-novedad:focus-visible{outline:3px solid var(--vino);outline-offset:3px}
+@keyframes aviso-baja{from{opacity:0;translate:0 -30px}to{opacity:1;translate:0 0}}
+@keyframes aviso-late{0%,100%{scale:1}50%{scale:1.03}}
+@media (prefers-reduced-motion:reduce){.aviso-novedad{animation:none}}
