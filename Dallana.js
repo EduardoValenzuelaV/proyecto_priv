@@ -8,8 +8,11 @@ const FECHA_INICIO = '2026-10-17';
 const URL_RINCON = '';
 // Aviso de visitas por ntfy.sh: suscríbete a este tema en la app ntfy. Vacío = sin aviso.
 const NTFY_TEMA = 'dallana-aviso-0232a591a0';
+// Respaldo diario del progreso de Dallana (Eduardo se suscribe a este tema en la app ntfy). Vacío = sin respaldo.
+const NTFY_RESPALDO = 'dallana-respaldo-76a4c45d94';
 
 /* Versión corta anterior de la carta (conservada como referencia local).
+// Versión corta de la carta del primer mes (hoy no se muestra; se guarda para no perder el texto).
 const CARTA_LOCAL_CORTA = `Para mi Dallana 💙
 
 Nuestro primer mes
@@ -670,18 +673,6 @@ function svgHoja(x, y, largo, giro) {
 function svgRamillete(x, y, flores, hojas) {
   return hojas.map(([dx, dy, l, g]) => svgHoja(x + dx, y + dy, l, g)).join('') + flores.map(([dx, dy, r, t, g]) => svgFlor(x + dx, y + dy, r, t, g)).join('');
 }
-/* dragoncito mirando a la derecha, en un cuadro de ~95×58 */
-function svgDragon(relleno, borde, ala2, transform) {
-  return `<g transform="${transform}" stroke="${borde}" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">`
-    + `<path d="M52 30 C58 14 70 5 86 2 C79 10 77 17 78 25 C72 22 66 25 62 30 Z" fill="${ala2}"/>`
-    + `<path d="M28 42 C18 44 12 54 2 55 C8 51 11 46 14 41 C17 38 22 37 28 38 Z" fill="${relleno}"/>`
-    + `<path d="M26 40 C36 30 56 28 67 32 C73 34 77 30 81 24 L86 21 L95 25 L88 29 C83 36 77 42 67 44 C53 48 38 47 26 40 Z" fill="${relleno}"/>`
-    + `<path d="M83 22 L84 14 L88 21 Z" fill="${relleno}"/>`
-    + `<path d="M47 45 L45 53 L50 47 M60 44 L60 53 L64 45" fill="none"/>`
-    + `<path d="M44 33 C34 17 20 8 4 6 C14 12 16 18 14 24 C22 20 27 24 27 30 C33 26 38 28 43 34 Z" fill="${relleno}"/>`
-    + `<path d="M14 24 C20 22 24 25 26 29 M27 30 C32 28 37 29 41 33" fill="none" opacity=".6"/>`
-    + `<circle cx="87" cy="25" r="1.1" fill="${borde}" stroke="none"/></g>`;
-}
 /* nudo de corazones entrelazados (arriba; abajo va reflejado) */
 function svgNudo(cx, y0) {
   const trazos = [
@@ -770,38 +761,6 @@ function alaDetallada(p, id, S, E, W, puntas, garra = true) {
     + `<path d="M${S[0]} ${S[1]}L${E[0]} ${E[1]}L${W[0]} ${W[1]}" fill="none" stroke="${p.sombra}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`
     + `<path d="M${S[0]} ${S[1]}L${E[0]} ${E[1]}L${W[0]} ${W[1]}" fill="none" stroke="${p.luz}" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>`
     + (garra ? `<path d="M${W[0]} ${W[1]}l-2 -6 4 4z" fill="${p.linea}"/>` : '');
-}
-function dragonVuela(paleta, transform) {
-  const p = PALETAS_DRAGON[paleta] || PALETAS_DRAGON.azul, id = `dg${dragonUid++}`;
-  const cuerpo = 'M70 62C80 54 100 50 118 52C126 53 132 50 138 44C144 36 150 30 158 28C164 26 170 26 176 28L189 31C192 32 193 35 191 36L184 38L188 41C182 44 172 43 164 42C156 44 150 50 145 58C140 66 132 72 120 74C104 78 86 78 74 74Z';
-  const cola = 'M74 70C56 80 42 94 26 102C16 107 8 107 3 102C10 104 17 101 24 96C38 86 52 74 70 62Z';
-  const espinas = [[156, 27, 6], [146, 34, 6], [136, 44, 6], [124, 50, 5.5], [110, 50, 5.5], [96, 52, 5], [82, 56, 5], [68, 66, 4.5], [54, 76, 4], [40, 86, 3.5], [28, 95, 3]]
-    .map(([x, y, s]) => `M${x - s * .6} ${y + 1}L${x - s * .2} ${y - s}L${x + s * .5} ${y + .6}Z`).join('');
-  return `<g transform="${transform}">${defsDragon(p, id)}<g class="dragon-anim">`
-    // ala lejana (detrás), más oscura
-    + `<g opacity=".9" style="filter:brightness(.82)"><g class="ala-anim ala-lejos">${alaDetallada({ ...p, ala: p.alaOsc, alaOsc: p.sombra }, id, [104, 52], [100, 22], [84, 2], [[34, -18], [44, 4], [58, 22], [76, 40]], false)}</g></g>`
-    + `<path d="${cola}" fill="url(#${id}c)" stroke="${p.linea}" stroke-width="1.1" stroke-linejoin="round"/>`
-    + `<path d="M3 102L-9 95L-5 104L-12 112L4 107Z" fill="${p.base}" stroke="${p.linea}" stroke-width="1"/>`
-    + `<path d="${espinas}" fill="${p.sombra}" stroke="${p.linea}" stroke-width=".6" stroke-linejoin="round"/>`
-    // pata trasera
-    + `<path d="M86 70C84 80 78 88 70 92L62 96L66 97L60 101L70 100L76 96C86 90 94 80 94 70Z" fill="url(#${id}c)" stroke="${p.linea}" stroke-width="1" stroke-linejoin="round"/>`
-    + `<path d="${cuerpo}" fill="url(#${id}c)" stroke="${p.linea}" stroke-width="1.2" stroke-linejoin="round"/>`
-    + `<path d="${cuerpo}" fill="url(#${id}e)"/>`
-    // vientre con placas
-    + `<path d="M144 58C140 66 132 72 120 74C104 78 88 77 76 73C90 74 106 72 120 68C130 65 138 60 142 54Z" fill="${p.vientre}" stroke="${p.linea}" stroke-width=".6"/>`
-    + `<path d="M136 64l2 -5M128 69l1.5 -5M118 72l1 -5M108 74l.5 -4.6M98 75v-4.4M88 75l-.5 -4" stroke="${p.linea}" stroke-width=".6" opacity=".55"/>`
-    // pata delantera
-    + `<path d="M128 70C128 78 124 84 116 86L110 86L114 89L108 91L118 91C128 88 134 80 134 68Z" fill="url(#${id}c)" stroke="${p.linea}" stroke-width="1" stroke-linejoin="round"/>`
-    // cabeza: cuernos, cresta, ojo, nariz y boca
-    + `<path d="M161 30C155 22 148 16 139 13C147 19 152 26 156 33ZM166 28C165 19 161 11 154 6C159 14 161 21 162 30Z" fill="${p.vientre}" stroke="${p.linea}" stroke-width=".9"/>`
-    + `<path d="M158 36l-6 2 5 1-4 4 6-2" fill="${p.sombra}" stroke="${p.linea}" stroke-width=".6"/>`
-    + `<path d="M168 33.5C170 31 174 30.5 176 32C174 33.6 171 34.3 168 33.5Z" fill="${p.ojo}" stroke="${p.linea}" stroke-width=".7"/><circle cx="172.6" cy="32.4" r=".8" fill="${p.linea}"/>`
-    + `<path d="M166 30.5C170 28.6 175 28.8 178 30.6" fill="none" stroke="${p.linea}" stroke-width=".8"/>`
-    + `<path d="M185 36.2L174 37.4" stroke="${p.linea}" stroke-width=".7"/><circle cx="187.4" cy="32.6" r=".7" fill="${p.linea}"/>`
-    + `<path d="M150 31C156 29 164 28 170 29" fill="none" stroke="${p.luz}" stroke-width="1" opacity=".7"/>`
-    // ala cercana (delante), grande y levantada
-    + `<g class="ala-anim">${alaDetallada(p, id, [110, 52], [120, 22], [100, 2], [[24, -12], [36, 18], [54, 36], [78, 48]])}</g>`
-    + `</g></g>`;
 }
 function dragonGuardian2(paleta, x, y, s) {
   const p = PALETAS_DRAGON[paleta] || PALETAS_DRAGON.violeta, id = `dg${dragonUid++}`;
@@ -1074,48 +1033,6 @@ function librosPila(x, y, s) {
       + (k % 2 ? chispa(dx + w * .4, yy - 7, 3.2, '#f6ead2') : '');
   }).join('') + `</g>`;
 }
-/* dragoncito chibi durmiendo hecho bolita */
-function dragonDormido(x, y, s, cuerpo, borde, ala, mejilla = '#f08fae') {
-  return `<g transform="translate(${x} ${y}) scale(${s})" stroke="${borde}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">`
-    + `<path d="M-46 4C-60 2 -62 -12 -52 -14" fill="none" stroke-width="5" stroke="${cuerpo}"/><path d="M-46 4C-60 2 -62 -12 -52 -14" fill="none"/>`
-    + `<ellipse cx="0" cy="-12" rx="46" ry="26" fill="${cuerpo}"/>`
-    + `<path d="M-30 -34l5 -8 5 7 5 -8 5 7 5 -8 5 7" fill="${ala}"/>`
-    + `<path d="M-24 -30C-10 -52 24 -56 40 -40C26 -40 12 -34 4 -22C-6 -28 -16 -30 -24 -30Z" fill="${ala}"/>`
-    + `<path d="M-8 -36C2 -40 14 -42 26 -40M-2 -30C8 -34 18 -36 30 -36" fill="none" opacity=".55"/>`
-    + `<ellipse cx="34" cy="-2" rx="20" ry="15" fill="${cuerpo}"/>`
-    + `<path d="M26 -2q5 4 10 0" fill="none"/><circle cx="42" cy="4" r="4" fill="${mejilla}" stroke="none" opacity=".75"/>`
-    + `<path d="M22 -14l-3 -8 7 4" fill="${ala}"/>`
-    + chispa(-12, -12, 5, '#fff', .55) + chispa(10, -4, 3.5, '#fff', .5) + `</g>`;
-}
-/* dragón sentado de frente con las alas abiertas (silueta con escamas sugeridas) */
-function dragonGuardian(x, y, s, cuerpo, borde, ala) {
-  return `<g transform="translate(${x} ${y}) scale(${s})" stroke="${borde}" stroke-width="1.4" stroke-linejoin="round">`
-    + `<path d="M-14 -40C-50 -70 -90 -96 -120 -92C-108 -70 -112 -48 -118 -24C-100 -36 -84 -32 -74 -18C-60 -30 -40 -30 -24 -18Z" fill="${ala}" opacity=".92"/>`
-    + `<path d="M14 -40C50 -70 90 -96 120 -92C108 -70 112 -48 118 -24C100 -36 84 -32 74 -18C60 -30 40 -30 24 -18Z" fill="${ala}" opacity=".92"/>`
-    + `<path d="M-120 -92L-74 -18M-118 -60L-50 -24M120 -92L74 -18M118 -60L50 -24" fill="none" opacity=".45"/>`
-    + `<path d="M-26 6C-30 -20 -22 -44 -10 -58C-6 -66 6 -66 10 -58C22 -44 30 -20 26 6Z" fill="${cuerpo}"/>`
-    + `<path d="M-8 -56C-12 -70 -10 -84 0 -90C10 -84 12 -70 8 -56Z" fill="${cuerpo}"/>`
-    + `<path d="M-6 -86l-6 -12 8 6M6 -86l6 -12 -8 6" fill="${cuerpo}"/>`
-    + `<path d="M-10 -40h20M-12 -28h24M-13 -16h26M-13 -4h26" stroke="#fff" stroke-opacity=".35" fill="none"/>`
-    + `<path d="M-26 6C-34 4 -40 8 -38 14H-14ZM26 6C34 4 40 8 38 14H14Z" fill="${cuerpo}"/>`
-    + `<circle cx="-4" cy="-78" r="1.3" fill="#fff" stroke="none"/><circle cx="4" cy="-78" r="1.3" fill="#fff" stroke="none"/></g>`;
-}
-/* dragón de línea (para el pergamino): tinta y flores rosadas */
-function dragonLinea(x, y, s, giro = 0) {
-  return `<g transform="translate(${x} ${y}) rotate(${giro}) scale(${s})" fill="#fbf4e8" stroke="#4d403b" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">`
-    + `<path d="M4 -8C20 -34 42 -52 70 -60C60 -46 62 -36 66 -26C56 -30 46 -26 40 -18C34 -22 26 -20 20 -14Z"/>`
-    + `<path d="M70 -60L40 -18M66 -26L30 -12" fill="none" opacity=".6"/>`
-    + `<path d="M-6 -6C-26 -30 -46 -40 -60 -40C-52 -30 -52 -22 -56 -14C-46 -16 -38 -12 -34 -6C-24 -10 -14 -8 -8 -2Z"/>`
-    + `<path d="M-60 -40L-34 -6" fill="none" opacity=".6"/>`
-    + `<path d="M-8 -4C-4 -14 6 -16 12 -10C18 2 14 20 6 34C0 46 -4 58 4 70C10 78 4 86 -4 82" fill="none" stroke-width="7" stroke="#fbf4e8"/>`
-    + `<path d="M-8 -4C-4 -14 6 -16 12 -10C18 2 14 20 6 34C0 46 -4 58 4 70C10 78 4 86 -4 82" fill="none"/>`
-    + `<path d="M-4 82c-6 2 -8 8 -4 12m4 -12c0 6 4 10 8 10" fill="none"/>`
-    + `<path d="M6 -12C6 -22 12 -30 20 -32L28 -30L22 -24C20 -18 14 -12 6 -12Z"/>`
-    + `<path d="M18 -31l2 -9 3 8M14 -29l-2 -8 5 6" fill="none"/>`
-    + `<path d="M0 6l-8 6M6 16l8 6M2 30l-8 4" fill="none"/>`
-    + [[-2, 2], [10, 24], [-2, 48], [-30, -20]].map(([a, b]) => `<g transform="translate(${a} ${b})" stroke="#d1607e" stroke-width=".9" fill="#f7c6d2"><circle r="5"/><path d="M-2 -1a2.2 2.2 0 1 1 3 2M-4 2c2 2 6 2 8 -1" fill="none"/><path d="M-6 3l-5 4M5 4l5 3" stroke="#7a9a6c"/></g>`).join('')
-    + `</g>`;
-}
 function marcoSimple(H, c1, c2) {
   return `<rect x="10" y="10" width="280" height="${H - 20}" rx="4" fill="none" stroke="${c1}" stroke-width="4"/>`
     + `<rect x="10" y="10" width="280" height="${H - 20}" rx="4" fill="none" stroke="${c2}" stroke-width="2"/>`
@@ -1339,8 +1256,6 @@ function marcoHojaSVG(estilo, H) {
 
 /* Adornos de las hojas: el mismo nudo dorado arriba y un ramillete en la esquina */
 const svgDato = svg => `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '))}")`;
-const ADORNO_NUDO = svgDato(`<svg viewBox="40 10 220 70">${svgNudo(150, 16)}</svg>`);
-const ADORNO_DRAGON = svgDato(`<svg viewBox="-40 -70 340 270">${dragonConRosas('translate(10 40) rotate(-24 100 60)')}</svg>`);
 const ADORNO_ACUARELA = svgDato(`<svg viewBox="0 0 300 460" preserveAspectRatio="none"><filter id="b"><feGaussianBlur stdDeviation="14"/></filter><g filter="url(#b)">`
   + `<ellipse cx="250" cy="40" rx="90" ry="50" fill="#e7cfa8" opacity=".55"/><ellipse cx="40" cy="430" rx="110" ry="60" fill="#e9cfa6" opacity=".6"/>`
   + `<ellipse cx="300" cy="300" rx="60" ry="80" fill="#f6d9d6" opacity=".45"/><ellipse cx="0" cy="150" rx="50" ry="70" fill="#f3e2c4" opacity=".5"/>`
@@ -1357,9 +1272,7 @@ const ADORNO_SEPARADOR = svgDato(`<svg viewBox="0 0 160 24"><g fill="none" strok
   + `<path d="M8 12H58M102 12H152"/><path d="M58 12C64 4 72 4 74 10C76 16 68 18 66 13"/><path d="M102 12C96 4 88 4 86 10C84 16 92 18 94 13"/></g>`
   + `<path d="M80 6c-2-4-8-3-7 1l7 7 7-7c1-4-5-5-7-1z" fill="#d1607e"/><circle cx="4" cy="12" r="1.8" fill="#c99a5c"/><circle cx="156" cy="12" r="1.8" fill="#c99a5c"/></svg>`);
 const estiloLibro = (libro, i) => PORTADAS.includes(libro.portada) ? libro.portada : PORTADAS[i % PORTADAS.length];
-const ADORNO_FLORES = svgDato(`<svg viewBox="0 0 120 120">${svgRamillete(46, 70, [[0, 0, 14, 'rosa', 0], [26, 16, 10, 'lila', 30], [-14, -28, 11, 'azul', 15], [30, -14, 8, 'rosa', -20]], [[18, -10, 16, 60], [-16, 10, 16, -40], [6, 24, 14, 20], [-20, -12, 14, -70], [40, 4, 14, 80]])}</svg>`);
 
-const COLORES_LIBRO = ['lila', 'rosa', 'azul', 'verde', 'miel', 'coral'];
 const STICKERS_LIBRO = ['stikers18', 'stikers4', 'stikers14', 'stikers21', 'stikers22', 'stikers9', 'stikers12', 'stikers6'];
 let libroActual = null, hojasLibro = [], hojaIdx = 0, hojeando = false;
 
@@ -1402,7 +1315,9 @@ function crearHoja(p, i) {
     else add('span', 'lh-pista', 'Pasa la hoja desde la esquinita');
   } else if (p.tipo === 'carta') {
     if (p.titulo) { add('h3', 'lh-titulo', p.titulo); add('span', 'lh-separador').setAttribute('aria-hidden', 'true'); }
-    add('p', 'lh-texto', String(p.texto || '').trim());
+    // cada párrafo en su propio <p>: se separan con un espacio corto en vez de una línea en blanco
+    const cuerpo = add('div', 'lh-texto');
+    String(p.texto || '').trim().split(/\n\s*\n/).forEach(par => add('p', '', par, cuerpo));
     if (p.firma) add('p', 'lh-firma', p.firma);
   } else if (p.tipo === 'frase' && p.celebra) {
     const fiesta = add('div', 'lh-siu');
@@ -1496,7 +1411,7 @@ function ajustarHoja(h) {
   if (!dentro || !texto) return;
   texto.style.fontSize = '';
   let size = parseFloat(getComputedStyle(texto).fontSize);
-  while (dentro.scrollHeight > dentro.clientHeight + 1 && size > 17.5) {
+  while (dentro.scrollHeight > dentro.clientHeight + 1 && size > 16) {
     size -= .5;
     texto.style.fontSize = `${size}px`;
   }
@@ -1578,9 +1493,6 @@ function abrirLibro(libro, i, origen = null) {
   const t = $('libroTitulo'); if (t) t.textContent = libro.titulo || nombre;
   const te = $('libroTapaEtiqueta'), tn = $('libroTapaNombre');
   if (te) te.textContent = etiqueta; if (tn) tn.textContent = nombre;
-  dlg.style.setProperty('--nudo-hoja', ADORNO_NUDO);
-  dlg.style.setProperty('--flores-hoja', ADORNO_FLORES);
-  dlg.style.setProperty('--dragon-hoja', ADORNO_DRAGON);
   dlg.style.setProperty('--acuarela-hoja', ADORNO_ACUARELA);
   dlg.style.setProperty('--borde-hoja', ADORNO_BORDE);
   dlg.style.setProperty('--separador', ADORNO_SEPARADOR);
@@ -2780,14 +2692,14 @@ addEventListener('pagehide', cerrarTramo);
    Se abre solo una vez por versión; después se puede tocar a Alejandro para volver a verlas.
    ============================================================ */
 const NOVEDADES = {
-  version: '2026-11-22',
+  version: '2026-11-30',
   mensajes: [
-    '¡Mamá! Hay un montón de novedades en tu rincón. Te las cuento rapidito. 🦀',
-    '🎮 ¡Hay un juego nuevo! Atrapa corazones conmigo en la sección 02 o desde mi menú. Hay imán ⭐, escudo 🛡️ y medallas.',
-    '🐶 Los stickers ahora saltan y hablan si los tocas. Hay 32 para descubrir… ¡y llegaron 12 perritos que se van turnando!',
-    '🐉 Mira el cielo: cambia con la hora y por detrás pasan dragoncitos de colores.',
-    '🦆 Hay recuerdos pixel nuevos de la pasarela. Se desbloquean con tus sonrisas.',
-    '🔄 Si algo no te aparece, recarga la página (desliza hacia abajo o toca ↻) para ver todas las novedades.',
+    '¡Mamá! Papá llenó tu rincón de cosas nuevas. Te las cuento rapidito. 🦀',
+    '📚 «Ábreme cuando» ahora es una repisa de libritos mágicos. Cada uno tiene su portada con dragones, varias hojas para leer y una nueva: «Ábreme cuando me extrañes» 🌙',
+    '🔖 Los libritos sin leer vienen sellados con lacre. Al abrirlos salta el sello, y pasas las hojas tocando la esquinita doblada o deslizando el dedo.',
+    '🎟️ Dentro hay vales para canjear con papá: fotos, citas, tardes tranquilas… ¡Búscalos al final de los libritos!',
+    '⚽ Y en «Ábreme cuando estés orgullosa de ti» hay una celebración muy especial. ¡SIUUU! 😆',
+    '🔄 Si algo no te aparece, recarga la página (desliza hacia abajo o toca ↻).',
     '¡Eso es todo! Si quieres mi secreto, mantenme presionado. 🤫'
   ]
 };
@@ -4057,33 +3969,6 @@ function revelarRecuerdo() {
   setTimeout(() => m.classList.remove('revelando'), 2800);
 }
 
-/* 5. El sello de cera se parte en pedacitos al abrir una carta «Ábreme cuando» */
-function romperSello(scene) {
-  const sello = scene.querySelector('.envelope-seal');
-  if (!sello || !animarMucho()) return;
-  const rs = sello.getBoundingClientRect(), re = scene.getBoundingClientRect();
-  const x = rs.left - re.left + rs.width / 2, y = rs.top - re.top + rs.height / 2;
-  scene.classList.add('rompe-sello');
-  const destello = document.createElement('span');
-  destello.className = 'sello-destello';
-  destello.style.left = `${x - 30}px`; destello.style.top = `${y - 30}px`;
-  scene.append(destello);
-  setTimeout(() => destello.remove(), 500);
-  for (let k = 0; k < 8; k++) {
-    const t = document.createElement('span');
-    t.className = 'sello-trozo';
-    const w = 8 + Math.random() * 10, h = 7 + Math.random() * 9;
-    t.style.setProperty('--w', `${w}px`); t.style.setProperty('--h', `${h}px`);
-    t.style.left = `${x - w / 2 + (Math.random() * 16 - 8)}px`; t.style.top = `${y - h / 2 + (Math.random() * 16 - 8)}px`;
-    const ang = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.4;
-    t.style.setProperty('--dx', `${Math.cos(ang) * (40 + Math.random() * 50)}px`);
-    t.style.setProperty('--dy', `${120 + Math.random() * 90}px`);
-    t.style.setProperty('--rot', `${Math.random() * 540 - 270}deg`);
-    t.style.clipPath = `polygon(${Math.random() * 30}% 0, 100% ${Math.random() * 40}%, ${70 + Math.random() * 30}% 100%, 0 ${50 + Math.random() * 50}%)`;
-    scene.append(t);
-    setTimeout(() => t.remove(), 950);
-  }
-}
 
 /* 6. La carta de papá se escribe sola, letra por letra, con una plumita (toca la carta para verla entera) */
 let escrituraId = 0;
@@ -5035,6 +4920,91 @@ if (URL_RINCON) {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') subirRespaldo(true); });
 }
 
+
+/* ============================================================
+   RESPALDO DEL PROGRESO POR NTFY (sin servidor)
+   Una vez al día, si algo cambió, la página manda a NTFY_RESPALDO un aviso con un enlace de recuperación.
+   Si Dallana cambia de teléfono o borra los datos, Eduardo le manda el último enlace:
+   Dallana.html#respaldo=CÓDIGO → pregunta y combina lo guardado con lo que haya (sin perder nada de ninguno).
+   El código es el progreso en JSON, comprimido (deflate) y en base64url; ntfy acepta hasta 4 KB por mensaje.
+   ============================================================ */
+const RESPALDO_CLAVES = ['dallanaSonrisas', 'dallanaDias', 'dallanaLibrosLeidos', 'dallanaLibrosPagina', 'dallanaRecordJuego',
+  'dallanaStickers', 'dallanaStickersCompletos', 'dallanaObrasVistas', 'dallanaDreamsDone', 'dallanaLetterUnlocked',
+  'dallanaFavorites', 'dallanaSeen', 'dallanaRondaSonrisas', 'dallanaNovedades', 'dallanaTutorialBuzon', 'dallanaCartasBorradas',
+  'dallanaComandosHechos', 'dallanaQuien', 'dallanaRutinas', 'dallanaJuegoSonido', 'dallanaFavoriteTexts', 'dallanaBuzon'];
+const RESPALDO_MAX = 3300;
+
+const aBase64url = bytes => { let s = ''; bytes.forEach(b => { s += String.fromCharCode(b); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const deBase64url = txt => Uint8Array.from(atob(txt.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function comprimir(texto) {
+  const datos = new TextEncoder().encode(texto);
+  if (!('CompressionStream' in window)) return 'j' + aBase64url(datos);
+  const flujo = new Blob([datos]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+  return 'z' + aBase64url(new Uint8Array(await new Response(flujo).arrayBuffer()));
+}
+async function descomprimir(codigo) {
+  const bytes = deBase64url(codigo.slice(1));
+  if (codigo[0] === 'j') return new TextDecoder().decode(bytes);
+  const flujo = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return await new Response(flujo).text();
+}
+
+async function codigoRespaldo() {
+  const datos = {};
+  RESPALDO_CLAVES.forEach(k => { try { const v = localStorage.getItem(k); if (v !== null) datos[k] = v; } catch {} });
+  let claves = Object.keys(datos), codigo = await comprimir(JSON.stringify({ t: Date.now(), d: datos }));
+  // si no cabe en un mensaje de ntfy, se dejan fuera las claves menos importantes (las del final de la lista)
+  while (codigo.length > RESPALDO_MAX && claves.length > 1) {
+    delete datos[claves.pop()];
+    codigo = await comprimir(JSON.stringify({ t: Date.now(), d: datos }));
+  }
+  // huella de lo guardado (sin la fecha): si no cambió nada, no se vuelve a mandar
+  let h = 0; const txt = JSON.stringify(datos);
+  for (let i = 0; i < txt.length; i++) h = (h * 31 + txt.charCodeAt(i)) | 0;
+  return { codigo, huella: String(h) };
+}
+
+async function enviarRespaldo() {
+  try {
+    if (!NTFY_RESPALDO || !avisosActivos || URL_RINCON) return;
+    const ultimo = leerJSON('dallanaRespaldoEnviado', {});
+    const { codigo, huella } = await codigoRespaldo();
+    if (ultimo.h === huella || Date.now() - (ultimo.t || 0) < 20 * 3600e3) return;
+    const enlace = `${location.origin}${location.pathname}#respaldo=${codigo}`;
+    const sonrisasHoy = Number(leerJSON('dallanaSonrisas', 0)) || 0, leidos = leerSet('dallanaLibrosLeidos').size;
+    const cuerpo = JSON.stringify({ topic: NTFY_RESPALDO, title: 'Respaldo de Dallana', tags: ['floppy_disk'], priority: 1, ...(enlace.length < 1500 ? { click: enlace } : {}),
+      message: `${new Date().toLocaleDateString('es-CL')} · ${sonrisasHoy} sonrisas · ${leidos} libritos leídos.\nSi cambia de teléfono, mándale este enlace:\n${enlace}` });
+    const r = await fetch('https://ntfy.sh/', { method: 'POST', body: cuerpo });
+    if (r.ok) guardarJSON('dallanaRespaldoEnviado', { t: Date.now(), h: huella });
+  } catch {}
+}
+
+/* Recuperar desde un enlace #respaldo=… : combina sin perder nada (listas se unen, números se quedan con el mayor) */
+function combinarValor(local, guardado) {
+  if (local === null || local === undefined) return guardado;
+  let a, b;
+  try { a = JSON.parse(local); b = JSON.parse(guardado); } catch { return local; }
+  if (Array.isArray(a) && Array.isArray(b)) return JSON.stringify([...new Set([...b, ...a])]);
+  if (typeof a === 'number' && typeof b === 'number') return JSON.stringify(Math.max(a, b));
+  if (a && b && typeof a === 'object' && typeof b === 'object') return JSON.stringify({ ...b, ...a });
+  return local;
+}
+async function recuperarDesdeEnlace() {
+  const m = location.hash.match(/^#respaldo=([A-Za-z0-9_-]+)$/);
+  if (!m) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  try {
+    const { t, d } = JSON.parse(await descomprimir(m[1]));
+    const fecha = new Date(t).toLocaleDateString('es-CL', { day: 'numeric', month: 'long' });
+    if (!confirm(`¿Recuperar tu progreso guardado el ${fecha}? (sonrisas, libritos leídos, récord, stickers…)\nNo se borra nada de lo que ya tienes.`)) return;
+    Object.entries(d).forEach(([k, v]) => { if (RESPALDO_CLAVES.includes(k)) { try { localStorage.setItem(k, combinarValor(localStorage.getItem(k), v)); } catch {} } });
+    alert('¡Listo! Tu progreso está de vuelta 💗');
+    location.reload();
+  } catch {
+    alert('Ese enlace de respaldo no se pudo leer. Pídele a papá el último que le llegó.');
+  }
+}
+
 /* ============================================================
    PANTALLA DE CARGA: los corazones se llenan según lo que va cargando
    ============================================================ */
@@ -5086,6 +5056,8 @@ setInterval(() => {
 /* ============================================================
    INICIALIZACIÓN
    ============================================================ */
+recuperarDesdeEnlace();
+setTimeout(enviarRespaldo, 15000);
 actualizarContador();
 registrarDia();
 actualizarProgreso();

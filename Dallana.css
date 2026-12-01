@@ -126,7 +126,7 @@ main{
 }
 
 /* Kicker de capítulo (01 · Nuestra canción…) */
-.chapter-kicker,.eyebrow{
+.chapter-kicker{
   display:block;margin-bottom:8px;
   color:var(--vino);font:700 12px/1.4 var(--sans);
   letter-spacing:.14em;text-transform:uppercase;
@@ -249,7 +249,6 @@ body:has(#welcome:not(.closed)) .heart-drift{z-index:11}
 .welcome-resalte{position:relative;display:block;width:fit-content;margin:0 auto;isolation:isolate}
 .welcome-resalte::after{content:"♡";position:absolute;top:-.1em;right:-.65em;color:var(--coral);font-size:.5em;rotate:14deg;animation:latido 1.6s ease-in-out infinite}
 @keyframes latido{50%{scale:1.25}}
-
 
 .portada-mesa{position:relative;display:grid;place-items:center;width:100%;padding:124px 0 58px}
 .sobre-zona{position:relative;z-index:2}
@@ -624,82 +623,12 @@ main>header.cover{background:radial-gradient(circle,rgba(209,52,63,.08) 0 1px,tr
 @media (min-width:900px){.letter-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 16px}}
 /* Cada carta es un sobre de papel: solapa, carta que asoma, sello de lacre
    y el momento escrito a mano. Los tonos se alternan para que el mazo se vea vivo. */
-.open-card{
-  --env:#fff5f1;--env-2:#fde3dc;--flap-a:#f9cbc2;--flap-b:#ec8a80;
-  position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;
-  min-height:178px;padding:72px 10px 36px;overflow:hidden;
-  border:1px solid rgba(209,52,63,.16);border-radius:12px;
-  background:var(--env-2);
-  color:var(--tinta);text-align:center;cursor:pointer;
-  box-shadow:0 1px 0 #fff inset,0 2px 3px rgba(120,48,40,.08),0 14px 26px -14px rgba(120,48,40,.38);
-  transform:rotate(var(--giro,-.8deg));
-  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;
-}
-.open-card:nth-child(4n+2){--env:#f3f7fe;--env-2:#dfeafb;--flap-a:#cfdff7;--flap-b:#86aae3;--giro:.9deg}
-.open-card:nth-child(4n+3){--env:#f3faf0;--env-2:#e0f0d8;--flap-a:#d0e8c5;--flap-b:#93c583;--giro:-.5deg}
-.open-card:nth-child(4n+4){--env:#fffaee;--env-2:#fcefcd;--flap-a:#fbe2a6;--flap-b:#efbd5c;--giro:1.1deg}
-/* Frente del sobre (bolsillo): tapa la carta hasta que se abre */
-.open-card::before{
-  content:"";position:absolute;z-index:-1;inset:36px 0 0;
-  background:
-    linear-gradient(to top right,rgba(150,110,70,.08) 49.5%,transparent 50.5%) left bottom/50.5% 70% no-repeat,
-    linear-gradient(to top left,rgba(150,110,70,.08) 49.5%,transparent 50.5%) right bottom/50.5% 70% no-repeat,
-    linear-gradient(180deg,var(--env) 0%,var(--env-2) 100%);
-}
-.oc-label,.oc-title{position:relative;z-index:1}
-/* Carta escondida dentro del sobre: asoma al abrir la solapa */
-.oc-letter{
-  position:absolute;z-index:-2;top:8px;left:16%;right:16%;height:60px;
-  border-radius:4px 4px 0 0;background:repeating-linear-gradient(#fffefb 0 7px,#ecdcca 7px 8px) 0 10px/100% 22px no-repeat,#fffefb;
-  box-shadow:0 1px 4px rgba(120,48,40,.15);transform:translateY(34px);transition:transform .4s cubic-bezier(.2,.8,.2,1);
-}
-.oc-flap{
-  position:absolute;z-index:1;top:0;left:0;right:0;height:52px;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'%3E%3Cpath d='M9 13.5c-2.6-2.1-4.3-3.5-4.3-5.2a2 2 0 0 1 4.3-.9 2 2 0 0 1 4.3.9c0 1.7-1.7 3.1-4.3 5.2z' fill='%23fff' fill-opacity='.55'/%3E%3C/svg%3E") 0 0/14px 14px,linear-gradient(180deg,var(--flap-a),var(--flap-b));
-  filter:drop-shadow(0 2px 1px rgba(60,45,40,.12));
-  clip-path:polygon(0 0,100% 0,50% 100%);
-  transform-origin:top;transition:transform .4s cubic-bezier(.2,.8,.2,1);
-}
-.oc-seal{
-  position:absolute;z-index:2;top:34px;left:50%;
-  display:grid;place-items:center;width:34px;height:34px;margin-left:-17px;
-  border-radius:47% 53% 49% 51%/53% 46% 54% 47%;z-index:3;
-  background:
-    radial-gradient(circle at 50% 52%,transparent 54%,rgba(90,15,20,.28) 57%,rgba(255,255,255,.22) 61%,transparent 64%),
-    radial-gradient(circle at 32% 26%,#f47b80 0,var(--vino) 46%,var(--vino-oscuro) 100%);
-  color:#fdeee6;font:15px/1 var(--sans);
-  box-shadow:0 0 0 2.5px #c22d38,1.5px 2px 0 2.5px #b0242f,-2px 1px 0 2px #c22d38,inset 0 -2px 3px rgba(90,15,20,.35),inset 0 2px 2px rgba(255,255,255,.35),0 5px 9px rgba(120,48,40,.4);
-  text-shadow:0 -1px 0 rgba(90,15,20,.45),0 1px 0 rgba(255,255,255,.25);
-  transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s;
-}
-.oc-label{color:var(--vino);font:700 10px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:.85}
-/* Cordel de yute amarrado al sobre, ramito de flores bajo el lacre */
-.oc-cordel{transition:transform .35s,opacity .3s;position:absolute;z-index:1;top:49px;left:-4px;right:-4px;height:3px;border-radius:2px;
-  background:repeating-linear-gradient(115deg,#d9b48a 0 3px,#a8784c 3px 5px);
-  box-shadow:0 1px 1.5px rgba(80,50,25,.3);transform:rotate(-1.2deg);pointer-events:none}
-.oc-ramito{position:absolute;z-index:2;top:22px;left:50%;width:34px;height:34px;margin-left:2px;
-  background:var(--doodle-ramita) no-repeat center/contain;transform:rotate(18deg);pointer-events:none;
-  transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s}
 
-.oc-title{max-width:100%;color:var(--tinta);font:600 21px/1.05 var(--firma);overflow-wrap:break-word;text-wrap:balance}
-@media (hover:hover){
-  .open-card:hover{transform:translateY(-6px) rotate(0deg);box-shadow:0 1px 0 #fff inset,0 4px 6px rgba(120,48,40,.1),0 26px 40px -18px rgba(120,48,40,.5)}
-  .open-card:hover .oc-flap{transform:scaleY(.3)}
-  .open-card:hover .oc-letter{transform:translateY(0)}
-  .open-card:hover .oc-seal{transform:translateY(-22px) scale(.82) rotate(-12deg)}
-  .open-card:hover .oc-ramito{transform:translate(10px,-18px) rotate(32deg)}
-  .open-card:hover .oc-cordel{transform:rotate(-1.2deg) translateY(-14px);opacity:.0}
-}
-.open-card:active{transform:scale(.97)}
-.open-card:focus-visible{outline-offset:4px;border-radius:12px}
-@media (min-width:600px){
-  .open-card{min-height:200px;padding:82px 14px 42px}
-  .oc-flap{height:60px}.oc-seal{top:40px;width:38px;height:38px;margin-left:-19px}
-  .oc-cordel{top:58px}.oc-ramito{top:26px;width:40px;height:40px}
-  .open-card::before{top:40px}
-  .oc-label{font-size:11px}.oc-title{font-size:24px}
-}
-@media (prefers-reduced-motion:reduce){.open-card{transform:none}}
+/* Frente del sobre (bolsillo): tapa la carta hasta que se abre */
+
+/* Carta escondida dentro del sobre: asoma al abrir la solapa */
+
+/* Cordel de yute amarrado al sobre, ramito de flores bajo el lacre */
 
 /* ============ 05 · MI GEÓLOGA FAVORITA ============ */
 .photo-section{background:var(--corazones),linear-gradient(165deg,var(--tarjeta) 0%,var(--tinte) 100%)}
@@ -982,39 +911,15 @@ dialog#letterDialog[open]{animation:letter-dialog-in .6s cubic-bezier(.18,.8,.25
 @keyframes letter-unfold{from{opacity:0;clip-path:inset(0 0 85% 0)}60%{clip-path:inset(0)}to{opacity:1;clip-path:inset(0)}}
 
 /* Ábreme cuando: sobre animado */
-.open-when-dialog{width:min(780px,calc(100% - 20px));text-align:center}
-.open-when-dialog{background:radial-gradient(circle at 30% 20%,#fbf6ee,#efe6d8)}
+
 /* El título ya va escrito en la carta: el del diálogo queda solo para lectores de pantalla */
-.open-when-dialog h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.letter-scene{position:relative;display:grid;min-height:min(700px,80dvh);place-items:center;perspective:1000px;overflow:hidden}
-.animated-envelope{position:absolute;z-index:2;width:min(340px,80vw);height:210px;transform-style:preserve-3d;transition:transform .7s ease,opacity .5s ease}
-.envelope-back,.envelope-front,.envelope-flap{position:absolute;inset:0;border:1px solid #e2cdb8;border-radius:8px;background:#fff8f2}
-.envelope-back{box-shadow:var(--sombra-alta)}
-.envelope-front{z-index:2;clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);background:linear-gradient(160deg,#fbefe6,#f9dccf)}
-.envelope-flap{z-index:3;clip-path:polygon(0 0,100% 0,50% 60%);transform-origin:top;backface-visibility:hidden;background:var(--rosa)}
+
 .envelope-seal{position:absolute;z-index:4;top:88px;left:calc(50% - 20px);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--vino);color:#fff;font-size:18px;box-shadow:0 3px 8px rgba(60,45,40,.3)}
-.animated-note{
-  position:absolute;z-index:1;width:min(680px,96%);max-height:min(680px,78dvh);overflow-x:hidden;overflow-y:auto;
-  padding:58px 60px 84px;text-align:center;
-  border:1px solid #e9e4dc;border-radius:3px;
-  background:#fffefc;color:#2b2a33;
-  box-shadow:0 1px 2px rgba(0,0,0,.06),0 18px 36px -14px rgba(60,45,40,.35);
-  opacity:0;transform:translateY(35px) scale(.92);clip-path:inset(0 0 85% 0);
-  scrollbar-width:thin;
-}
+
 /* Garabatos dibujados a mano alrededor del texto */
-.nota-doodle{position:absolute;z-index:0;pointer-events:none;background:no-repeat center/contain}
-.nota-guirnalda{top:14px;left:16px;right:96px;height:20px;background:var(--doodle-guirnalda) left center/auto 20px repeat-x}
-.nota-tulipan{left:8px;top:150px;width:30px;height:86px;background-image:var(--doodle-tulipan)}
-.nota-estrella{right:6px;top:46%;width:40px;height:40px;background-image:var(--doodle-estrella)}
-.nota-flor{right:8px;bottom:76px;width:38px;height:38px;background-image:var(--doodle-flor)}
-.nota-rama{bottom:10px;left:50%;width:140px;height:48px;margin-left:-40px;background-image:var(--doodle-rama)}
-.nota-esquina{left:8px;bottom:8px;width:50px;height:50px;background-image:var(--doodle-esquina)}
+
 .nota-sticker{position:absolute;z-index:2;top:-4px;right:-2px;width:84px;height:auto;transform:rotate(9deg);filter:drop-shadow(0 4px 6px rgba(60,45,40,.25));pointer-events:none}
-.animated-note>.chapter-kicker,.animated-note h3,.animated-note p{position:relative;z-index:1}
-.animated-note>.chapter-kicker{margin:0 70px 4px 0;color:#8a8494;text-align:center}
-.animated-note h3{margin:0 56px 14px;color:#2b2a33;font:600 36px/1.1 var(--firma);letter-spacing:0}
-.animated-note p{color:#2b2a33;white-space:pre-wrap;font:600 30px/1.45 var(--firma);text-align:center;text-wrap:pretty}
+
 /* Resaltador: trazo irregular de marcador */
 .resalte{
   padding:0 .14em;margin:0 -.04em;border-radius:.4em .25em .45em .2em;color:inherit;
@@ -1026,42 +931,27 @@ dialog#letterDialog[open]{animation:letter-dialog-in .6s cubic-bezier(.18,.8,.25
 .resalte--v{--marcador:rgba(150,215,130,.45)}
 .resalte--m{--marcador:rgba(250,215,90,.55)}
 @media (max-width:599px){
-  .open-when-dialog{width:calc(100% - 12px);max-height:92dvh;padding:10px 4px;border-radius:16px;overflow:hidden}
-  .open-when-dialog .close{top:8px;right:8px;width:36px;height:36px}
-  .letter-scene{min-height:0;height:calc(92dvh - 20px)}
-  .animated-note{width:calc(100% - 4px);max-height:100%;padding:40px 22px 56px}
-  .nota-guirnalda{top:12px;left:10px;right:96px;height:16px;background-size:auto 16px}
-  .nota-tulipan{left:3px;top:96px;width:20px;height:58px}
-  .nota-estrella{right:3px;width:26px;height:26px}
-  .nota-flor{right:4px;bottom:52px;width:26px;height:26px}
-  .nota-rama{bottom:6px;width:96px;height:32px;margin-left:-30px}
-  .nota-esquina{left:4px;bottom:4px;width:34px;height:34px}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   .nota-sticker{top:6px;right:42px;width:50px}
-  .animated-note>.chapter-kicker{margin-right:44px;font-size:11px}
-  .animated-note h3{margin:0 20px 8px;font-size:clamp(21px,6vw,24px)}
-  .animated-note p{font-size:clamp(17px,4.9vw,19px);line-height:1.38}
+  
+  
+  
 }
 
 /* Viñetas (sobres): marco cosido y ramitas de flores en las esquinas */
 /* Marco cosido solo en el frente del sobre, sin cruzar la solapa */
-.open-card::after{content:"";position:absolute;z-index:0;inset:44px 6px 6px;border:1.5px dashed rgba(60,45,40,.16);border-top:0;border-radius:0 0 8px 8px;pointer-events:none}
-@media (min-width:600px){.open-card::after{top:50px}}
-.oc-deco{position:absolute;z-index:1;bottom:6px;width:26px;height:26px;background:var(--doodle-ramita) no-repeat center/contain;pointer-events:none;opacity:.9}
-.oc-deco--i{left:5px}
-.oc-deco--d{right:5px;transform:scaleX(-1)}
-.open-card:nth-child(even) .oc-deco{background-image:var(--doodle-flor);width:22px;height:22px;bottom:8px}
-.open-card:nth-child(even) .oc-deco--i{left:8px}.open-card:nth-child(even) .oc-deco--d{right:8px}
-.oc-label,.oc-title{z-index:2}
-@media (min-width:600px){.oc-deco{width:34px;height:34px}.open-card:nth-child(even) .oc-deco{width:26px;height:26px}}
-.letter-scene.is-opening .envelope-flap{animation:open-when-flap .55s ease forwards}
-.letter-scene.is-opening .envelope-seal{animation:seal-away .3s ease forwards}
-.letter-scene.is-open .animated-envelope{transform:translateY(185px) scale(.72);opacity:0}
-.letter-scene.is-open .animated-note{z-index:3;animation:note-unfold .85s cubic-bezier(.2,.75,.2,1) forwards}
-.letter-scene.is-open .envelope-flap{transform:rotateX(180deg)}
+
 @keyframes open-when-flap{to{transform:rotateX(180deg)}}
-@keyframes seal-away{to{opacity:0;transform:scale(.5)}}
-@keyframes note-unfold{0%{opacity:0;transform:translateY(35px) scale(.92);clip-path:inset(0 0 85% 0)}55%{opacity:1;clip-path:inset(0)}100%{opacity:1;transform:translateY(-4px) scale(1) rotate(-.8deg);clip-path:inset(0)}}
-@media (max-width:599px){.letter-scene{min-height:0}.animated-envelope{height:180px}.envelope-seal{top:72px}}
+@media (max-width:599px){.envelope-seal{top:72px}}
 
 /* Favoritos */
 .favorites-list{display:flex;flex-direction:column;gap:10px}
@@ -1096,8 +986,6 @@ dialog#letterDialog[open]{animation:letter-dialog-in .6s cubic-bezier(.18,.8,.25
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .heart-drift,.celebration-container{display:none}
   .music-player.is-playing .wave-bar{animation:none}
-  .letter-scene.is-open .animated-note{opacity:1;transform:none;clip-path:none}
-  .letter-scene.is-open .animated-envelope{opacity:0}
 }
 
 /* Alejandro: cangrejo ayudante en la esquina */
@@ -1264,7 +1152,7 @@ dialog#letterDialog[open]{animation:letter-dialog-in .6s cubic-bezier(.18,.8,.25
 @keyframes brillo-foto{to{transform:translateX(120%)}}
 
 /* 5. Sello de cera que se rompe al abrir una carta «Ábreme cuando» */
-.letter-scene.rompe-sello .envelope-seal{animation:none;opacity:0;transition:opacity .08s}
+
 .sello-trozo{position:absolute;z-index:6;width:var(--w,14px);height:var(--h,12px);background:var(--vino);box-shadow:inset -2px -2px 0 rgba(0,0,0,.18);pointer-events:none;animation:sello-cae .9s cubic-bezier(.3,.1,.6,1) forwards}
 @keyframes sello-cae{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
 .sello-destello{position:absolute;z-index:5;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,200,.95),rgba(255,240,200,0) 70%);pointer-events:none;animation:sello-destello .45s ease-out forwards}
@@ -1463,10 +1351,7 @@ dialog.clave-dialog{width:min(380px,calc(100% - 24px));text-align:center}
 /* lomo con nervios */
 .ml-lomo{position:absolute;left:3px;top:0;bottom:0;width:9%;background:linear-gradient(180deg,rgba(0,0,0,0) 14%,rgba(255,255,255,.28) 14% 15.5%,rgba(0,0,0,0) 15.5% 84.5%,rgba(255,255,255,.28) 84.5% 86%,rgba(0,0,0,0) 86%)}
 /* filete dorado estampado */
-.ml-marco{position:absolute;inset:9px 9px 9px 21px;border:1.5px solid var(--oro-tapa);border-radius:5px;opacity:.85;
-  box-shadow:inset 0 0 0 3px rgba(0,0,0,0),inset 0 0 0 4px rgba(241,210,144,.45)}
-.ml-marco::before,.ml-marco::after{content:"♥";position:absolute;left:50%;transform:translateX(-50%);color:var(--oro-tapa);font-size:9px;line-height:1;padding:0 5px;background:var(--tapa)}
-.ml-marco::before{top:-6px}.ml-marco::after{bottom:-6px}
+
 /* cartela ovalada con el título */
 .ml-etiqueta{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;padding:14px 10px 13px;
   border-radius:46%/34%;background:radial-gradient(ellipse at 50% 30%,#fffdf6,#fbf1e2);text-align:center;
@@ -1475,15 +1360,13 @@ dialog.clave-dialog{width:min(380px,calc(100% - 24px));text-align:center}
 .ml-titulo{color:var(--tinta-carta);font:600 18px/1 var(--firma);overflow-wrap:break-word;text-wrap:balance}
 .ml-npag{color:var(--tinta-suave);font:italic 400 10.5px/1.2 var(--serif);opacity:.85}
 /* cinta de satén que cierra el libro y su sello de lacre */
-.ml-lazo{position:absolute;z-index:2;top:0;bottom:0;right:7%;width:9px;
-  background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(255,255,255,.35) 40%,rgba(255,255,255,.1) 60%,rgba(0,0,0,.15)),var(--vino);
-  box-shadow:0 0 0 1px rgba(0,0,0,.05)}
+
 .ml-sello{position:absolute;z-index:3;bottom:11%;right:calc(7% - 13px);width:34px;height:34px;display:grid;place-items:center;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;
   background:radial-gradient(circle at 35% 30%,#f07a82,var(--lacre) 45%,var(--lacre-osc));color:rgba(255,220,220,.95);font-size:15px;line-height:1;
   text-shadow:0 -1px 0 rgba(0,0,0,.25),0 1px 0 rgba(255,255,255,.25);
   box-shadow:inset 0 0 0 3px rgba(0,0,0,.08),inset 0 0 0 5px rgba(255,255,255,.08),0 3px 5px rgba(80,20,20,.35)}
 .ml-sello::before{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:52% 48% 45% 55%/48% 55% 45% 52%;background:var(--lacre-osc);opacity:.9}
-.mini-libro.leido .ml-lazo,.mini-libro.leido .ml-sello{display:none}
+.mini-libro.leido .ml-sello{display:none}
 @media (min-width:600px){.ml-titulo{font-size:22px}.ml-kicker{font-size:12px}.ml-sello{width:38px;height:38px;font-size:16px;right:calc(7% - 14px)}}
 @media (hover:hover) and (pointer:fine){
   .mini-libro:hover{transform:translateY(-9px)}
@@ -1544,9 +1427,9 @@ dialog.libro-dialog::backdrop{background:radial-gradient(circle at 50% 40%,rgba(
 /* portadilla */
 .lh-kicker{color:var(--tapa-osc);font:italic 500 18px/1.2 var(--serif)}
 .lh-portada-titulo{margin:0;color:var(--vino);font:600 clamp(40px,11vw,56px)/.95 var(--firma);text-wrap:balance}
-.lh-adorno{width:150px;height:46px;background:var(--doodle-rama) no-repeat center/contain}
+
 .lh-dedicatoria{margin:0;color:var(--tinta-suave);font:italic 400 16px/1.45 var(--serif)}
-.lh-sticker{width:min(118px,32vw);height:auto;margin:2px 0;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18));transform:rotate(-6deg)}
+
 .lh-pista{color:var(--tapa-osc);font:600 21px/1 var(--firma)}
 .lh-seguir{margin-top:2px;padding:10px 20px;border:0;border-radius:999px;background:var(--vino);color:#fff;font:700 14px/1 var(--sans);cursor:pointer;box-shadow:0 6px 14px -6px rgba(165,34,46,.7)}
 .lh-seguir--suave{background:#fbe7e2;color:var(--vino);box-shadow:none}
@@ -1585,16 +1468,15 @@ dialog.libro-dialog::backdrop{background:radial-gradient(circle at 50% 40%,rgba(
 .lt-frente{display:flex;align-items:center;justify-content:center;padding:18% 18% 24% 18%;
   background:linear-gradient(90deg,rgba(0,0,0,.24) 0 16px,rgba(255,255,255,.2) 17px 18px,rgba(0,0,0,0) 26px),radial-gradient(ellipse at 80% 8%,rgba(255,255,255,.36),rgba(255,255,255,0) 50%),
     repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,rgba(0,0,0,0) 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,rgba(0,0,0,0) 1px 3px),var(--tapa)}
-.lt-frente .ml-marco{inset:14px 14px 14px 30px}
+
 .lt-frente .ml-etiqueta{max-width:300px;padding:24px 16px 22px}
 .lt-frente .ml-kicker{font-size:16px}.lt-frente .ml-titulo{font-size:clamp(32px,9vw,44px)}
 .lt-frente .ml-sello{width:62px;height:62px;font-size:26px;bottom:14%;right:calc(8% - 23px)}
-.lt-frente .ml-lazo{width:15px;right:8%}
+
 .lt-dorso{transform:rotateY(180deg);background:radial-gradient(circle,var(--tapa-clara) 1.5px,transparent 2px) 0 0/16px 16px,#fff7ee}
 .libro-tapa.sin-sello .ml-sello{animation:sello-salta .5s cubic-bezier(.5,-.4,.7,1) forwards}
-.libro-tapa.sin-sello .ml-lazo{animation:lazo-cae .55s ease-in .12s forwards}
+
 @keyframes sello-salta{0%{transform:none}35%{transform:translateY(-14px) scale(1.15) rotate(-10deg)}100%{transform:translate(60px,120px) rotate(70deg) scale(.6);opacity:0}}
-@keyframes lazo-cae{to{transform:translateY(40%) scaleY(.4);opacity:0}}
 .libro-tapa.abierta{animation:tapa-abre 1s cubic-bezier(.45,.05,.3,1) forwards}
 @keyframes tapa-abre{0%{transform:rotateY(0)}78%{opacity:1}100%{transform:rotateY(-172deg);opacity:0;visibility:hidden}}
 
@@ -1622,7 +1504,7 @@ dialog.libro-dialog::backdrop{background:radial-gradient(circle at 50% 40%,rgba(
 }
 @media (prefers-reduced-motion:reduce){
   .libro-dialog[open] .libro-escena,.lh-sello-fin,.libro-hoja--portada .lh-oreja{animation:none}
-  .libro-tapa.abierta,.libro-tapa.sin-sello .ml-sello,.libro-tapa.sin-sello .ml-lazo{animation:none;opacity:0;visibility:hidden}
+  .libro-tapa.abierta,.libro-tapa.sin-sello .ml-sello{animation:none;opacity:0;visibility:hidden}
 }
 
 /* ---------- tapas ilustradas: marco dorado con nudos, flores y dragoncitos ---------- */
@@ -1649,13 +1531,11 @@ dialog.libro-dialog::backdrop{background:radial-gradient(circle at 50% 40%,rgba(
 .lt-frente .ml-sello{bottom:4%;right:auto;left:calc(50% - 31px)}
 /* hojas: marco dorado, nudo arriba y ramillete en la esquina */
 .libro-hoja::before{border-color:rgba(201,143,92,.45);box-shadow:inset 0 0 0 4px #fffcf4,inset 0 0 0 5px rgba(201,143,92,.28)}
-.lh-nudo{position:absolute;z-index:1;top:5px;left:50%;width:150px;height:48px;transform:translateX(-50%);background:var(--nudo-hoja) no-repeat center/contain;pointer-events:none}
-.libro-hoja::after{width:92px;height:92px;left:12px;bottom:12px;background:var(--flores-hoja) no-repeat center/contain;opacity:.9;transform:none}
-.libro-hoja.par::after{left:auto;right:14px;top:auto;bottom:12px;width:92px;height:92px;background-image:var(--flores-hoja);transform:scaleX(-1)}
+
 .lh-dentro{padding-top:56px}
 @media (max-width:599px){
   .libro-hoja::after,.libro-hoja.par::after{width:70px;height:70px}
-  .lh-nudo{width:120px;height:40px}
+  
   .lh-dentro{padding-top:48px}
 }
 
@@ -1691,10 +1571,7 @@ dialog.libro-dialog::backdrop{background:radial-gradient(circle at 50% 40%,rgba(
     radial-gradient(ellipse 50% 30% at 100% 70%,rgba(255,250,240,.7),rgba(255,250,240,0) 70%),
     radial-gradient(rgba(150,110,70,.07) .8px,rgba(0,0,0,0) 1.2px) 0 0/5px 5px,
     radial-gradient(ellipse at 50% 45%,#fbf2e0 40%,#efdec0 100%)}
-.libro-hoja::before{inset:0;border:0;border-radius:inherit;box-shadow:inset 0 0 30px rgba(150,110,60,.25);
-  background:var(--dragon-hoja) no-repeat right 10px top 12px/96px auto}
-.libro-hoja::after{left:10px;bottom:16px;width:96px;height:110px;background:var(--dragon-hoja) no-repeat center/contain;opacity:1;transform:scaleX(-1) rotate(-8deg)}
-.libro-hoja.par::after{left:10px;right:auto;top:auto;bottom:16px;width:96px;height:110px;background-image:var(--dragon-hoja);transform:scaleX(-1) rotate(-8deg)}
+.libro-hoja::before{inset:0;border:0;border-radius:inherit;box-shadow:inset 0 0 30px rgba(150,110,60,.25)}
 .libro-hoja--portada::before,.libro-hoja--fin::before{background:none}
 .libro-hoja--foto::before{background-size:70px auto}
 .lh-dentro{padding:58px 30px 64px 34px}
@@ -1797,8 +1674,7 @@ dialog.libro-dialog::backdrop{background:radial-gradient(circle at 50% 40%,rgba(
   background:radial-gradient(circle at 0 50%,transparent 11px,#fff8ec 12px) left/51% 100% no-repeat,radial-gradient(circle at 100% 50%,transparent 11px,#fff8ec 12px) right/51% 100% no-repeat;
   filter:drop-shadow(0 8px 14px rgba(120,70,40,.25));transform:rotate(-2deg)}
 .lh-vale::before{content:"";position:absolute;inset:8px 18px;border:2px dashed rgba(192,84,110,.45);border-radius:10px;pointer-events:none}
-.lh-vale-sello{position:absolute;top:-16px;right:14px;width:44px;height:44px;display:grid;place-items:center;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;
-  background:radial-gradient(circle at 35% 30%,#f07a82,#d8414c 45%,#a82a35);color:#ffe0e0;font-size:18px;box-shadow:0 3px 6px rgba(80,20,20,.35);transform:rotate(12deg)}
+
 .lh-vale-kicker{color:#c0546e;font:400 34px/1 var(--libro-script)}
 .lh-vale-texto{margin:0;color:#4a3833;font:italic 600 24px/1.3 var(--libro-titulo);text-align:center;text-wrap:balance}
 .lh-vale-pie{color:#8a6a5a;font:600 11px/1.3 var(--sans);letter-spacing:.04em}
@@ -1866,7 +1742,7 @@ dialog.libro-dialog::backdrop{background:radial-gradient(circle at 50% 40%,rgba(
 /* ---------- vales: boleto con talón, banda de color, número y timbre ---------- */
 .lh-vale{position:relative;display:flex;width:min(100%,340px);padding:0;background:none;filter:drop-shadow(0 10px 16px rgba(110,60,40,.28));transform:rotate(-1.5deg)}
 .lh-vale::before{display:none}
-.lh-vale-sello{display:none}
+
 .lh-vale-cuerpo{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 16px 16px;border-radius:12px 0 0 12px;overflow:hidden;
   background:repeating-radial-gradient(circle at 50% 120%,rgba(0,0,0,0) 0 6px,rgba(170,120,90,.06) 6px 7px),linear-gradient(180deg,#fffaf0,#fbefdc);
   box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),inset 0 0 0 4px color-mix(in srgb,var(--tapa) 45%,transparent)}
@@ -1921,20 +1797,13 @@ dialog.libro-dialog::backdrop{background:radial-gradient(circle at 50% 40%,rgba(
 @keyframes hoja-brillo{0%,70%{background-position:-200% 0}100%{background-position:200% 0}}
 
 /* ---------- el número 7 haciendo el «Siuuu» ---------- */
-.lh-siu-escena{display:flex;align-items:flex-end;justify-content:center;gap:4px}
-.lh-siu-jugador{display:block;width:150px;height:188px}
-.lh-siu-jugador svg{display:block;width:100%;height:100%;overflow:visible}
-.lh-siu-jugador .siu-cuerpo{transform-box:fill-box;transform-origin:50% 100%;animation:siu-salto 2.6s cubic-bezier(.3,.7,.3,1) infinite}
-.lh-siu-jugador .siu-sombra{transform-box:fill-box;transform-origin:center;animation:siu-sombra 2.6s ease-in-out infinite}
-.lh-siu-jugador .siu-impacto{opacity:0;animation:siu-impacto 2.6s ease-out infinite}
+
 @keyframes siu-salto{0%{transform:translateY(0) scaleY(.92)}12%{transform:translateY(0) scaleY(1)}35%{transform:translateY(-46px) scaleX(-1)}52%{transform:translateY(-30px) scaleX(1)}62%{transform:translateY(0) scaleY(.9)}70%,100%{transform:translateY(0) scaleY(1)}}
-@keyframes siu-sombra{0%,12%,62%,100%{transform:scale(1);opacity:.18}35%{transform:scale(.55);opacity:.08}}
-@keyframes siu-impacto{0%,58%{opacity:0;transform:scale(.6)}64%{opacity:1;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.2)}}
 .lh-siu-ale{width:72px;height:86px;background-size:864px 946px;background-position:0 -172px;animation:siu-baila-chico .9s steps(12) infinite,siu-salta .9s ease-in-out infinite}
 @keyframes siu-baila-chico{from{background-position-x:0}to{background-position-x:-864px}}
-@media (max-width:599px){.lh-siu-jugador{width:124px;height:156px}.lh-siu-ale{width:60px;height:72px;background-size:720px 788px;background-position:0 -143px}
+@media (max-width:599px){.lh-siu-ale{width:60px;height:72px;background-size:720px 788px;background-position:0 -143px}
   @keyframes siu-baila-chico{from{background-position-x:0}to{background-position-x:-720px}}}
-@media (prefers-reduced-motion:reduce){.lh-dragon,.lh-siu-jugador *,.libro-hoja .lh-dentro::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.lh-dragon,.libro-hoja .lh-dentro::after{animation:none}}
 /* hojas que se deslizan: el dragón de abajo se esconde y el texto se desvanece al llegar a las esquinas */
 .libro-hoja.con-scroll .lh-dragon--b{display:none}
 .libro-hoja.con-scroll .lh-dentro{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 64px,#000 84%,transparent);mask-image:linear-gradient(180deg,transparent 0,#000 64px,#000 84%,transparent)}
@@ -2019,3 +1888,12 @@ dialog.libro-dialog::backdrop{background:radial-gradient(circle at 50% 40%,rgba(
   .lh-portada-titulo{font-size:30px}.lh-pareja{width:180px}
   .lt-frente .ml-titulo{font-size:30px}.lt-frente .ml-kicker{font-size:20px}
 }
+
+/* ---------- letra de las cartas: Kalam (a mano, pero clara en el teléfono) ---------- */
+.libro-dialog{--letra-carta:'Kalam','Caveat','Segoe Script',cursive}
+.lh-texto{font:400 19px/1.58 var(--letra-carta);color:#3b2b2a;white-space:normal;letter-spacing:.005em;text-align:left;hyphens:manual}
+.lh-texto p{margin:0 0 .62em;white-space:pre-wrap;text-wrap:pretty}
+.lh-texto p:last-child{margin-bottom:0}
+.lh-texto::first-letter{font-size:2.9em;line-height:.8;margin:.06em .12em 0 0}
+.lh-lista li{font:400 19px/1.45 var(--letra-carta);color:#3b2b2a}
+@media (max-width:599px){.lh-texto{font-size:17.5px;line-height:1.55}.lh-lista li{font-size:17.5px}}
