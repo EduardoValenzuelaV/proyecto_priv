@@ -1463,6 +1463,14 @@ function irAHoja(n, dir = n > hojaIdx ? 1 : -1) {
   ajustarHoja(nueva);
   if (document.fonts) document.fonts.ready.then(() => ajustarHoja(nueva));
   if (vieja) { nueva.classList.add('entra'); setTimeout(() => nueva.classList.remove('entra'), 1400); }
+  const aleLibro = $('libroAle');
+  if (aleLibro?.classList.contains('asoma')) {
+    if (n === hojasLibro.length - 1) setTimeout(libroAleTermina, 500);
+    else {
+      if (aleLibro.classList.contains('feliz')) { libroAle('asoma'); const g = $('libroAleGlobo'); if (g) g.hidden = true; }
+      aleLibro.classList.remove('salta'); void aleLibro.offsetWidth; aleLibro.classList.add('salta');
+    }
+  }
   pintarControles();
   try { navigator.vibrate?.(8); } catch {}
   // marcador y lectura
@@ -1529,9 +1537,54 @@ function abrirLibro(libro, i, origen = null) {
   const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // primero salta el sello y cae la cinta; después se abre la tapa
   const extra = vuela ? 650 : 0;
+  document.body.classList.add('leyendo-libro');
+  const aleLibro = $('libroAle'), spr = $('alejandroSprite');
+  if (aleLibro && spr) aleLibro.style.setProperty('--ale-img', getComputedStyle(spr).backgroundImage);
+  const globoAle = $('libroAleGlobo'); if (globoAle) globoAle.hidden = true;
+  libroAle('escondido');
+  setTimeout(() => { if (dlg.open) { libroAle('asoma', 'saludar'); setTimeout(() => { if (dlg.open && !$('libroAle')?.classList.contains('feliz')) libroAle('asoma'); }, 2200); } }, reducir ? 0 : 1700 + extra);
   if (tapa) {
     setTimeout(() => { if (dlg.open) { tapa.classList.add('sin-sello'); if (!reducir) polvoDorado(dlg.querySelector('.libro-abierto')); } }, reducir ? 0 : 520 + extra);
     setTimeout(() => { if (dlg.open) tapa.classList.add('abierta'); }, reducir ? 0 : 1250 + extra);
+  }
+}
+
+/* ---------- Alejandro, compañero de lectura ----------
+   Se asoma por arriba del librito (con el disfraz que tenga puesto), da un saltito en cada hoja
+   y al llegar a «Fin» aplaude y le dice algo tierno. Mientras, el Alejandro de la esquina se esconde. */
+const FILA_ALE = { salto: 0, aplaudir: 1, saludar: 6, enamorado: 8 };
+let libroAleTimer = 0;
+function libroAle(estado, fila = 'salto') {
+  const ale = $('libroAle'); if (!ale) return;
+  ale.style.setProperty('--fila', FILA_ALE[fila] ?? 0);
+  ale.classList.toggle('asoma', estado !== 'escondido');
+  ale.classList.toggle('feliz', estado === 'feliz');
+}
+function libroAleDice(texto) {
+  const g = $('libroAleGlobo'); if (!g) return;
+  g.textContent = texto; g.hidden = false;
+  clearTimeout(libroAleTimer);
+  libroAleTimer = setTimeout(() => { g.hidden = true; libroAle('asoma', 'enamorado'); }, 6500);
+}
+function libroAleTermina() {
+  const nombre = partesTitulo(libroActual.titulo, libroActual._i).nombre;
+  const conVale = hojasLibro.some(p => p.tipo === 'vale');
+  const frases = [
+    `¡Terminaste «${nombre}», mamá! 👏 Papá escribió cada hoja pensando en ti.`,
+    '¡Lo leíste completito! 💗 Ojalá te haya llegado como un abrazo de papá.',
+    `👏👏 ¡Bravo, mamá! Este librito se queda aquí para cuando lo necesites.`,
+    'Papá se va a poner feliz cuando sepa que lo leíste. 🥹💗'
+  ];
+  let frase = frases[Math.floor(Math.random() * frases.length)];
+  if (conVale) frase += ' ¡Y no olvides tu vale! 🎟️';
+  libroAle('feliz', 'aplaudir');
+  libroAleDice(frase);
+  const ale = $('libroAle');
+  if (ale && !sinMovimiento()) for (let k = 0; k < 6; k++) {
+    const c = document.createElement('span');
+    c.className = 'libro-ale-corazon'; c.textContent = k % 2 ? '💗' : '♥';
+    c.style.setProperty('--dx', `${(k - 2.5) * 14}px`); c.style.animationDelay = `${k * .12}s`;
+    ale.append(c); setTimeout(() => c.remove(), 2200);
   }
 }
 
@@ -1572,7 +1625,7 @@ function polvoDorado(host) {
     if (fx > .78) irAHoja(hojaIdx + 1, 1);
     else if (fx < .18) irAHoja(hojaIdx - 1, -1);
   });
-  dlg.addEventListener('close', () => { hojeando = false; });
+  dlg.addEventListener('close', () => { hojeando = false; document.body.classList.remove('leyendo-libro'); libroAle('escondido'); clearTimeout(libroAleTimer); const g = $('libroAleGlobo'); if (g) g.hidden = true; });
 })();
 
 function renderCartas() {
@@ -3677,13 +3730,18 @@ const RUTINAS = [
     'Despertaste… ¡y el día ya se puso más bonito, mamá! ☀️'] },
   { id: 'almuerzo', desde: 13, hasta: 15, reaccion: 'enamorado', frases: [
     'Mamá, ¿ya almorzaste? Papá dice que comas rico. 🍝',
-    'Hora de almorzar, mamá. ¡No te saltes la comida! 🍱'] },
+    'Hora de almorzar, mamá. ¡No te saltes la comida! 🍱',
+    '¿Ya comiste, mamá? Papá dice que primero la comida y después lo demás. 🍲'] },
   { id: 'tarde', desde: 17, hasta: 20, reaccion: 'saludar', accion: () => abrirParaPapa(), frases: [
     '¿Cómo te fue hoy, mamá? Tócame y se lo cuento a papá. 💌',
     'Mamá, papá quiere saber cómo estuvo tu día. Tócame y le escribimos. 💌'] },
   { id: 'noche', desde: 21, hasta: 23, reaccion: 'bostezar', frases: [
     'Ya está oscurito, mamá… no te acuestes tan tarde. 🌙',
-    'Mamá, antes de dormir: papá te quiere muchísimo. 🌙💗'] }
+    'Mamá, antes de dormir: papá te quiere muchísimo. 🌙💗'] },
+  { id: 'muy-tarde', desde: 23, hasta: 5, reaccion: 'bostezar', frases: [
+    'Mamá, ya es tarde… ¿a dormir? 🌙 Papá quiere que descanses.',
+    '¡Mamá! Ya pasó la medianoche… a la camita, que mañana hay que estar con energía. 😴💗',
+    'Psst, mamá… ya es muy tarde. Yo me voy a dormir si tú también. 🌙🦀'] }
 ];
 let rutinasHoy = leerJSON('dallanaRutinas', {});
 
@@ -3704,7 +3762,7 @@ function revisarRutinas() {
     return true;   // si no pudo decirlo ahora, queda en la fila de pendientes
   });
   const h = new Date().getHours();
-  const r = RUTINAS.find(x => h >= x.desde && h < x.hasta);
+  const r = RUTINAS.find(x => x.desde < x.hasta ? h >= x.desde && h < x.hasta : h >= x.desde || h < x.hasta);   // «muy tarde» cruza la medianoche
   if (!r) return;
   hacerRutina(r.id, () => {
     const frase = r.frases[Math.floor(Math.random() * r.frases.length)];
