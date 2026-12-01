@@ -26,13 +26,13 @@ _Link to key files or packages when it saves repetition._
 - Alejandro: `propuesta/alejandro2.py` → `assets/pixel/alejandro.png` (6 filas: salta, aplaude, baila, duerme, bosteza, camina; celdas 72×86). Disfraces: `propuesta/disfraces2.py --hojas assets/pixel/disfraces`.
 - En CSS el sprite se escala ×1,75 (escritorio) o ×1 (teléfono, 72×86) con `steps(12)` e `image-rendering:pixelated`.
 
-## Alejandro (Dallana.js)
+## Alejandro (js/alejandro.js)
 
 - Estado en `data-estado` del `<aside>`; prioridad: reacción > música > hablando > caminando > hora.
 - Movimiento con la propiedad CSS `translate` (no `transform`, que se usa para agacharse al hacer scroll). En su esquina no lleva `translate` (ni siquiera 0): crearía un marco para los globos `position:fixed` del teléfono.
 - Antes de hablar (globo, frase, carta) vuelve a su esquina con `volverACasa()`. No habla si hay un `<dialog>` abierto.
 
-## Alejandro: mapa de estados (Dallana.js)
+## Alejandro: mapa de estados (js/alejandro.js)
 
 - **Filas del sprite** (`alejandro.png` y cada disfraz, 72×86, 12 cuadros, 11 filas): 0 salto · 1 aplaudir · 2 bailar · 3 dormir · 4 bostezar · 5 caminar · 6 saludar · 7 llorar · 8 enamorado · 9 enojado · 10 mareado. Si se agregan filas: `propuesta/alejandro2.py` y luego `disfraces2.py --hojas assets/pixel/disfraces`; actualizar `background-size` en CSS (sprite, portada, carga, estampilla) y subir `?v=` de las hojas.
 - **Estado visible** (`estadoAlejandro`): reacción (`alejandroReacciona(tipo, ms)`) > música > globo abierto > caminando > hora (`dormir` 23–7 salvo `despiertoDeNoche`). Caminar borra la reacción del momento.

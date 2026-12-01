@@ -862,7 +862,6 @@ main>section.letter-feature{
 .page-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px;color:var(--tinta-suave);font:500 12px var(--sans);letter-spacing:.12em;text-transform:uppercase}
 .reset-link{min-height:44px;padding:8px 12px;border:0;border-radius:999px;background:transparent;color:var(--vino);font:500 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
 .reset-link:hover{background:var(--rosado)}
-.admin-open{position:fixed;right:8px;bottom:calc(8px + var(--safe-bottom));z-index:4;width:44px;height:44px;border:0;background:transparent;color:var(--vino);opacity:.3;cursor:pointer}
 
 /* ============ DIÁLOGOS ============ */
 dialog{
@@ -965,11 +964,6 @@ dialog#letterDialog[open]{animation:letter-dialog-in .6s cubic-bezier(.18,.8,.25
 .field{display:block;margin:12px 0;color:var(--tinta-suave);font-size:14px}
 .field input,.field textarea,.field select{display:block;width:100%;min-height:44px;margin-top:6px;padding:10px 12px;border:1px solid var(--linea);border-radius:10px;background:#fff;color:var(--tinta)}
 .field textarea{min-height:90px;resize:vertical}
-.admin-section{margin-top:18px;padding:18px;border:1px solid var(--linea);border-radius:var(--r-tarjeta);background:var(--papel)}
-.admin-section h3{margin-bottom:10px;font-size:20px}
-.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.adminStatus{min-height:20px;margin-top:12px;font-size:14px}
-.adminStatus.error{color:var(--vino)}
 .preview-box{padding:12px;border-radius:10px;background:#fff;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
 .hidden{display:none!important}
 
@@ -1930,3 +1924,31 @@ dialog.libro-dialog::backdrop{background:radial-gradient(circle at 50% 40%,rgba(
 body.leyendo-libro .alejandro{visibility:hidden}
 @media (orientation:landscape) and (max-height:500px){.libro-ale,.libro-ale-globo{display:none}}
 @media (prefers-reduced-motion:reduce){.libro-ale-sprite,.libro-ale.salta .libro-ale-sprite{animation:none}.libro-ale{transition:none}}
+
+/* ---------- Menú de accesos: cinta de estampillas ---------- */
+.atajos{position:fixed;z-index:60;top:0;left:0;right:0;padding:calc(6px + env(safe-area-inset-top,0px)) 0 9px;
+  background:linear-gradient(180deg,rgba(253,248,240,.97) 70%,rgba(253,248,240,.88));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  box-shadow:0 6px 16px -10px rgba(120,48,40,.35);transform:translateY(-115%);transition:transform .35s cubic-bezier(.2,.9,.3,1);pointer-events:none}
+/* borde de abajo como cinta washi */
+.atajos::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;
+  background:repeating-linear-gradient(90deg,var(--rosa) 0 14px,var(--oro-claro) 14px 28px,var(--azul-claro) 28px 42px);opacity:.9}
+.atajos.visible{transform:none;pointer-events:auto}
+.atajos-cinta{display:flex;gap:8px;width:max-content;max-width:100%;margin:0 auto;padding:4px 14px 6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.atajos-cinta::-webkit-scrollbar{display:none}
+/* cada atajo es una estampilla con borde troquelado */
+.atajo{flex:none;scroll-snap-align:center;padding:4px;border:0;background:#fffdf8;color:var(--tinta);cursor:pointer;
+  -webkit-mask:radial-gradient(3px,#0000 95%,#000) -4px -4px/8px 8px round,linear-gradient(#000 0 0) content-box;
+  mask:radial-gradient(3px,#0000 95%,#000) -4px -4px/8px 8px round,linear-gradient(#000 0 0) content-box;
+  filter:drop-shadow(0 1px 1.5px rgba(120,48,40,.28));transition:transform .2s,background .2s;rotate:var(--giro,0deg)}
+.atajo:nth-child(3n+1){--giro:-1.5deg}
+.atajo:nth-child(3n+2){--giro:1deg}
+.atajo-in{display:flex;align-items:center;gap:5px;padding:5px 10px 5px 8px;border:1px dashed rgba(209,52,63,.35);
+  font:600 13px/1 var(--sans);white-space:nowrap}
+.atajo-icono{font-size:15px}
+.atajo:hover{transform:translateY(-2px)}
+.atajo.activo{background:var(--rosado)}
+.atajo.activo .atajo-in{border-color:var(--vino);color:var(--vino-oscuro)}
+.atajo:focus-visible{outline:none}
+.atajo:focus-visible .atajo-in{outline:2px solid var(--vino);outline-offset:1px}
+main>section,main>header{scroll-margin-top:92px}
+@media (prefers-reduced-motion:reduce){.atajos{transition:none}.atajo{transition:none}}

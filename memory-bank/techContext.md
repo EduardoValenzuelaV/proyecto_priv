@@ -2,9 +2,11 @@
 
 **Stack**
 
-- Sitio estático: `Dallana.html`, `Dallana.css`, `Dallana.js`, `sw.js` (service worker red primero), `manifest.json`.
+- Sitio estático: `Dallana.html`, `Dallana.css`, `sw.js` (service worker red primero), `manifest.json` y la lógica en `js/` (scripts clásicos con `defer`, mismo ámbito global, se cargan en este orden): config (datos, FECHA_INICIO, URL_RINCON, NTFY_*, USO_CATEGORIAS) → base → libritos → secciones → uso → avisos → alejandro → animaciones → juego → respaldo → menu → inicio. Ojo: código que corre al cargar no puede llamar funciones de un archivo posterior (por eso `marcarRespaldo` está en base y `registrarUso` en uso, antes de avisos).
+- Versiones: todos los `js/*.js` llevan el mismo `?v=`; `Dallana.html` guarda además un comentario `<!-- Dallana.js?v=X -->` para que las páginas viejas detecten la actualización. Script para subir versiones: el de la sesión (`versiones.py <js> <css> <cache>`), o a mano en Dallana.html + sw.js.
+- `estadisticas.html`: panel privado (noindex) para Eduardo; lee `#respaldo=CÓDIGO` (el enlace del resumen diario por ntfy) no muestra nada sin ese enlace (nunca con PIN: el PIN lo sabe Dallana); usa `js/config.js`.
 - Publicado en GitHub Pages: https://eduardovalenzuelav.github.io/proyecto_priv/Dallana.html
-- Backend opcional en Python (`Dallana_main.py`); el sitio funciona sin él.
+- Sin backend propio: el backend Python (Render) y el panel de administración se eliminaron el 2026-12-01 (nunca se publicaron).
 - Pixel art: scripts Python + Pillow en `propuesta/`.
 
 **Servicios externos**

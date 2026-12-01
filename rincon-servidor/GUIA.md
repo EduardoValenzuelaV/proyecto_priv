@@ -7,7 +7,7 @@ Con este servidor:
 - **Puedes programar cartas.** Escribe en ntfy `/programar 2026-12-17 Tu carta…` y aparecerá en el buzón ese día (hora de Chile).
 - **El progreso de Dallana se respalda.** Si cambia de teléfono o borra los datos, al escribir la clave recupera su buzón, sus corazones, su récord y lo demás.
 
-Mientras `URL_RINCON` esté vacío en `Dallana.js`, la página funciona como siempre, directo con ntfy.
+Mientras `URL_RINCON` esté vacío en `js/config.js`, la página funciona como siempre, directo con ntfy.
 
 ## 1. Crear la cuenta (lo haces tú)
 
@@ -67,7 +67,7 @@ Al terminar te muestra la dirección del servidor, por ejemplo `https://rincon-d
 
 ## 4. Conectar la página
 
-En `Dallana.js`, en la línea `const URL_RINCON = '';`, pon la dirección (sin `/` al final):
+En `js/config.js`, en la línea `const URL_RINCON = '';`, pon la dirección (sin `/` al final):
 
 ```js
 const URL_RINCON = 'https://rincon-dallana.tu-usuario.workers.dev';

@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Página privada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+:root{
+  --fondo:#fdf8f0;--tarjeta:#fffdf8;--linea:#ece0cf;--tinta:#2f2b3a;--suave:#696374;--tenue:#9a93a3;
+  --serie:#d1343f;--serie-suave:#f6d3d0;--riel:#f4ebe0;--ok:#2f7d32;
+  --sans:'DM Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;--serif:'Fraunces',Georgia,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --fondo:#1d1a22;--tarjeta:#26222c;--linea:#3a3442;--tinta:#f1ebf2;--suave:#b9b1c0;--tenue:#8a8292;
+  --serie:#f0707a;--serie-suave:#5a2c33;--riel:#332e3a;--ok:#7cc47f;color-scheme:dark}}
+:root[data-theme="dark"]{--fondo:#1d1a22;--tarjeta:#26222c;--linea:#3a3442;--tinta:#f1ebf2;--suave:#b9b1c0;--tenue:#8a8292;
+  --serie:#f0707a;--serie-suave:#5a2c33;--riel:#332e3a;--ok:#7cc47f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 15px/1.5 var(--sans)}
+.envoltura{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+h1{margin:0;font:600 clamp(26px,5vw,36px)/1.15 var(--serif)}
+h2{margin:0 0 4px;font:600 19px/1.3 var(--serif)}
+.sub{margin:6px 0 22px;color:var(--suave)}
+.nota{color:var(--suave);font-size:13px;margin:0 0 14px}
+.tarjeta{background:var(--tarjeta);border:1px solid var(--linea);border-radius:16px;padding:18px 18px 16px;min-width:0}
+.rejilla{display:grid;gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.kpi{padding:14px 16px}
+.kpi b{display:block;font:600 30px/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.kpi span{color:var(--suave);font-size:13px}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:720px){.dos{grid-template-columns:minmax(0,1fr)}}
+/* barras horizontales (lo que más usa) */
+.barras{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.barras li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;align-items:center;font-size:14px}
+.barras .riel{grid-column:1/-1}
+.barras .riel{height:12px;background:var(--riel);border-radius:0 4px 4px 0;position:relative}
+.barras .riel i{position:absolute;inset:0 auto 0 0;background:var(--serie);border-radius:0 4px 4px 0;min-width:2px}
+.barras .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--suave)}
+.barras .nom{overflow-wrap:anywhere}
+.barras .nom small{color:var(--tenue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding:0;list-style:none}
+.chips li{padding:4px 10px;border:1px dashed var(--linea);border-radius:999px;color:var(--suave);font-size:13px}
+/* columnas (días y horas) */
+.columnas{position:relative;display:flex;align-items:flex-end;gap:2px;height:150px;margin-top:14px;border-bottom:1px solid var(--linea)}
+.columnas button{flex:1;min-width:0;height:100%;padding:0;border:0;background:none;display:flex;align-items:flex-end;cursor:default}
+.columnas button i{display:block;width:100%;background:var(--serie);border-radius:4px 4px 0 0;min-height:0}
+.columnas button.cero i{background:transparent}
+.columnas button:hover i,.columnas button:focus-visible i{background:var(--tinta)}
+.columnas button:focus-visible{outline:2px solid var(--serie);outline-offset:1px}
+.ejes{display:flex;justify-content:space-between;margin-top:4px;color:var(--tenue);font-size:11.5px;font-variant-numeric:tabular-nums}
+.tip{position:fixed;z-index:5;pointer-events:none;padding:6px 9px;border-radius:8px;background:var(--tinta);color:var(--fondo);font-size:12.5px;line-height:1.3;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px));opacity:0;transition:opacity .12s}
+.tip.ver{opacity:1}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--linea);text-align:left;vertical-align:top}
+th{color:var(--suave);font-weight:600;font-size:12.5px}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.nunca{color:var(--tenue)}
+.entrada{display:grid;gap:10px;max-width:560px}
+.entrada textarea,.entrada input{width:100%;padding:10px 12px;border:1px solid var(--linea);border-radius:10px;background:var(--tarjeta);color:var(--tinta);font:inherit}
+.boton{justify-self:start;padding:9px 16px;border:0;border-radius:999px;background:var(--serie);color:#fff;font:600 14px/1 var(--sans);cursor:pointer}
+.boton.sec{background:transparent;color:var(--serie);border:1px solid var(--serie)}
+.error{color:var(--serie);font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="envoltura">
+  <header id="cabecera" hidden>
+    <h1>Cómo usa Dallana su rincón</h1>
+    <p class="sub" id="sub"></p>
+  </header>
+
+  <section class="tarjeta entrada" id="entrada" hidden>
+    <h2>Página privada 🔒</h2>
+    <textarea id="codigo" rows="3" aria-label="Enlace" placeholder="Enlace"></textarea>
+    <button class="boton" id="leer" type="button">Abrir</button>
+    <p class="error" id="error" role="alert"></p>
+  </section>
+
+  <div id="panel" hidden>
+    <div class="kpis" id="kpis"></div>
+    <div class="rejilla">
+      <section class="tarjeta">
+        <h2>Lo que más usa</h2>
+        <p class="nota">Veces que lo hizo desde que empezó a contarse.</p>
+        <ul class="barras" id="usa"></ul>
+        <h2 style="margin-top:18px">Lo que todavía no ha usado</h2>
+        <ul class="chips" id="nunca"></ul>
+      </section>
+      <div class="dos">
+        <section class="tarjeta">
+          <h2>Minutos por día</h2>
+          <p class="nota">Últimos 30 días, con la página a la vista.</p>
+          <div class="columnas" id="dias" role="img"></div>
+          <div class="ejes" id="diasEje"></div>
+        </section>
+        <section class="tarjeta">
+          <h2>A qué hora entra</h2>
+          <p class="nota">Visitas según la hora del día.</p>
+          <div class="columnas" id="horas" role="img"></div>
+          <div class="ejes"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>23 h</span></div>
+        </section>
+      </div>
+      <section class="tarjeta">
+        <h2>Libritos «Ábreme cuando…»</h2>
+        <table><thead><tr><th>Librito</th><th class="num">Abierto</th><th class="num">Terminado</th></tr></thead><tbody id="libros"></tbody></table>
+      </section>
+      <div class="dos">
+        <section class="tarjeta">
+          <h2>Partes de la página que mira</h2>
+          <ul class="barras" id="secciones"></ul>
+        </section>
+        <section class="tarjeta">
+          <h2>Su avance</h2>
+          <table><tbody id="avance"></tbody></table>
+        </section>
+      </div>
+      <section class="tarjeta">
+        <h2>Si cambia de teléfono</h2>
+        <p class="nota">Mándale este enlace: al abrirlo, recupera su progreso sin perder nada de lo que ya tenga.</p>
+        <button class="boton" id="copiar" type="button">Copiar enlace de recuperación</button>
+        <p class="nota" id="copiado" role="status"></p>
+      </section>
+    </div>
+  </div>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script src="js/config.js?v=4.00"></script>
+<script>
+const $ = id => document.getElementById(id);
+const deBase64url = t => Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+async function descomprimir(codigo) {
+  const bytes = deBase64url(codigo.slice(1));
+  if (codigo[0] === 'j') return new TextDecoder().decode(bytes);
+  const flujo = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return await new Response(flujo).text();
+}
+const parse = (v, f) => { try { return v == null ? f : JSON.parse(v) ?? f; } catch { return f; } };
+const fecha = t => new Date(t).toLocaleDateString('es-CL', { day: 'numeric', month: 'long' });
+const hace = t => {
+  if (!t) return 'nunca';
+  const d = Math.floor((Date.now() - t) / 864e5);
+  return d <= 0 ? 'hoy' : d === 1 ? 'ayer' : `hace ${d} días`;
+};
+const fLocal = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+let codigoActual = '';
+
+// tooltip compartido de las columnas
+const tip = $('tip');
+function conTip(el, texto) {
+  el.setAttribute('aria-label', texto);
+  const ver = () => { const r = el.getBoundingClientRect(); tip.textContent = texto; tip.style.left = `${r.left + r.width / 2}px`; tip.style.top = `${r.top}px`; tip.classList.add('ver'); };
+  const ocultar = () => tip.classList.remove('ver');
+  el.addEventListener('pointerenter', ver); el.addEventListener('focus', ver);
+  el.addEventListener('pointerleave', ocultar); el.addEventListener('blur', ocultar);
+}
+function columnas(host, valores, etiqueta) {
+  const max = Math.max(1, ...valores);
+  host.replaceChildren(...valores.map((v, i) => {
+    const b = document.createElement('button'); b.type = 'button';
+    if (!v) b.className = 'cero';
+    b.innerHTML = `<i style="height:${(v / max) * 100}%"></i>`;
+    conTip(b, etiqueta(v, i));
+    return b;
+  }));
+}
+function barras(host, filas) {
+  const max = Math.max(1, ...filas.map(f => f[1]));
+  host.replaceChildren(...filas.map(([nombre, n]) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<span class="nom"></span><span class="n">${n}</span><span class="riel"><i style="width:${(n / max) * 100}%"></i></span>`;
+    const [principal, extra] = String(nombre).split(' · ');
+    li.querySelector('.nom').textContent = principal;
+    if (extra) { const s = document.createElement('small'); s.textContent = ` · ${extra}`; li.querySelector('.nom').append(s); }
+    return li;
+  }));
+}
+
+function mostrar(d, guardado) {
+  const uso = parse(d.dallanaUso, null);
+  $('entrada').hidden = true; $('panel').hidden = false; $('cabecera').hidden = false;
+  $('sub').textContent = `Datos del ${fecha(guardado)}${uso ? ` · contando desde el ${fecha(uso.desde)}` : ''}.`;
+  const u = uso || { vis: 0, min: 0, h: Array(24).fill(0), d: {}, c: {}, u: {}, s: {}, l: {} };
+  const diasSet = parse(d.dallanaDias, []);
+  const ultima = Math.max(0, ...Object.values(u.u || {}));
+  const kpis = [
+    [u.vis, 'visitas contadas'],
+    [diasSet.length, 'días distintos que entró'],
+    [`${Math.round(u.min)} min`, 'en total con la página abierta'],
+    [u.vis ? `${(u.min / u.vis).toFixed(1)} min` : '—', 'promedio por visita'],
+    [hace(ultima), 'última actividad']
+  ];
+  $('kpis').replaceChildren(...kpis.map(([v, t]) => { const k = document.createElement('div'); k.className = 'tarjeta kpi'; k.innerHTML = '<b></b><span></span>'; k.querySelector('b').textContent = v; k.querySelector('span').textContent = t; return k; }));
+
+  const usadas = USO_CATEGORIAS.filter(([id]) => u.c[id]).sort((a, b) => u.c[b[0]] - u.c[a[0]]);
+  barras($('usa'), usadas.map(([id, nombre]) => [`${nombre} · ${hace(u.u[id])}`, u.c[id]]));
+  if (!usadas.length) $('usa').innerHTML = '<li class="nunca">Todavía no hay datos: se empiezan a contar desde esta versión.</li>';
+  const nunca = USO_CATEGORIAS.filter(([id]) => !u.c[id] && id !== 'menu');
+  $('nunca').replaceChildren(...nunca.map(([, n]) => { const li = document.createElement('li'); li.textContent = n; return li; }));
+  if (!nunca.length) $('nunca').innerHTML = '<li>¡Ya usó todo! 🎉</li>';
+
+  const dias = Array.from({ length: 30 }, (_, i) => fLocal(Date.now() - (29 - i) * 864e5));
+  columnas($('dias'), dias.map(f => u.d[f] || 0), (v, i) => `${fecha(new Date(`${dias[i]}T12:00`))}: ${Math.round(v)} min`);
+  $('dias').setAttribute('aria-label', 'Minutos por día en los últimos 30 días');
+  $('diasEje').innerHTML = `<span>${fecha(new Date(`${dias[0]}T12:00`))}</span><span>hoy</span>`;
+  columnas($('horas'), u.h || [], (v, i) => `${i}:00–${i}:59 · ${v} ${v === 1 ? 'visita' : 'visitas'}`);
+  $('horas').setAttribute('aria-label', 'Visitas según la hora del día');
+
+  const leidos = new Set(parse(d.dallanaLibrosLeidos, []));
+  $('libros').replaceChildren(...CONTENIDO_LOCAL.cartas.map(c => {
+    const [a = 0, t = 0] = u.l[c.titulo] || [];
+    const tr = document.createElement('tr');
+    const terminado = t || (leidos.has(c.titulo) ? '✓' : 0);
+    if (!a && !terminado) tr.className = 'nunca';
+    tr.innerHTML = '<td></td><td class="num"></td><td class="num"></td>';
+    tr.cells[0].textContent = c.titulo; tr.cells[1].textContent = a || '—'; tr.cells[2].textContent = terminado || '—';
+    return tr;
+  }));
+
+  const secs = Object.entries(u.s || {}).sort((a, b) => b[1] - a[1]);
+  barras($('secciones'), secs);
+  if (!secs.length) $('secciones').innerHTML = '<li class="nunca">Sin datos todavía.</li>';
+
+  const avance = [
+    ['Libritos leídos', `${leidos.size} de ${CONTENIDO_LOCAL.cartas.length}`],
+    ['Sonrisas pedidas', parse(d.dallanaSonrisas, 0)],
+    ['Récord del juego', `${parse(d.dallanaRecordJuego, 0)} puntos`],
+    ['Stickers encontrados', parse(d.dallanaStickers, []).length],
+    ['Recuerdos favoritos', parse(d.dallanaFavorites, []).length]
+  ];
+  $('avance').replaceChildren(...avance.map(([k, v]) => { const tr = document.createElement('tr'); tr.innerHTML = '<td></td><td class="num"></td>'; tr.cells[0].textContent = k; tr.cells[1].textContent = v; return tr; }));
+
+  $('copiar').hidden = !codigoActual;
+}
+
+async function leerCodigo(texto) {
+  const m = String(texto).match(/respaldo=([A-Za-z0-9_-]+)/) || String(texto).trim().match(/^([zj][A-Za-z0-9_-]+)$/);
+  if (!m) throw new Error('No encontré un código de respaldo en ese enlace.');
+  const { t, d } = JSON.parse(await descomprimir(m[1]));
+  codigoActual = m[1];
+  mostrar(d, t);
+}
+
+$('leer').onclick = () => leerCodigo($('codigo').value).catch(e => { $('error').textContent = e.message || 'No se pudo leer ese enlace.'; });
+$('copiar').onclick = async () => {
+  const enlace = `${location.origin}${location.pathname.replace(/[^/]*$/, '')}Dallana.html#respaldo=${codigoActual}`;
+  try { await navigator.clipboard.writeText(enlace); $('copiado').textContent = 'Copiado. Mándaselo por WhatsApp 💌'; }
+  catch { prompt('Copia este enlace:', enlace); }
+};
+
+const hash = location.hash;
+if (/respaldo=/.test(hash)) {
+  history.replaceState(null, '', location.pathname);
+  leerCodigo(hash).catch(() => { $('entrada').hidden = false; $('error').textContent = 'Ese enlace no se pudo leer.'; });
+} else $('entrada').hidden = false;
+</script>
+</body>
+</html>
