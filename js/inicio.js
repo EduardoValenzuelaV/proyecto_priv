@@ -39,10 +39,10 @@
 let diaActual = hoyLocal();
 setInterval(() => {
   const hoy = hoyLocal();
+  if (document.visibilityState === 'visible') registrarDia();   // solo si la está mirando (una pestaña olvidada no cuenta como visita)
   if (hoy === diaActual) return;
   diaActual = hoy;
   actualizarProgreso();
-  registrarDia();
   actualizarContador();
 }, 30000);
 
@@ -51,8 +51,10 @@ setInterval(() => {
    ============================================================ */
 recuperarDesdeEnlace();
 setTimeout(enviarRespaldo, 15000);
+// también al volver a una pestaña que quedó abierta (si no, el resumen diario no saldría nunca)
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(enviarRespaldo, 15000); });
 actualizarContador();
-registrarDia();
+if (document.visibilityState === 'visible') registrarDia();
 actualizarProgreso();
 if (!$('welcome')) saludoAlejandro();
 estadoAlejandro();

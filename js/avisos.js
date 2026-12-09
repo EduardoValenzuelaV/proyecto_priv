@@ -23,6 +23,7 @@ function colaAvisos() {   // lo que lleva más de 3 días sin poder salir se des
 function guardarCola(c) { guardarJSON(COLA_AVISOS, c.slice(-60)); }
 
 function publicarAviso(a, alSalir = false) {
+  if (navigator.onLine === false) return Promise.resolve(false);   // sin internet: a la cola (sendBeacon diría que sí y se perdería)
   const tarde = Date.now() - a.t > 120000 ? ` (a las ${horaCorta(a.t)})` : '';
   const cuerpo = JSON.stringify({ topic: NTFY_TEMA, title: a.titulo, message: a.texto + tarde, tags: String(a.tags || 'heart').split(','), priority: a.prioridad || 3 });
   if (alSalir && navigator.sendBeacon) {
@@ -35,12 +36,15 @@ function publicarAviso(a, alSalir = false) {
 let enviandoCola = false;
 async function enviarPendientes() {
   if (enviandoCola || !NTFY_TEMA || URL_RINCON) return;
-  const cola = colaAvisos(); if (!cola.length) return;
+  if (!colaAvisos().length) return;
   enviandoCola = true;
   try {
-    while (cola.length) {
-      if (!(await publicarAviso(cola[0]))) break;
-      cola.shift(); guardarCola(cola);
+    for (let a; (a = colaAvisos()[0]);) {
+      if (!(await publicarAviso(a))) break;
+      // se vuelve a leer la cola: mientras se enviaba pudo entrar otro aviso
+      const cola = colaAvisos(), i = cola.findIndex(x => x.t === a.t && x.texto === a.texto);
+      if (i >= 0) cola.splice(i, 1);
+      guardarCola(cola);
       await new Promise(r => setTimeout(r, 1200));
     }
   } finally { enviandoCola = false; }
@@ -89,6 +93,11 @@ function equipo() {
   return `${so} · ${nav}`;
 }
 
+function avisarEntrada() {
+  const hora = new Date().toLocaleString('es-CL', { dateStyle: 'short', timeStyle: 'short' });
+  notificar(`abrió la página · ${hora} · ${equipo()}`, quienVisita.startsWith('Alguien') ? 'eyes' : 'heart', 'Visita en tu pagina', 4);
+}
+
 function avisarVisita() {
   try {
     if (!NTFY_TEMA) return;
@@ -105,10 +114,7 @@ function avisarVisita() {
     enviarPendientes();
     setInterval(enviarPendientes, 30000);
     addEventListener('online', enviarPendientes);
-    if (sessionStorage.getItem('dallanaAvisado')) return;
-    sessionStorage.setItem('dallanaAvisado', '1');
-    const hora = new Date().toLocaleString('es-CL', { dateStyle: 'short', timeStyle: 'short' });
-    notificar(`abrió la página · ${hora} · ${equipo()}`, quien ? 'heart' : 'eyes', 'Visita en tu pagina', 4);
+    if (visitaNueva) avisarEntrada();   // la decide js/uso.js
   } catch {}
 }
 // se activa apenas existe, para que un error más abajo en el script no apague los avisos
@@ -161,7 +167,8 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') cerrarTramo();
   else if (!visibleDesde) {
     visibleDesde = Date.now();
-    if (tiempoTotal >= 10000) notificar('volvió a la página', 'eyes');
+    if (visitaNueva) { tiempoTotal = 0; actividad.recuerdos = 0; avisarEntrada(); }   // volvió después de un buen rato: es otra visita
+    else if (tiempoTotal >= 10000) notificar('volvió a la página', 'eyes');
     enviarPendientes();
   }
 });
