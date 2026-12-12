@@ -136,6 +136,11 @@ const CONTENIDO_LOCAL = {
    tipo: 'frase' | 'vale' | 'foto' (foto: ruta) | 'cancion' (cancion: número en PLAYLIST, desde 0) | 'pregunta' (botón para responderle a papá)
    Puedes cambiar cualquier texto; el número de la puertita es su posición (1 a 24).
    ============================================================ */
+/* Calendario en pausa: mientras sea true, ninguna puertita se abre y al tocarla sale este mensaje.
+   Cuando las sorpresas estén listas, cámbialo a false. */
+const ADVIENTO_EN_PAUSA = true;
+const ADVIENTO_MENSAJE_PAUSA = 'Eduardo está trabajando en estos minutos. Gracias por su comprensión y cariño 💛';
+
 const ADVIENTO = [
   {icono:'💌', tipo:'frase', titulo:'Empieza la cuenta regresiva', texto:'Hoy empieza nuestro calendario. Cada día hay una puertita nueva con algo pensado solo para ti. Y la primera sorpresa es esta: alguien en Arauco ya está contando los días contigo.'},
   {icono:'🎵', tipo:'cancion', cancion:0, titulo:'Una canción para hoy', texto:'Ponla, cierra los ojos y haz como que la estamos escuchando juntos.'},

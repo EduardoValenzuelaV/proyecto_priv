@@ -122,6 +122,7 @@
   }
 
   function tocar(n) {
+    if (typeof ADVIENTO_EN_PAUSA !== 'undefined' && ADVIENTO_EN_PAUSA) { enPausa(n); return; }
     const faltan = n - hoy();
     if (faltan > 0) {
       vibrar();
@@ -138,6 +139,19 @@
     } else anotar(`volvió a abrir la puertita ${n} del adviento`);
     abrir(n, nueva);
     pintar();
+  }
+
+  // calendario en pausa (ADVIENTO_EN_PAUSA en config.js): cualquier puertita muestra el aviso de Eduardo
+  function enPausa(n) {
+    const dlg = $('advientoDialog'); if (!dlg) return;
+    $('advientoDiaKicker').textContent = `Día ${n} · Adviento`;
+    $('advientoIcono').textContent = '🛠️';
+    $('advientoDiaTitulo').textContent = 'Un momentito ✨';
+    const cuerpo = $('advientoCuerpo');
+    cuerpo.replaceChildren();
+    const q = el('p', ''); q.textContent = ADVIENTO_MENSAJE_PAUSA; cuerpo.append(q);
+    if (!dlg.open) dlg.showModal();
+    anotar(`tocó la puertita ${n} del adviento (calendario en pausa)`);
   }
 
   function abrir(n, nueva) {
