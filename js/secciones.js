@@ -291,7 +291,9 @@ if (openEnvelopeBtn) openEnvelopeBtn.onclick = () => {
   const movimiento = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const h = new Date().getHours();
   const saludo = h >= 6 && h < 12 ? 'Buenos días' : h >= 12 && h < 20 ? 'Buenas tardes' : 'Buenas noches';
-  const elSaludo = $('portadaSaludo'); if (elSaludo) elSaludo.textContent = `${saludo}, mi Dallana ♥`;
+  const faltanNavidad = diasParaNavidad();
+  const saludoNavidad = !esDiciembre() ? '' : faltanNavidad >= 0 ? 'Feliz Navidad' : 'Felices fiestas';
+  const elSaludo = $('portadaSaludo'); if (elSaludo) elSaludo.textContent = `${saludoNavidad || saludo}, mi Dallana ♥`;
   // el mantel cambia con la hora: mantequilla en la mañana, cereza en la tarde y azul tinta de noche
   cover.classList.toggle('noche', h >= 20 || h < 6);
   cover.classList.toggle('manana', h >= 6 && h < 12);
@@ -304,15 +306,20 @@ if (openEnvelopeBtn) openEnvelopeBtn.onclick = () => {
   if (ahora.getDate() === dia && meses > 0) {
     $('portadaDia').textContent = '¡Cumplemes!';
     $('portadaDiaTexto').textContent = `${meses} ${meses === 1 ? 'mes' : 'meses'} juntos 🎉`;
+  } else if (esDiciembre() && faltanNavidad >= 0) {
+    // diciembre: el post-it cuenta los días para Navidad
+    $('portadaDia').textContent = faltanNavidad === 0 ? '¡Navidad!' : faltanNavidad === 1 ? '¡Mañana!' : `Faltan ${faltanNavidad}`;
+    $('portadaDiaTexto').textContent = faltanNavidad === 0 ? 'Feliz Navidad 🎁' : faltanNavidad === 1 ? 'es Navidad 🎄' : 'días para Navidad';
   } else if (dias > 0) {
     $('portadaDia').textContent = `Día ${dias}`;
   }
   const fecha = ahora.toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' });
-  $('portadaFecha').textContent = fecha.charAt(0).toUpperCase() + fecha.slice(1);
+  $('portadaFecha').textContent = esDiciembre() && faltanNavidad > 1 && ahora.getDate() !== dia ? '🎄 ¡ya casi!' : fecha.charAt(0).toUpperCase() + fecha.slice(1);
 
   // Alejandro escribe su globito letra por letra
   const globo = $('portadaGlobo');
-  const texto = h >= 20 || h < 6 ? '¡Mamá! Llegó una carta de noche… ¿la abres? 🌙' : '¡Mamá! Te llegó una carta… ¿la abres? 💌';
+  const texto = esDiciembre() ? '¡Jo, jo, jo! Mamá, te llegó una carta de Navidad 🎁'
+    : h >= 20 || h < 6 ? '¡Mamá! Llegó una carta de noche… ¿la abres? 🌙' : '¡Mamá! Te llegó una carta… ¿la abres? 💌';
   if (globo) {
     if (!movimiento) { globo.textContent = texto; globo.classList.add('visible'); }
     else setTimeout(() => {

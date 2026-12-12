@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Portada rediseñada y publicada (mantel por hora, Caveat, escena simplificada). Sin tarea abierta. Pendientes a futuro: cofre del día, cartas programadas, más recuerdos pixel, cumplemes automático.
+**Current focus**: Modo Navidad (diciembre) + calendario de adviento + disfraces navideños de Alejandro (1 dic–14 ene), en PR #1 esperando aprobación de Eduardo. Pendientes a futuro: cofre del día, cartas programadas, más recuerdos pixel, cumplemes automático.
 
 **In progress**:
 

@@ -865,6 +865,130 @@ def cartero():
         chispa(d, cx + 29, y(-10))
     return armar(None, adel, det, gr=(19, -1), ojos='felices', boca='sonrisa')
 
+# ---------------- NAVIDAD (temporada: diciembre hasta el 14 de enero) ----------------
+ROJO = (214, 40, 50)
+VERDE = (40, 140, 80)
+VERDE_OSC = (26, 98, 58)
+CAFE = (122, 78, 46)
+CAFE_CLARO = (170, 116, 70)
+NIEVE = (226, 238, 255)
+
+def copos(d, pts):
+    for (sx_, sy_) in pts:
+        d.point([(sx_, sy_ - 1), (sx_, sy_ + 1), (sx_ - 1, sy_), (sx_ + 1, sy_), (sx_, sy_)], fill=NIEVE)
+
+# 1. Reno: astas, nariz roja que brilla y collar con cascabel
+def reno():
+    def adel(d):
+        for sx in (-1, 1):
+            bx = cx + sx * 6
+            d.line([(bx, y(1)), (bx + sx * 3, y(-8)), (bx + sx * 4, y(-15))], fill=CAFE, width=2)
+            d.line([(bx + sx * 3, y(-8)), (bx + sx * 9, y(-11))], fill=CAFE, width=2)
+            d.line([(bx + sx * 4, y(-13)), (bx + sx * 1, y(-18))], fill=CAFE, width=2)
+            d.line([(bx + sx * 8, y(-11)), (bx + sx * 10, y(-16))], fill=CAFE, width=2)
+        d.rectangle([cx - 13, y(24), cx + 13, y(26)], fill=ROJO)
+        d.ellipse([cx - 3, y(26), cx + 3, y(32)], fill=ORO)
+        d.ellipse([cx - 4, y(15), cx + 4, y(22)], fill=(236, 30, 40))
+    def det(d):
+        d.point([(cx - 2, y(16)), (cx - 1, y(16)), (cx - 2, y(17))], fill=(255, 200, 200))
+        for (px, py) in ((cx - 6, y(14)), (cx + 6, y(14)), (cx, y(12)), (cx - 7, y(20)), (cx + 7, y(20))):
+            d.point((px, py), fill=(255, 150, 140))
+        d.line([cx - 2, y(29), cx + 2, y(29)], fill=ORO_OSC)
+        d.point((cx, y(31)), fill=NEGRO)
+        for xx in range(cx - 12, cx + 13, 4):
+            d.point((xx, y(25)), fill=ORO)
+        copos(d, ((cx - 25, y(-12)), (cx + 26, y(-6)), (cx - 28, y(10))))
+    return armar(None, adel, det, ojos='abiertos', boca='sonrisa')
+
+# 2. Viejito Pascuero: gorro, barba blanca, cinturón y saco de regalos
+def pascuero():
+    def atras(d):
+        d.ellipse([cx - 32, y(10), cx - 12, y(32)], fill=CAFE_CLARO)
+        d.polygon([(cx - 27, y(12)), (cx - 17, y(12)), (cx - 20, y(6)), (cx - 24, y(6))], fill=CAFE_CLARO)
+    def adel(d):
+        gorro_cono(d, ROJO, BLANCO, alto=14, caida=10, pompon=BLANCO)
+        d.ellipse([cx - 11, y(21), cx + 11, y(33)], fill=BLANCO)
+        d.polygon([(cx - 8, y(30)), (cx + 8, y(30)), (cx, y(37))], fill=BLANCO)
+        d.rectangle([cx - 14, y(31), cx + 14, y(33)], fill=NEGRO)
+        d.rectangle([cx - 3, y(30), cx + 3, y(34)], fill=ORO)
+    def det(d):
+        d.line([cx - 4, y(22), cx - 1, y(21), cx + 1, y(21), cx + 4, y(22)], fill=(230, 230, 236))
+        d.point([(cx - 6, y(26)), (cx + 5, y(27)), (cx - 2, y(30)), (cx + 2, y(25))], fill=(222, 226, 236))
+        d.rectangle([cx - 1, y(31), cx + 1, y(33)], fill=NEGRO)
+        d.line([cx - 25, y(7), cx - 19, y(7)], fill=ROJO)
+        d.rectangle([cx - 28, y(1), cx - 23, y(6)], fill=VERDE); d.line([cx - 26, y(1), cx - 26, y(6)], fill=ORO)
+        d.rectangle([cx - 21, y(-1), cx - 16, y(6)], fill=(120, 176, 244)); d.line([cx - 21, y(2), cx - 16, y(2)], fill=ROJO)
+        copos(d, ((cx + 26, y(-14)), (cx + 22, y(-22)), (cx - 6, y(-22))))
+    return armar(atras, adel, det, ojos='felices', boca='sonrisa', gl=(19, 0))
+
+# 3. Duende ayudante: gorro verde con cascabel, cuello de picos y regalo en la pinza
+def duende():
+    def adel(d):
+        gorro_cono(d, VERDE, ROJO, alto=16, caida=7, ancho=11)
+        for k in range(-13, 14, 4):
+            d.polygon([(cx + k, y(23)), (cx + k + 4, y(23)), (cx + k + 2, y(28))], fill=ROJO if (k // 4) % 2 else VERDE)
+        px, py = cx + 21, y(-4)
+        d.rectangle([px - 6, py, px + 6, py + 10], fill=(120, 176, 244))
+    def det(d):
+        px_, py_ = cx + 5 + 7, y(-16 + 2 + 3)
+        d.ellipse([px_ - 3, py_ - 2, px_ + 3, py_ + 4], fill=ORO); d.point((px_, py_ + 2), fill=NEGRO)
+        px, py = cx + 21, y(-4)
+        d.line([px, py, px, py + 10], fill=ROJO); d.line([px - 6, py + 4, px + 6, py + 4], fill=ROJO)
+        d.line([(px, py), (px - 3, py - 3)], fill=ROJO); d.line([(px, py), (px + 3, py - 3)], fill=ROJO)
+        for xx in range(cx - 10, cx + 11, 5):
+            d.point((xx, y(-1)), fill=ORO)
+        copos(d, ((cx - 26, y(-8)), (cx - 20, y(-20)), (cx + 28, y(-16))))
+    return armar(None, adel, det, ojos='abiertos', boca='feliz', gr=(19, 2))
+
+# 4. Muñeco de nieve: cuerpo blanco, nariz de zanahoria, sombrero de copa con acebo y bufanda roja
+def muneco_nieve():
+    mapa = {R: (246, 248, 255), r: (204, 216, 238), L: (255, 255, 255), BRI: (255, 255, 255),
+            BELLY: (236, 242, 252), (236, 170, 150): (214, 224, 242), RR: (150, 110, 80)}
+    def tenir(im): teñir(im, mapa)
+    def adel(d):
+        d.ellipse([cx - 14, y(-6), cx + 14, y(-2)], fill=NEGRO)
+        d.rectangle([cx - 8, y(-18), cx + 8, y(-4)], fill=NEGRO)
+        d.rectangle([cx - 8, y(-8), cx + 8, y(-6)], fill=ROJO)
+        bufanda(d, ROJO, (240, 90, 90))
+        d.polygon([(cx - 1, y(17)), (cx + 1, y(20)), (cx + 9, y(19))], fill=(250, 140, 40))
+    def det(d):
+        d.ellipse([cx + 3, y(-10), cx + 7, y(-6)], fill=VERDE)
+        d.point([(cx + 2, y(-9)), (cx + 6, y(-11))], fill=(220, 30, 40))
+        for yy in (28, 32):
+            d.ellipse([cx - 1, y(yy), cx + 1, y(yy + 2)], fill=NEGRO)
+        copos(d, ((cx - 24, y(-12)), (cx - 18, y(-22)), (cx + 26, y(-18)), (cx + 22, y(-6)), (cx - 27, y(8)), (cx + 28, y(10))))
+    return armar(None, adel, det, tenir=tenir, ojos='felices', boca='sonrisa')
+
+# 5. Suéter navideño y chocolate caliente
+def sueter():
+    def tenir(im):
+        p = im.load()
+        for yy in range(y(24), y(38)):
+            for xx in range(cx - 15, cx + 16):
+                c = p[xx, yy]
+                if c[3] and c[:3] in (R, r, L, BELLY, (236, 170, 150), BRI):
+                    fila = yy - y(24)
+                    col = VERDE
+                    if fila in (2, 10):
+                        col = BLANCO if (xx + fila) % 2 else ROJO
+                    elif fila in (5, 6, 7) and (xx - cx) % 8 in (0, 1):
+                        col = BLANCO
+                    p[xx, yy] = col + (255,)
+    def adel(d):
+        gorro_cono(d, ROJO, BLANCO, alto=12, caida=8, pompon=BLANCO)
+        tx, ty = cx + 20, y(-2)
+        d.rectangle([tx - 5, ty, tx + 5, ty + 9], fill=(250, 244, 236))
+        d.arc([tx + 3, ty + 2, tx + 9, ty + 7], 270, 90, fill=(250, 244, 236), width=2)
+    def det(d):
+        tx, ty = cx + 20, y(-2)
+        d.rectangle([tx - 4, ty + 1, tx + 4, ty + 2], fill=(120, 70, 40))
+        corazon(d, tx - 2, ty + 4, ROJO)
+        for k, xx in enumerate((tx - 2, tx + 1, tx + 3)):
+            d.point([(xx, ty - 3 - k % 2), (xx + 1, ty - 5 - k % 2), (xx, ty - 7)], fill=(240, 240, 250))
+        estrella5(d, cx, y(30), 3, ORO)
+        copos(d, ((cx - 25, y(-10)), (cx - 20, y(-20)), (cx + 27, y(-18)), (cx - 27, y(10))))
+    return armar(None, adel, det, tenir=tenir, ojos='felices', boca='sonrisa', gr=(19, 4))
+
 CATEGORIAS = [
     ('Magia', [('Aprendiz de mago', aprendiz_mago), ('Sombrero que habla', sombrero_seleccionador),
                ('Buscador en escoba', buscador_escoba), ('Brujita de pociones', bruja_pociones)]),
@@ -880,6 +1004,8 @@ CATEGORIAS = [
     ('Otros', [('Chef', chef), ('Pirata', pirata), ('Astronauta', astronauta), ('Graduado', graduado),
                ('Vaquero', vaquero), ('Rey', rey), ('Hada', hada), ('Abejita', abejita), ('Marinero', marinero),
                ('Guía de museo', guia_museo), ('Cartero', cartero)]),
+    ('Navidad', [('Reno', reno), ('Viejito pascuero', pascuero), ('Duende ayudante', duende),
+                 ('Muñeco de nieve', muneco_nieve), ('Suéter navideño', sueter)]),
 ]
 
 def ident(nombre):

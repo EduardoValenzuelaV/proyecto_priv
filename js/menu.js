@@ -4,6 +4,7 @@
 
 /* ---------- Menú de accesos: una cinta de estampillas arriba para llegar a todo sin tanto scroll ---------- */
 const ATAJOS = [
+  ['adviento', '🎄', 'Adviento'],   // solo aparece en diciembre (la sección está oculta el resto del año)
   ['musicaSection', '🎵', 'Canción'],
   ['corazonesSection', '💗', 'Corazones'],
   ['juego', '🎮', 'Juego'],
