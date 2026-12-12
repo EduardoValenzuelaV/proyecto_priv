@@ -133,7 +133,10 @@ async function codigoRespaldo() {
   return { codigo, huella: String(h) };
 }
 
+let enviandoRespaldo = false;
 async function enviarRespaldo() {
+  if (enviandoRespaldo || document.visibilityState !== 'visible') return;
+  enviandoRespaldo = true;
   try {
     // va siempre por ntfy (también con servidor): es el único camino a las estadísticas, y solo papá tiene el enlace
     if (!NTFY_RESPALDO || !avisosActivos) return;
@@ -147,7 +150,7 @@ async function enviarRespaldo() {
       message: `${new Date().toLocaleDateString('es-CL')} · ${leidos} libritos leídos.\n${resumenUso()}\nSus estadísticas (y el respaldo si cambia de teléfono):\n${enlace}` });
     const r = await fetch('https://ntfy.sh/', { method: 'POST', body: cuerpo });
     if (r.ok) guardarJSON('dallanaRespaldoEnviado', { t: Date.now(), h: huella });
-  } catch {}
+  } catch {} finally { enviandoRespaldo = false; }
 }
 
 /* Recuperar desde un enlace #respaldo=… : combina sin perder nada (listas se unen, números se quedan con el mayor) */

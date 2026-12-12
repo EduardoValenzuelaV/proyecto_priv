@@ -55,17 +55,26 @@ function registrarUso(texto) {
   } catch {}
 }
 
-/* Visitas y tiempo con la página a la vista */
+/* Visita nueva = la página está a la vista y pasaron más de 30 minutos desde la última vez que la miró.
+   (No sirve sessionStorage: en el celular la pestaña queda abierta por días y contaría como una sola visita.)
+   js/avisos.js usa visitaNueva para mandar «abrió la página». */
+const PAUSA_VISITA = 30 * 60000;
+let visitaNueva = false, ultimaVista = 0;
+function marcarVista() { ultimaVista = Date.now(); try { localStorage.setItem('dallanaUltimaVista', String(ultimaVista)); } catch {} }
+function revisarVisita() {
+  let guardada = 0; try { guardada = Number(localStorage.getItem('dallanaUltimaVista')) || 0; } catch {}
+  visitaNueva = document.visibilityState === 'visible' && Date.now() - Math.max(guardada, ultimaVista) > PAUSA_VISITA;
+  if (document.visibilityState === 'visible') marcarVista();
+  if (visitaNueva) { uso.vis++; uso.h[new Date().getHours()]++; usoHoy(); guardarUso(); }
+}
+revisarVisita();
+
+/* Tiempo con la página a la vista */
 (() => {
-  try {
-    if (!sessionStorage.getItem('dallanaUsoVisita')) {
-      sessionStorage.setItem('dallanaUsoVisita', '1');
-      uso.vis++; uso.h[new Date().getHours()]++; usoHoy(); guardarUso();
-    }
-  } catch {}
   let desde = document.visibilityState === 'visible' ? Date.now() : 0;
   function sumarTiempo() {
     if (!desde) return;
+    marcarVista();
     const ahora = Date.now(), min = Math.min(ahora - desde, 30 * 60000) / 60000;   // tope: 30 min por tramo (pestaña olvidada)
     desde = document.visibilityState === 'visible' ? ahora : 0;
     if (min < 0.05) return;
@@ -75,7 +84,7 @@ function registrarUso(texto) {
     guardarUso();
   }
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') desde = Date.now(); else sumarTiempo();
+    if (document.visibilityState === 'visible') { desde = Date.now(); revisarVisita(); } else sumarTiempo();
   });
   addEventListener('pagehide', sumarTiempo);
   setInterval(sumarTiempo, 60000);
@@ -86,7 +95,7 @@ function resumenUso() {
   const nombre = id => (USO_CATEGORIAS.find(c => c[0] === id) || [, id])[1];
   const top = Object.entries(uso.c).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, n]) => `${nombre(k)} (${n})`);
   const ayer = uso.d[fechaLocal(Date.now() - 864e5)] || 0, hoy = uso.d[fechaLocal()] || 0;
-  return `${uso.vis} visitas · ${Math.round(uso.min)} min en total · hoy ${Math.round(hoy)} min, ayer ${Math.round(ayer)} min.\nLo que más usa: ${top.join(', ') || 'todavía nada'}.`;
+  return `${uso.vis} ${uso.vis === 1 ? 'visita' : 'visitas'} · ${Math.round(uso.min)} min en total · hoy ${Math.round(hoy)} min, ayer ${Math.round(ayer)} min.\nLo que más usa: ${top.join(', ') || 'todavía nada'}.`;
 }
 
 /* ---------- Alejandro se acuerda de lo que hizo ayer (una vez al día, solo si hay algo que recordar) ---------- */
