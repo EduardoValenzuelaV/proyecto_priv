@@ -1967,7 +1967,7 @@ body.navidad{background:
   linear-gradient(180deg,var(--cielo-1) 0%,var(--cielo-2) 36%,var(--cielo-3) 68%,var(--cielo-4) 100%) fixed}
 
 /* Secciones: papel crema y verde menta alternados, con copos suaves */
-body.navidad main>header,body.navidad main>section{background:var(--copos) 0 0/64px 64px,linear-gradient(165deg,var(--tarjeta) 0%,var(--tinte,#fff6ee) 100%)}
+body.navidad main>header,body.navidad main>section:not(.letter-feature){background:var(--copos) 0 0/64px 64px,linear-gradient(165deg,var(--tarjeta) 0%,var(--tinte,#fff6ee) 100%)}
 body.navidad .chapter-kicker{color:var(--pino)!important}
 body.navidad .letter-feature .chapter-kicker{color:#ffe3a3!important}
 body.navidad .chapter-kicker::before{content:"❄ ";color:#8fb8d8}

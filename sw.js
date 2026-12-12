@@ -1,11 +1,11 @@
-const CACHE_NAME = 'dallana-v4.27';
+const CACHE_NAME = 'dallana-v4.28';
 // Solo lo básico para abrir sin internet. Lo demás (fotos, GIF de recuerdos, stickers) se guarda
 // en la caché cuando ella lo ve, así cada actualización no vuelve a bajar varios MB por adelantado.
 // Ojo: no incluir './' — en GitHub Pages la carpeta no tiene index.html y responde 404, y eso
 // hacía fallar toda la instalación (sin modo sin conexión en la página publicada).
 const ASSETS_TO_CACHE = [
   './Dallana.html',
-  './Dallana.css?v=11.4',
+  './Dallana.css?v=11.5',
   './js/config.js?v=4.04',
   './js/base.js?v=4.04',
   './js/libritos.js?v=4.04',
