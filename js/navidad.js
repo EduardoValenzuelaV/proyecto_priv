@@ -19,6 +19,24 @@
       nieve.append(c);
     }
     document.body.append(nieve);
+
+    // nieve de fondo: copos grandes y chicos (algunos con forma de cristal) que caen detrás de las secciones
+    // y también sobre el mantel de la portada; se mecen de lado a lado mientras bajan
+    const fondo = (n, cls) => {
+      const capa = el('div', cls); capa.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < n; i++) {
+        const c = el('i');
+        const cerca = Math.random() < .3;   // los de «cerca» son más grandes, rápidos y nítidos
+        const t = cerca ? 7 + Math.random() * 7 : 3 + Math.random() * 4;
+        c.style.cssText = `--x:${Math.random() * 100}%;--t:${t}px;--d:${(cerca ? 9 : 14) + Math.random() * 10}s;--r:${-Math.random() * 24}s;`
+          + `--m:${(cerca ? 18 : 10) + Math.random() * 20}px;--md:${2.5 + Math.random() * 3}s;--o:${cerca ? .95 : .6 + Math.random() * .25}`;
+        if (Math.random() < .25) c.className = 'cristal';
+        capa.append(c);
+      }
+      return capa;
+    };
+    document.body.append(fondo(70, 'nav-nieve-fondo'));
+    $('welcome')?.prepend(fondo(40, 'nav-nieve-fondo nav-nieve-fondo--portada'));
   }
 
   /* ---------- guirnalda de pino con luces, lazo y acebo en cada sección ---------- */
