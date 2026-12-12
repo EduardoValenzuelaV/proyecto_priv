@@ -57,6 +57,24 @@
     const a = el('div', 'nav-acebo'); a.setAttribute('aria-hidden', 'true'); s.append(a);
   });
 
+  /* ---------- paisaje nevado, nieve acumulada sobre las secciones, ramitos de pino, gorrito y moño ---------- */
+  const deco = cls => { const e = el('div', cls); e.setAttribute('aria-hidden', 'true'); return e; };
+  document.body.append(deco('nav-paisaje'));
+  document.querySelectorAll('main>header, main>section').forEach(s => {
+    if (!s.classList.contains('letter-feature')) s.append(deco('nav-nevado'));
+    s.append(deco('nav-ramito-i'));
+  });
+  document.querySelector('.letter-feature')?.append(deco('nav-mono'));
+  $('albumArt')?.append(deco('nav-gorro'));
+  const portadaNav = $('welcome');
+  if (portadaNav) {
+    // esferas que cuelgan del pino y se mecen, y un arbolito con regalos en la esquina
+    const esferas = deco('nav-esferas');
+    [[8, 60, '#d1343f', 26, 0], [22, 34, '#e2b04a', 20, -.8], [78, 44, '#3d72c4', 22, -1.6], [92, 70, '#d1343f', 28, -2.2]]
+      .forEach(([x, h, c, t, r]) => { const i = el('i'); i.style.cssText = `--x:${x}%;--h:${h}px;--c:${c};--t:${t}px;--r:${r}s`; esferas.append(i); });
+    portadaNav.append(esferas, deco('nav-arbolito'));
+  }
+
   /* ---------- portada y encabezado ---------- */
   const pino = el('div', 'nav-pino-portada'); pino.setAttribute('aria-hidden', 'true');
   $('welcome')?.append(pino);
