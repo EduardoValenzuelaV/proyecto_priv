@@ -27,11 +27,11 @@
   let hoja = null, estado = 'menu', puntos = 0, vidas = 3, cosas = [], chispas = [], textos = [];
   let ultimo = 0, proxima = 0, racha = 0, mejorRacha = 0, nivel = 1, atrapados = 0;
   let iman = 0, escudo = false, invulnerable = 0, mareo = 0, baile = 0, sacudida = 0, banner = null, cuentaHasta = 0;
-  // disfraces: en cada partida Alejandro se va cambiando al azar entre los 39, cada 30–45 s
+  // disfraces: en cada partida Alejandro se va cambiando al azar entre los de la temporada (navideños en diciembre y hasta el 14 de enero), cada 30–45 s
   let bolsaJuego = [], disfrazJuego = null, proximoDisfraz = 0, restanteDisfraz = 0;
   const DISFRAZ_MIN = 30000, DISFRAZ_MAS = 15000;
   function sacarDisfraz() {
-    if (!bolsaJuego.length) bolsaJuego = DISFRACES.filter(d => d !== disfrazJuego).sort(() => Math.random() - .5);
+    if (!bolsaJuego.length) bolsaJuego = disfracesDeTemporada().filter(d => d !== disfrazJuego).sort(() => Math.random() - .5);
     return bolsaJuego.pop();
   }
   function cambiarDisfrazJuego(ahora, anunciar = true) {

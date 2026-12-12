@@ -13,6 +13,18 @@ const guardarJSON = (key, value) => { try { localStorage.setItem(key, JSON.strin
 const esSaludo = id => String(id).startsWith('saludo-');
 const vibrar = () => { if (navigator.vibrate) navigator.vibrate([30, 20, 42]); };
 
+/* Temporada navideña:
+   - La página se viste de Navidad todo diciembre (esDiciembre): nieve, guirnaldas, calendario de adviento.
+   - Alejandro usa solo sus disfraces navideños del 1 de diciembre al 14 de enero (temporadaNavidad);
+     desde el 15 de enero vuelve a sus disfraces de siempre, sin los navideños.
+   Para probar en otra fecha: Dallana.html?navidad=1 (fuerza la Navidad) o ?navidad=0 (la apaga). */
+const FORZAR_NAVIDAD = new URLSearchParams(location.search).get('navidad');
+const esDiciembre = (f = new Date()) => FORZAR_NAVIDAD ? FORZAR_NAVIDAD === '1' : f.getMonth() === 11;
+const temporadaNavidad = (f = new Date()) => FORZAR_NAVIDAD ? FORZAR_NAVIDAD === '1'
+  : f.getMonth() === 11 || (f.getMonth() === 0 && f.getDate() < 15);
+/* Días que faltan para Navidad (0 el 25, negativo después) */
+const diasParaNavidad = (f = new Date()) => Math.round((new Date(f.getFullYear(), 11, 25) - new Date(f.getFullYear(), f.getMonth(), f.getDate())) / 864e5);
+
 /* ============================================================
    ESTADO
    ============================================================ */
@@ -86,6 +98,11 @@ function actualizarContador() {
   const faltan = Math.round((prox - hoy) / 864e5);
   const nombreMeses = `${meses} ${meses === 1 ? 'mes' : 'meses'}`;
   hito.textContent = meses <= 0 ? '' : faltan === 0 ? `¡Hoy cumplimos ${nombreMeses}! 🎉` : `faltan ${faltan} ${faltan === 1 ? 'día' : 'días'} para los ${nombreMeses} 💗`;
+  // diciembre: cuenta regresiva a Navidad
+  const nav = $('coverNavidad'); if (!nav) return;
+  const n = diasParaNavidad(ahora);
+  nav.hidden = !esDiciembre(ahora) || n < 0;
+  nav.innerHTML = n > 1 ? `🎄 Faltan <b>${n}</b> días para Navidad` : n === 1 ? '🎄 ¡Mañana es <b>Navidad</b>!' : '🎁 ¡Feliz <b>Navidad</b>, mi amor!';
 }
 
 /* La postal de Conce cambia con la hora: mañana, tarde o noche */

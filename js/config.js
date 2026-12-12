@@ -131,6 +131,38 @@ const CONTENIDO_LOCAL = {
   ]
 };
 
+/* ============================================================
+   CALENDARIO DE ADVIENTO (se muestra todo diciembre; cada puertita se abre desde su día)
+   tipo: 'frase' | 'vale' | 'foto' (foto: ruta) | 'cancion' (cancion: número en PLAYLIST, desde 0) | 'pregunta' (botón para responderle a papá)
+   Puedes cambiar cualquier texto; el número de la puertita es su posición (1 a 24).
+   ============================================================ */
+const ADVIENTO = [
+  {icono:'💌', tipo:'frase', titulo:'Empieza la cuenta regresiva', texto:'Hoy empieza nuestro calendario. Cada día hay una puertita nueva con algo pensado solo para ti. Y la primera sorpresa es esta: alguien en Arauco ya está contando los días contigo.'},
+  {icono:'🎵', tipo:'cancion', cancion:0, titulo:'Una canción para hoy', texto:'Ponla, cierra los ojos y haz como que la estamos escuchando juntos.'},
+  {icono:'🎬', tipo:'vale', titulo:'Tarde de películas', texto:'Una tarde de películas navideñas, con mantita y snacks elegidos por ti.'},
+  {icono:'⭐', tipo:'frase', titulo:'Tu voz', texto:'Me gusta que cantes aunque creas que nadie te escucha. Yo siempre estoy escuchando, y siempre me encanta.'},
+  {icono:'📸', tipo:'foto', foto:'assets/fotos/Dallana1.jpg', titulo:'Una de mis favoritas', texto:'La miro y vuelvo a ese momento. Gracias por regalarme tantos así.'},
+  {icono:'🪨', tipo:'frase', titulo:'Capas', texto:'Si una geóloga estudiara mi corazón, encontraría una capa nueva por cada día contigo. Ya van muchas, y todas brillan.'},
+  {icono:'🍜', tipo:'vale', titulo:'Cita de comida asiática', texto:'Una cita de comida asiática donde tú eliges todo y yo solo digo «sí, mi amor».'},
+  {icono:'💭', tipo:'pregunta', titulo:'Cuéntame', texto:'¿Qué es lo que más te gusta de la Navidad? Una comida, una tradición, un recuerdo… Quiero saberlo todo.'},
+  {icono:'🦀', tipo:'frase', titulo:'Recado de Alejandro', texto:'«Mamá, papá me pidió que te cuidara mientras él no está. Estoy haciendo mi mejor esfuerzo. Si me porto bien, ¿me das un abrazo?» 🦀'},
+  {icono:'🎶', tipo:'cancion', cancion:6, titulo:'Hasta el final', texto:'Esta canción dice que quiere estar contigo hasta el final. Yo pienso igual.'},
+  {icono:'🍬', tipo:'vale', titulo:'Turrones', texto:'Los turrones que quieras la próxima vez que nos veamos. Sin compartir: todos tuyos.'},
+  {icono:'🌧️', tipo:'frase', titulo:'Bajo la lluvia', texto:'¿Te acuerdas de cuando corrimos bajo la lluvia en nuestro primer cumplemes? Desde ese día la lluvia me cae bien.'},
+  {icono:'📷', tipo:'foto', foto:'assets/fotos/Dallana2.jpg', titulo:'Contigo', texto:'Contigo todo es más bonito. Hasta las fotos.'},
+  {icono:'💪', tipo:'frase', titulo:'Para los días pesados', texto:'Si estás con pruebas o trabajos finales: vas a poder. Y si un día no puedes, también está bien. Yo te espero con un abrazo al final.'},
+  {icono:'📚', tipo:'vale', titulo:'Día de estudio juntos', texto:'Un día de estudio juntos: yo llevo los snacks, tú pones la sabiduría geológica.'},
+  {icono:'🎄', tipo:'frase', titulo:'Nuestra primera Navidad', texto:'Esta es nuestra primera Navidad juntos. No sé cómo será, pero ya sé que va a ser mi favorita.'},
+  {icono:'🎂', tipo:'frase', titulo:'¡Dos meses!', texto:'¡Hoy cumplimos 2 meses! Dos meses de risas, de conversaciones largas y de extrañarte un poquito más cada día. Feliz cumplemes, mi amor.'},
+  {icono:'🎤', tipo:'cancion', cancion:1, titulo:'Para cantar fuerte', texto:'Para escucharla fuerte y cantarla como solo tú sabes.'},
+  {icono:'✨', tipo:'frase', titulo:'Lista de cosas que me gustan de ti', texto:'Versión corta: todo. Versión larga: no me alcanza el calendario.'},
+  {icono:'🥂', tipo:'vale', titulo:'Un brindis', texto:'Una michelada o un vino, tú y yo, brindando por todo lo que viene.'},
+  {icono:'🖼️', tipo:'foto', foto:'assets/fotos/Dallana3.jpg', titulo:'Pequeños instantes', texto:'Pequeños instantes, grandes recuerdos. Quiero muchos más de estos contigo.'},
+  {icono:'🌠', tipo:'pregunta', titulo:'Un deseo para 2027', texto:'Si pudieras pedir un deseo para nosotros en 2027, ¿cuál sería? Yo ya tengo el mío.'},
+  {icono:'🤗', tipo:'vale', titulo:'El abrazo pendiente', texto:'Un abrazo de esos largos, de los que no se sueltan, apenas nos veamos.'},
+  {icono:'🎁', tipo:'frase', titulo:'Nochebuena', texto:'Mañana es Navidad, y quería que la última puertita fuera para decirte gracias: por llegar, por quedarte y por hacer que este diciembre se sintiera tan bonito aunque estemos lejos.\n\nFeliz Nochebuena, mi Dallana. Te quiero muchísimo.', firma:'Tu amorcito'}
+];
+
 const RESPALDO = [
  // Para reírse
   'Alerta: hay alguien sonriendo como tonto mientras piensa en ti. (Soy yo.)',
@@ -239,6 +271,7 @@ const USO_CATEGORIAS = [
   ['recuerdos', 'Recuerdos pixel', /recuerdo pixel/],
   ['sonrisas', 'Pedir sonrisas', /pidió una sonrisa|corazones de hoy/],
   ['mensajeDia', 'Mensaje del día', /mensaje del día/],
+  ['adviento', 'Calendario de adviento', /puertita/],
   ['favoritos', 'Favoritos', /favorito/],
   ['museo', 'Museo', /museo/],
   ['stickers', 'Stickers', /sticker/],

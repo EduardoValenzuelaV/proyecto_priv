@@ -441,6 +441,11 @@ const DISFRACES = [
   ['san-valentin', 'cupido', 'Mamá, ¿quieres ser mi San Valentín? 💘'],
   ['pijama', 'pijama', 'Mami, ¿me cuentas un cuento antes de dormir? 🧸'],
   ['navidad', 'Navidad', '¡Jo, jo, jo! Mamá, en mi carta a Santa solo pedí estar contigo. 🎄'],
+  ['reno', 'reno', '¡Mamá, soy el reno de nariz roja! Mi lucecita te guía hasta los brazos de papá. 🦌'],
+  ['viejito-pascuero', 'viejito pascuero', '¡Jo, jo, jo! Revisé mi lista, mamá: saliste en la de las niñas más lindas. 🎅'],
+  ['duende-ayudante', 'duende', 'Mamá, estoy envolviendo tus regalitos en el taller. ¡No mires! 🎁'],
+  ['muneco-de-nieve', 'muñeco de nieve', 'Mamá, me estoy derritiendo… pero de amor por ti. ☃️'],
+  ['sueter-navideno', 'suéter navideño', 'Mamá, ¿un chocolate calientito y una peli navideña? Yo invito. ☕🎄'],
   ['cumpleanos', 'cumpleaños', '¡Mamá, hagamos una fiesta! Cualquier día contigo hay que celebrarlo. 🎂'],
   ['fantasmita', 'fantasmita', '¡Buuu! ¿Te asusté, mamá? 👻 Es broma, soy yo, Alejandro.'],
   ['ano-nuevo', 'Año Nuevo', '¡Feliz año, mamá! Mi propósito es quererte todavía más. 🎆'],
@@ -455,6 +460,14 @@ const DISFRACES = [
   ['abejita', 'abejita', 'Bzzz… mamá, eres más dulce que la miel. 🐝'],
   ['marinero', 'marinero', '¡Ahoy, mamá! Navegué todos los mares y no encontré a nadie como tú. ⚓']
 ].map(([id, nombre, frase]) => ({ id, nombre, frase }));
+// Disfraces navideños: solo se usan en la temporada navideña (1 de diciembre al 14 de enero, ver temporadaNavidad en base.js)
+const DISFRACES_NAVIDAD = ['navidad', 'reno', 'viejito-pascuero', 'duende-ayudante', 'muneco-de-nieve', 'sueter-navideno'];
+/* Los disfraces que se pueden sortear hoy: en temporada solo los navideños; el resto del año todos menos los navideños.
+   El pijama nunca se sortea (es para dormir). */
+function disfracesDeTemporada() {
+  const navidad = temporadaNavidad();
+  return DISFRACES.filter(d => d.id !== 'pijama' && DISFRACES_NAVIDAD.includes(d.id) === navidad);
+}
 let disfrazActual = null, disfrazBolsa = [], disfracesIniciados = false, alejandroDiceTimer = 0, disfrazTimer = 0;
 
 function urlDisfraz(d) {
@@ -526,8 +539,10 @@ function ponerDisfraz(d, hablar = true) {
 }
 
 function siguienteDisfraz() {
+  const permitidos = disfracesDeTemporada();
+  disfrazBolsa = disfrazBolsa.filter(d => permitidos.includes(d));   // si cambió la temporada, saca los que ya no van
   if (!disfrazBolsa.length) {
-    disfrazBolsa = DISFRACES.filter(d => d.id !== 'pijama' && d !== disfrazActual);
+    disfrazBolsa = permitidos.filter(d => d !== disfrazActual);
     for (let i = disfrazBolsa.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [disfrazBolsa[i], disfrazBolsa[j]] = [disfrazBolsa[j], disfrazBolsa[i]];
@@ -557,6 +572,7 @@ function empezarDisfraces() {
   disfracesIniciados = true;
   if (estadoPorHora() === 'dormir') ponerDisfraz(DISFRACES.find(d => d.id === 'pijama'), false);
   else if (disfrazDelDia()) ponerDisfraz(disfrazDelDia(), false);
+  else if (temporadaNavidad()) ponerDisfraz(siguienteDisfraz(), false);   // en Navidad aparece vestido desde el principio
   programarDisfraz(15000 + Math.random() * 25000);      // el primero, al ratito de entrar
 }
 

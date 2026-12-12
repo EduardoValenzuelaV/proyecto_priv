@@ -1952,3 +1952,118 @@ body.leyendo-libro .alejandro{visibility:hidden}
 .atajo:focus-visible .atajo-in{outline:2px solid var(--vino);outline-offset:1px}
 main>section,main>header{scroll-margin-top:92px}
 @media (prefers-reduced-motion:reduce){.atajos{transition:none}.atajo{transition:none}}
+
+/* ============================================================
+   NAVIDAD (todo diciembre: body.navidad, lo pone js/navidad.js)
+   ============================================================ */
+:root{
+  --pino:#2f6b4f;--pino-osc:#1f4c38;--pino-claro:#e6f1e8;--nieve:#ffffff;
+  --copos:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg stroke='%232f6b4f' stroke-opacity='.10' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M20 12v16M12 20h16M14.5 14.5l11 11M25.5 14.5l-11 11'/%3E%3Cpath d='M48 40v10M43 45h10M44.5 41.5l7 7M51.5 41.5l-7 7'/%3E%3C/g%3E%3C/svg%3E");
+}
+body.navidad{--tono-1:#fff6ea;--tono-2:#eef5ec;--tono-3:#fff3e6;--tono-4:#edf4ea;--tono-5:#fff1e4;--tono-6:#ecf3e9;--tono-7:#fff0e2;--cielo-1:#cfe0f4;--cielo-2:#e9edf6;--cielo-3:#f8ece4;--cielo-4:#f3d9d3}
+/* Fondo: cielo de invierno con nieve que se acumula abajo */
+body.navidad{background:
+  radial-gradient(620px 440px at 86% 4%,rgba(255,243,212,.9) 0,transparent 70%),
+  linear-gradient(180deg,var(--cielo-1) 0%,var(--cielo-2) 36%,var(--cielo-3) 68%,var(--cielo-4) 100%) fixed}
+
+/* Secciones: papel crema y verde menta alternados, con copos suaves */
+body.navidad main>header,body.navidad main>section{background:var(--copos) 0 0/64px 64px,linear-gradient(165deg,var(--tarjeta) 0%,var(--tinte,#fff6ee) 100%)}
+body.navidad .chapter-kicker{color:var(--pino)!important}
+body.navidad .letter-feature .chapter-kicker{color:#ffe3a3!important}
+body.navidad .chapter-kicker::before{content:"❄ ";color:#8fb8d8}
+
+/* Guirnalda de pino con luces en el borde de arriba de cada sección */
+body.navidad .nav-guirnalda{position:absolute;z-index:3;top:-14px;left:50%;width:min(62%,300px);height:34px;translate:-50% 0;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 34'%3E%3Cpath d='M4 8 Q150 40 296 8' fill='none' stroke='%231f4c38' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M4 8 Q150 40 296 8' fill='none' stroke='%232f6b4f' stroke-width='6' stroke-dasharray='3 4' stroke-linecap='round'/%3E%3Cpath d='M4 8 Q150 40 296 8' fill='none' stroke='%234f9a6a' stroke-width='2' stroke-dasharray='2 7'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+body.navidad .nav-guirnalda i{position:absolute;width:8px;height:11px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 8px 2px color-mix(in srgb,var(--c) 70%,transparent);animation:nav-luz 1.6s ease-in-out infinite alternate;animation-delay:var(--r)}
+body.navidad .nav-guirnalda i::before{content:"";position:absolute;top:-3px;left:2px;width:4px;height:4px;background:#9c6d22;border-radius:1px}
+@keyframes nav-luz{from{opacity:.55}to{opacity:1}}
+body.navidad .nav-lazo{position:absolute;z-index:4;top:-20px;left:50%;translate:-50% 0;width:44px;height:34px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 34'%3E%3Cpath d='M22 15 C10 2 0 6 4 15 C0 24 12 26 22 15Z' fill='%23d1343f' stroke='%23a5222e' stroke-width='1.5'/%3E%3Cpath d='M22 15 C34 2 44 6 40 15 C44 24 32 26 22 15Z' fill='%23d1343f' stroke='%23a5222e' stroke-width='1.5'/%3E%3Cpath d='M20 17 L14 33 M24 17 L30 33' stroke='%23d1343f' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='15' r='4.5' fill='%23e2b04a' stroke='%239c6d22'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Acebo en las esquinas de abajo */
+body.navidad .nav-acebo{position:absolute;z-index:1;width:46px;height:40px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 40'%3E%3Cpath d='M22 22 C14 10 4 14 2 8 C8 8 8 2 14 4 C14 10 20 8 22 14 Z' fill='%232f6b4f' stroke='%231f4c38'/%3E%3Cpath d='M24 22 C32 12 42 16 44 10 C38 10 38 4 32 6 C32 12 26 10 24 16 Z' fill='%233f8460' stroke='%231f4c38'/%3E%3Ccircle cx='20' cy='25' r='5' fill='%23d1343f'/%3E%3Ccircle cx='28' cy='26' r='5' fill='%23e8505a'/%3E%3Ccircle cx='24' cy='32' r='5' fill='%23b0243a'/%3E%3Ccircle cx='18.5' cy='23.5' r='1.4' fill='%23fff' opacity='.8'/%3E%3C/svg%3E") center/contain no-repeat}
+body.navidad .nav-acebo{right:8px;bottom:8px;scale:-1 1}
+
+/* Nieve que cae sobre toda la página */
+body.navidad .nav-nieve{position:fixed;inset:0;z-index:55;pointer-events:none;overflow:hidden}
+body.navidad .nav-nieve i{position:absolute;top:-12px;left:var(--x);width:var(--t);height:var(--t);border-radius:50%;background:#fff;opacity:.7;box-shadow:0 0 2px rgba(120,150,190,.5);
+  animation:nav-cae var(--d) linear var(--r) infinite}
+@keyframes nav-cae{to{transform:translate(var(--v),105vh)}}
+
+/* Portada: mantel escocés rojo y verde, con ramas de pino arriba */
+body.navidad .envelope,body.navidad .envelope.manana,body.navidad .envelope.noche{--mantel:var(--vino);--fondo-mantel:#fbf3e6;
+  background:
+    radial-gradient(ellipse at 50% 46%,transparent 45%,rgba(60,30,30,.22) 100%),
+    var(--fibra),
+    linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.55) 22px 24px,transparent 24px) 0 0/56px 56px,
+    linear-gradient(transparent 0 22px,rgba(255,255,255,.55) 22px 24px,transparent 24px) 0 0/56px 56px,
+    linear-gradient(90deg,rgba(47,107,79,.42) 0 12px,transparent 12px 40px,rgba(47,107,79,.42) 40px) 0 0/56px 56px,
+    linear-gradient(rgba(47,107,79,.42) 0 12px,transparent 12px 40px,rgba(47,107,79,.42) 40px) 0 0/56px 56px,
+    #c63a43}
+body.navidad .envelope .welcome-label,body.navidad .envelope .welcome-copy,body.navidad .envelope .portada-pista{color:#fff8ea!important;text-shadow:0 2px 0 rgba(90,20,30,.55),0 0 14px rgba(0,0,0,.25)}
+body.navidad .envelope .welcome-resalte{color:#ffe3a3!important}
+body.navidad .nav-pino-portada{position:absolute;z-index:3;top:-6px;left:-10px;right:-10px;height:70px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 70' preserveAspectRatio='none'%3E%3Cg fill='%231f4c38'%3E%3Cpath d='M0 0h400v18c-20 12-30-4-50 10s-30-6-50 8-30-6-50 8-30-6-50 6-30-6-50 8-30-4-50 6-30-6-50-4z'/%3E%3C/g%3E%3Cg fill='%232f6b4f'%3E%3Cpath d='M0 0h400v10c-20 10-30-2-50 8s-30-4-50 6-30-4-50 6-30-4-50 4-30-4-50 6-30-2-50 4-30-4-50-2z'/%3E%3C/g%3E%3C/svg%3E") top/100% 100% no-repeat}
+body.navidad .portada-postit{background:#fff8ea!important;box-shadow:0 6px 14px rgba(60,20,20,.3)!important}
+body.navidad .portada-postit b{color:var(--pino)!important}
+
+/* Encabezado: cuenta regresiva navideña */
+body.navidad .cover-navidad{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:6px 14px;border-radius:999px;background:var(--pino);color:#fff8ea;font:600 15px/1.2 var(--sans);box-shadow:0 6px 16px -8px rgba(31,76,56,.8)}
+body.navidad .cover-navidad b{font:700 20px/1 var(--firma);color:#ffe3a3}
+body.navidad .nav-nieve-postal{position:absolute;z-index:3;top:-9px;left:-6px;right:-6px;height:22px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22' preserveAspectRatio='none'%3E%3Cpath d='M0 12 Q10 0 24 8 T52 6 T84 9 T114 5 T146 9 T176 5 T200 10 V22 H0Z' fill='%23fff'/%3E%3Cpath d='M30 16 q3 6 6 0 M120 16 q3 7 6 0 M170 15 q2 5 5 0' fill='%23fff'/%3E%3C/svg%3E") top/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(80,100,140,.25))}
+
+
+/* Calendario de adviento (sección nueva) */
+#adviento{--tinte:var(--pino-claro);text-align:center}
+#adviento h2{margin:4px 0 2px;font:600 clamp(28px,7vw,40px)/1.1 var(--serif);color:var(--tinta)}
+#adviento .adv-sub{margin:0 0 16px;font:italic 400 16px/1.5 var(--serif);color:var(--tinta-suave)}
+.adv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;margin:0 auto}
+.adv-dia{appearance:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;aspect-ratio:1/1.05;border-radius:10px;display:grid;place-items:center;font:700 22px/1 var(--firma);color:#fff8ea;
+  background:var(--c);border:2px solid color-mix(in srgb,var(--c) 70%,#000);box-shadow:inset 0 -4px 0 rgba(0,0,0,.14)}
+.adv-dia::after{content:"";position:absolute;inset:0;border-radius:8px;background:linear-gradient(90deg,transparent 46%,rgba(226,176,74,.85) 46% 54%,transparent 54%),linear-gradient(transparent 46%,rgba(226,176,74,.85) 46% 54%,transparent 54%)}
+.adv-dia b{position:relative;z-index:1;min-width:30px;padding:3px 4px 1px;border-radius:8px;background:color-mix(in srgb,var(--c) 80%,#000);box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.adv-dia.hoy b{background:#fff3d4;color:#5a3c0c}
+.adv-dia.abierto{background:#fffaf0;color:var(--tinta-suave);border:2px dashed #d8c7b0;box-shadow:none;font-size:24px}
+.adv-dia.abierto::after{display:none}
+.adv-dia.abierto small{position:absolute;top:3px;left:6px;font:600 11px/1 var(--sans);color:#b9a58c}
+.adv-dia.hoy{--c:#e2b04a!important;color:#5a3c0c;animation:adv-hoy 1.4s ease-in-out infinite;box-shadow:0 0 0 3px #fff3d4,0 0 18px 4px rgba(226,176,74,.75)}
+.adv-dia.hoy span{position:absolute;bottom:-9px;left:50%;translate:-50% 0;padding:2px 7px;border-radius:99px;background:var(--vino);color:#fff;font:700 10px/1.3 var(--sans);white-space:nowrap;z-index:2}
+@keyframes adv-hoy{50%{transform:scale(1.06) rotate(-2deg)}}
+.adv-dia.d24{grid-column:span 2;aspect-ratio:auto;min-height:72px;font-size:21px;white-space:nowrap;--c:var(--vino)!important}
+.adv-pie{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 0 0;font:600 18px/1.3 var(--firma);color:var(--pino)}
+.adv-ale{width:72px;height:86px;image-rendering:pixelated;background:url(assets/pixel/disfraces/duende-ayudante.png?v=2) 0 0/864px 946px no-repeat;animation:adv-ale 1.1s steps(12) infinite}
+@keyframes adv-ale{to{background-position:-864px 0}}
+
+/* La carta (08): lazo dorado y nieve cremita */
+body.navidad .letter-feature{--corazones-crema:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg stroke='%23fff3d4' stroke-opacity='.16' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M28 18v20M18 28h20M21 21l14 14M35 21L21 35'/%3E%3C/g%3E%3C/svg%3E")}
+
+
+
+.adv-dia:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.adv-dia.cerrada{filter:saturate(.85)}
+.adv-dia.abierto .adv-icono{font-size:26px;line-height:1}
+.adv-dia.sacude{animation:adv-sacude .45s ease}
+@keyframes adv-sacude{20%,60%{transform:rotate(-6deg)}40%,80%{transform:rotate(6deg)}}
+/* Alejandro reno en la portada (el cartero de diciembre) */
+body.navidad .portada-alejandro-sprite{background-image:url(assets/pixel/disfraces/reno.png?v=2)}
+
+/* Ventanita de cada puertita */
+dialog.adviento-dialog{width:min(440px,calc(100% - 24px));text-align:center;background:var(--copos) 0 0/64px 64px,var(--tarjeta)}
+.adviento-dialog .chapter-kicker{color:var(--pino)}
+.adviento-dialog h2{margin:6px 0 12px;color:var(--vino)}
+.adv-dlg-icono{margin:10px auto 0;font-size:46px;line-height:1;animation:adv-salta .8s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes adv-salta{from{transform:scale(.3) rotate(-20deg);opacity:0}}
+.adv-dlg-cuerpo p{margin:0 0 12px;color:var(--tinta);font:400 19px/1.5 var(--firma)}
+.adv-firma{text-align:right;color:var(--vino)!important;font-weight:700!important}
+.adv-foto{margin:0 auto 14px;padding:8px 8px 10px;width:min(280px,90%);background:#fff;box-shadow:var(--sombra);rotate:-2deg}
+.adv-foto img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.adv-vale{position:relative;margin:4px auto 8px;padding:16px 18px 12px;border:2px dashed var(--oro);border-radius:14px;background:linear-gradient(160deg,#fff8e6,#fdeee0)}
+.adv-vale-titulo{display:block;margin-bottom:6px;color:var(--pino);font:italic 600 26px/1 var(--serif)}
+.adv-vale p{font-size:21px!important}
+.adv-vale-pie{display:block;margin-top:4px;color:var(--tinta-suave);font:600 12px/1.3 var(--sans);letter-spacing:.04em;text-transform:uppercase}
+.adv-accion{margin-top:6px}
+@media (prefers-reduced-motion:reduce){body.navidad .nav-nieve{display:none}.adv-dia.hoy,body.navidad .nav-guirnalda i,.adv-ale,.adv-dlg-icono{animation:none}}
+
