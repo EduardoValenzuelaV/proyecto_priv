@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dallana-v4.23';
+const CACHE_NAME = 'dallana-v4.24';
 // Solo lo básico para abrir sin internet. Lo demás (fotos, GIF de recuerdos, stickers) se guarda
 // en la caché cuando ella lo ve, así cada actualización no vuelve a bajar varios MB por adelantado.
 // Ojo: no incluir './' — en GitHub Pages la carpeta no tiene index.html y responde 404, y eso
@@ -6,18 +6,18 @@ const CACHE_NAME = 'dallana-v4.23';
 const ASSETS_TO_CACHE = [
   './Dallana.html',
   './Dallana.css?v=11.2',
-  './js/config.js?v=4.00',
-  './js/base.js?v=4.00',
-  './js/libritos.js?v=4.00',
-  './js/secciones.js?v=4.00',
-  './js/uso.js?v=4.00',
-  './js/avisos.js?v=4.00',
-  './js/alejandro.js?v=4.00',
-  './js/animaciones.js?v=4.00',
-  './js/juego.js?v=4.00',
-  './js/respaldo.js?v=4.00',
-  './js/menu.js?v=4.00',
-  './js/inicio.js?v=4.00',
+  './js/config.js?v=4.01',
+  './js/base.js?v=4.01',
+  './js/libritos.js?v=4.01',
+  './js/secciones.js?v=4.01',
+  './js/uso.js?v=4.01',
+  './js/avisos.js?v=4.01',
+  './js/alejandro.js?v=4.01',
+  './js/animaciones.js?v=4.01',
+  './js/juego.js?v=4.01',
+  './js/respaldo.js?v=4.01',
+  './js/menu.js?v=4.01',
+  './js/inicio.js?v=4.01',
   './manifest.json',
   './assets/icons/icon-192.png',
   './assets/pixel/alejandro.png?v=5',
