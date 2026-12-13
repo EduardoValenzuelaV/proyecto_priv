@@ -11,10 +11,12 @@
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 
   /* ---------- confeti de verano que cae (en Chile la Navidad es en verano: nada de nieve) ---------- */
+  // en el teléfono, menos partículas (cada una es una capa que el celular mueve 60 veces por segundo)
+  const MOVIL = matchMedia('(pointer: coarse)').matches || innerWidth < 700;
   if (movimiento) {
     const TONOS = ['#e8505a', '#e2b04a', '#3d72c4', '#4f9a4a', '#ff9db0'];
     const nieve = el('div', 'nav-nieve'); nieve.setAttribute('aria-hidden', 'true');
-    for (let i = 0; i < 26; i++) {
+    for (let i = 0, n = MOVIL ? 12 : 22; i < n; i++) {
       const c = el('i');
       c.style.cssText = `--x:${Math.random() * 100}%;--t:${2.5 + Math.random() * 3.5}px;--d:${7 + Math.random() * 9}s;--r:${-Math.random() * 16}s;--v:${(Math.random() - .5) * 80}px;--c:${TONOS[i % 5]};--g:${Math.round(Math.random() * 360)}deg`;
       nieve.append(c);
@@ -36,8 +38,8 @@
       }
       return capa;
     };
-    document.body.append(fondo(70, 'nav-nieve-fondo'));
-    $('welcome')?.prepend(fondo(40, 'nav-nieve-fondo nav-nieve-fondo--portada'));
+    document.body.append(fondo(MOVIL ? 26 : 50, 'nav-nieve-fondo'));
+    $('welcome')?.prepend(fondo(MOVIL ? 16 : 30, 'nav-nieve-fondo nav-nieve-fondo--portada'));
   }
 
   /* ---------- guirnalda de pino con luces, lazo y acebo en cada sección ---------- */

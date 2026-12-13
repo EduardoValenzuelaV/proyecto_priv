@@ -8,6 +8,8 @@ const pixelSVG = (filas, colores, tam = 1) => {
   filas.forEach((f, y) => [...f].forEach((ch, x) => { if (ch !== '.') r += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${colores[ch]}"/>`; }));
   return `<svg viewBox="0 0 ${ancho} ${alto}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
 };
+// el mismo dibujo como imagen (un solo elemento en vez de un <rect> por píxel)
+const pixelURL = (filas, colores) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(pixelSVG(filas, colores).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" '));
 const CORAZON_PIXEL = ['.oo.oo.', 'orrorro', 'orrrrro', '.orrro.', '..oro..', '...o...'];
 const corazonPixel = (relleno, borde = '#8d1f2e') => pixelSVG(CORAZON_PIXEL, { o: borde, r: relleno });
 
@@ -313,7 +315,7 @@ function pintarCielo() {
       const largo = Math.max(...forma.map(f => f.length));
       const nb = document.createElement('i');
       nb.className = `nube nube--${capa}`;
-      nb.innerHTML = pixelSVG(forma.map(f => f.padEnd(largo, '.')), colores);
+      nb.innerHTML = `<img src="${pixelURL(forma.map(f => f.padEnd(largo, '.')), colores)}" alt="" draggable="false">`;
       nb.style.setProperty('--y', `${3 + Math.random() * 82}%`);
       const w = wMin + Math.random() * (wMax - wMin);
       nb.style.setProperty('--w', `${chico ? w * .7 : w}px`);

@@ -530,7 +530,7 @@ function ponerDisfraz(d, hablar = true) {
   const img = new Image();
   img.onload = () => {
     disfrazActual = d;
-    spr.style.backgroundImage = `url("${urlDisfraz(d)}")`;
+    spr.style.setProperty('--hoja', `url("${urlDisfraz(d)}")`);
     if (!sinMovimiento()) { spr.classList.remove('poof'); void spr.offsetWidth; spr.classList.add('poof'); setTimeout(() => spr.classList.remove('poof'), 750); }
     if (d && hablar) {
       alejandroDice(d.frase, `Alejandro ${d.nombre} 🦀`);

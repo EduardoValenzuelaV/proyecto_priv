@@ -567,8 +567,15 @@ const PINTORES = {
   }
 };
 
+// la portada va como UNA imagen (antes era un SVG con cientos de elementos por libro: la página entera pesaba el doble
+// y el navegador la volvía a pintar con su textura de papel a cada rato); se guarda por estilo y alto
+const portadasHechas = new Map();
 function portadaSVG(estilo, alto = 415) {
-  const H = Math.max(360, Math.round(alto));
+  const H = Math.max(360, Math.round(alto)), clave = `${estilo}|${H}`;
+  if (!portadasHechas.has(clave)) portadasHechas.set(clave, 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(portadaSVGTexto(estilo, H).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')));
+  return `<img class="tapa-arte" src="${portadasHechas.get(clave)}" alt="" aria-hidden="true" decoding="async" draggable="false">`;
+}
+function portadaSVGTexto(estilo, H) {
   const pintar = PINTORES[estilo] || PINTORES.nudos;
   const id = `pt${tapaId++}`;
   const textura = `<filter id="${id}t"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .2  0 0 0 .5 -.18"/></filter>`
@@ -903,7 +910,8 @@ function abrirLibro(libro, i, origen = null) {
   const extra = vuela ? 650 : 0;
   document.body.classList.add('leyendo-libro');
   const aleLibro = $('libroAle'), spr = $('alejandroSprite');
-  if (aleLibro && spr) aleLibro.style.setProperty('--ale-img', getComputedStyle(spr).backgroundImage);
+  const hojaAle = spr && getComputedStyle(spr).getPropertyValue('--hoja').trim();
+  if (aleLibro && hojaAle) aleLibro.style.setProperty('--ale-img', hojaAle);
   const globoAle = $('libroAleGlobo'); if (globoAle) globoAle.hidden = true;
   libroAle('escondido');
   setTimeout(() => { if (dlg.open) { libroAle('asoma', 'saludar'); setTimeout(() => { if (dlg.open && !$('libroAle')?.classList.contains('feliz')) libroAle('asoma'); }, 2200); } }, reducir ? 0 : 1700 + extra);

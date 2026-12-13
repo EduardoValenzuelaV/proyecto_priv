@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Ronda 7 (en la rama, sin publicar): la ronda 6 ya está en main (aprobada). Eduardo pidió pino menos «plastilina», cupones con mejor tipografía, stickers según el tema y el taller de fondo, todo priorizando rendimiento. Hecho: ramitas instanciadas en el pino, taller compartido (`js/taller3d/escenario.js`) con texturas precargadas, objetos quietos fusionados (`fusionarEstaticos`), cupón en Fraunces/DM Sans con stickers (`js/taller3d/stickers.js`). Falta que Eduardo apruebe para subir a main.
+**Current focus**: Ronda 8 (en la rama): Eduardo pidió que todo el sitio vaya más fluido. Hecho: DOM 5.400→1.300 (portadas y nubes como imagen), sprites animados por GPU (`hoja-12`), menos partículas navideñas en el teléfono, `js/rendimiento.js` congela lo que no se ve. Rondas 6 y 7 (taller 3D) ya en main.
 
 **In progress**:
 
