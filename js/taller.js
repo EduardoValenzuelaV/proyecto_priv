@@ -1,0 +1,374 @@
+/* ============================================================
+   EL TALLER DE ALEJANDRO (calendario de adviento, todo diciembre)
+   Cada puertita tiene 3 pasos: 1) Alejandro en su taller, 2) el regalo del día (sticker, minijuego,
+   postal, escena o carta) y 3) un adorno para el árbol de Dallana. El 24 trae la estrella y, si están
+   los 24 adornos, el árbol se enciende. El contenido está en config.js (TALLER, STICKERS_TALLER,
+   ADORNOS_TALLER y VALE_ALBUM); los minijuegos en js/taller-juegos.js.
+   Guarda: dallanaTaller (puertitas abiertas = adornos) y dallanaTallerJuegos (minijuegos ganados).
+   ============================================================ */
+(() => {
+  if (!esDiciembre()) return;
+  const sec = $('adviento'), grid = $('advientoGrid'), dlg = $('advientoDialog'), cuerpo = $('tallerCuerpo');
+  if (!sec || !grid || !dlg || !cuerpo || typeof TALLER === 'undefined' || TALLER.length < 24) return;
+  sec.hidden = false;
+
+  const R = 'assets/pixel/taller/', V = '?v=1';
+  const movimiento = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const abiertas = leerSet('dallanaTaller');
+  const ganados = leerSet('dallanaTallerJuegos');
+  const hoy = () => { const f = new Date(); return f.getMonth() === 11 ? f.getDate() : 25; };   // ?navidad=1 fuera de diciembre: todo abierto
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const parrafos = t => String(t || '').trim().split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('');
+
+  const COLORES = ['#c8343f', '#2f6b4f', '#3d72c4', '#b8862f', '#8c3b6e', '#2f8c5a'];
+  const ICONO = { sticker: '⭐', juego: '🎮', postal: '✉️', escena: '🖼️', carta: '💌' };
+  const MANANA = { sticker: '¡un sticker nuevo! ⭐', juego: '¡un minijuego! 🎮', postal: '¡una postal! ✉️', escena: '¡un dibujo de ustedes! 🖼️', carta: '¡una carta de papá! 💌' };
+  const TITULO_TALLER = { pinta: 'Alejandro está pintando…', envuelve: 'Alejandro está envolviendo algo…', hornea: 'Alejandro está horneando…', duerme: 'Alejandro se quedó dormido…', estrella: '¡Llegó la Nochebuena!' };
+  const GLOBO = {
+    pinta: '¡Hola, mamá! Hoy estoy pintando algo para ti… ¡no mires! 🎨',
+    envuelve: '¡Hola, mamá! Hoy te estoy envolviendo algo… ¡no mires! 🙈',
+    hornea: '¡Hola, mamá! Estoy horneando galletas… y algo más para ti 🍪',
+    duerme: 'Zzz… (me quedé dormidito terminando tu regalo) 😴',
+    estrella: '¡Mamá! ¡Es Nochebuena! Te traje algo muy especial ⭐'
+  };
+  // fila del disfraz de duende y lugar del dibujo de la actividad, en % de la escena (taller.gif mide 200x112)
+  const ESCENA = {
+    pinta: { fila: 1, prop: 'pinta', ale: 40, px: 70, pw: 40 },
+    envuelve: { fila: 2, prop: 'envuelve', ale: 42, px: 67, pw: 40 },
+    hornea: { fila: 0, prop: 'hornea', ale: 40, px: 68, pw: 44 },
+    duerme: { fila: 3, prop: 'duerme', ale: 38, px: 66, pw: 48 },
+    estrella: { fila: 8, prop: null, ale: 50 }
+  };
+
+  const tieneSticker = i => {
+    const st = STICKERS_TALLER[i]; if (!st) return false;
+    const p = TALLER[st.dia - 1];
+    return abiertas.has(String(st.dia)) && (p.tipo !== 'juego' || ganados.has(String(st.dia)));
+  };
+  const nStickers = () => STICKERS_TALLER.filter((_, i) => tieneSticker(i)).length;
+  const nAdornos = () => TALLER.filter((_, i) => abiertas.has(String(i + 1))).length;
+  const arbolCompleto = () => nAdornos() >= 24;
+  const adorno = (i, cls = '') => `<i class="tl-ad ${cls}" style="--i:${i}" aria-hidden="true"></i>`;
+  const sticker = (i, cls = '') => `<i class="tl-st ${cls}" style="--i:${i}" aria-hidden="true"></i>`;
+  const fecha = n => {
+    if (n === 24) return 'Nochebuena';
+    const t = new Date(new Date().getFullYear(), 11, n).toLocaleDateString('es-CL', { weekday: 'long', day: 'numeric', month: 'long' });
+    return t.replace(',', '');
+  };
+
+  function escenaTaller(actividad, globo = '') {
+    const e = ESCENA[actividad] || ESCENA.envuelve;
+    return `<div class="tl-escena tl-${actividad}" aria-hidden="true"><img class="fondo" src="${R}taller.gif${V}" alt="" decoding="async">
+      ${e.prop ? `<img class="tl-prop" src="${R}prop-${e.prop}.png${V}" alt="" style="left:${e.px}%;width:${e.pw / 2}%">` : ''}
+      ${actividad === 'estrella' ? `<span class="tl-estrella-sube">${adorno(23)}</span>` : ''}
+      ${actividad === 'duerme' ? '<span class="tl-zzz" style="left:46%">z</span><span class="tl-zzz" style="left:50%">z</span>' : ''}
+      <span class="tl-ale" style="--fila:${e.fila};left:${e.ale}%"></span>
+    </div>${globo ? `<p class="tl-globo" style="--cola:${e.ale}%">${esc(globo)}</p>` : ''}`;
+  }
+
+  /* ---------- la sección ---------- */
+  const arriba = $('tallerArriba'), colecciones = $('tallerColecciones'), pie = $('advientoPie');
+  let pieTimer = 0;
+  const textoPie = () => {
+    const d = hoy();
+    if (d >= 24) return '¡Feliz Navidad, mamá! 🎄';
+    if (d === 23) return 'Mañana: ¡Nochebuena y la estrella! ⭐';
+    return `Mañana: ${MANANA[TALLER[d].tipo] || '¡otra sorpresa!'}`;
+  };
+  const decir = texto => {
+    if (!pie) return;
+    pie.textContent = texto;
+    clearTimeout(pieTimer);
+    pieTimer = setTimeout(() => { pie.textContent = textoPie(); }, 4500);
+  };
+  const pendiente = () => { const d = Math.min(24, hoy()); for (let n = 1; n <= d; n++) if (!abiertas.has(String(n))) return n; return 0; };
+
+  function pintar() {
+    const d = hoy(), dia = Math.min(24, d), hoyAbierta = abiertas.has(String(dia)), falta = pendiente();
+    const act = d > 24 || (d === 24 && hoyAbierta) ? 'estrella' : TALLER[dia - 1].actividad;
+    const globo = d > 24 || (d === 24 && hoyAbierta) ? (arbolCompleto() ? '¡Feliz Navidad, mamá! Tu árbol quedó precioso 🎄✨' : '¡Feliz Navidad, mamá! Todavía te quedan puertitas por abrir 🎁')
+      : hoyAbierta ? (falta ? `¡Ya abriste la de hoy! Pero te quedó pendiente la ${falta} 👀` : '¡Ya abriste la de hoy! Mañana te tengo otra sorpresa 💛')
+      : GLOBO[act];
+    const a = nAdornos(), s = nStickers();
+    if (arriba) {
+      arriba.innerHTML = escenaTaller(act, globo)
+        + `<div class="tl-progreso"><p><span>🎄 Tu árbol: <b>${a}</b> de 24 adornos</span><span>⭐ ${s} de ${STICKERS_TALLER.length}</span></p><div class="tl-barra"><i style="--p:${a / 24 * 100}%"></i></div></div>`;
+      const b = el('button', 'btn tl-hoy'); b.type = 'button';
+      if (falta) {
+        b.textContent = falta === dia ? `🎁 Abrir la puertita de hoy · día ${dia}` : `🎁 Abrir la puertita ${falta} (te quedó pendiente)`;
+        b.onclick = () => tocar(falta);
+      } else {
+        b.textContent = '🎄 Ver mi árbol';
+        b.onclick = () => verArbol();
+      }
+      arriba.append(b);
+    }
+    grid.replaceChildren();
+    TALLER.slice(0, 24).forEach((p, i) => {
+      const n = i + 1, b = el('button', 'adv-dia');
+      b.type = 'button';
+      if (n === 24) b.classList.add('d24');
+      if (abiertas.has(String(n))) {
+        b.classList.add('abierto');
+        const sinGanar = p.tipo === 'juego' && !ganados.has(String(n));
+        b.innerHTML = `<small>${n}</small><span class="adv-icono">${adorno(i)}</span><span class="tipo">${sinGanar ? '🎮' : ICONO[p.tipo] || '🎁'}</span>`;
+        b.setAttribute('aria-label', `Día ${n}: ${ADORNOS_TALLER[i]} (ya abierta${sinGanar ? ', falta ganar el minijuego' : ''})`);
+      } else {
+        if (n > d) b.classList.add('cerrada');
+        if (n === d) b.classList.add('hoy');
+        b.style.setProperty('--c', COLORES[n % COLORES.length]);
+        b.innerHTML = `<b>${n}</b>${n === d ? '<span>¡Ábreme hoy!</span>' : n === 24 ? '<span>Nochebuena ⭐</span>' : ''}`;
+        b.setAttribute('aria-label', n > d ? `Día ${n}: todavía no se puede abrir` : `Abrir la puertita del día ${n}`);
+      }
+      b.addEventListener('click', () => tocar(n));
+      grid.append(b);
+    });
+    if (colecciones) {
+      const mini = TALLER.map((_, i) => abiertas.has(String(i + 1))
+        ? `<span style="left:${SLOTS_ARBOL[i][0] / 1.2}%;top:${SLOTS_ARBOL[i][1] / 1.56}%">${adorno(i)}</span>` : '').join('');
+      const tengo = STICKERS_TALLER.map((_, i) => i).filter(tieneSticker).slice(-3);
+      const rot = ['-10deg', '8deg', '-3deg'], pos = [['2%', '12%'], ['40%', '2%'], ['24%', '40%']];
+      const minis = tengo.length ? tengo.map((i, k) => `<span style="left:${pos[k][0]};top:${pos[k][1]};rotate:${rot[k]}">${sticker(i)}</span>`).join('')
+        : '<span class="vacio">?</span>';
+      colecciones.innerHTML = `<button type="button" class="tl-col" data-ver="arbol"><span class="mini-arbol${arbolCompleto() ? ' encendido' : ''}">${mini}</span><strong>Tu árbol</strong><small>${a} de 24 adornos</small></button>
+        <button type="button" class="tl-col" data-ver="album"><span class="mini-stickers">${minis}</span><strong>Tu álbum</strong><small>${s} de ${STICKERS_TALLER.length} stickers</small></button>`;
+      colecciones.querySelector('[data-ver="arbol"]').onclick = () => verArbol();
+      colecciones.querySelector('[data-ver="album"]').onclick = () => verAlbum();
+    }
+    if (pie) { clearTimeout(pieTimer); pie.textContent = textoPie(); }
+  }
+
+  /* ---------- tocar una puertita ---------- */
+  function tocar(n) {
+    if (typeof ADVIENTO_EN_PAUSA !== 'undefined' && ADVIENTO_EN_PAUSA) { enPausa(n); return; }
+    const faltan = n - hoy();
+    if (faltan > 0) {
+      vibrar();
+      decir(faltan === 1 ? '¡Esa se abre mañana, mamá! 🎁' : `¡Todavía no, mamá! Faltan ${faltan} días para esa puertita 🎁`);
+      const b = grid.children[n - 1];
+      if (b && movimiento) { b.classList.remove('sacude'); void b.offsetWidth; b.classList.add('sacude'); }
+      return;
+    }
+    const nueva = !abiertas.has(String(n));
+    const p = TALLER[n - 1];
+    if (nueva) {
+      abiertas.add(String(n)); guardarSet('dallanaTaller', abiertas);
+      marcarRespaldo();
+      notificar(`abrió la puertita ${n} del taller de Alejandro 🎄 (${p.tipo}: ${p.titulo})`, 'christmas_tree');
+      paso1(n);
+      pintar();
+    } else {
+      anotar(`volvió a abrir la puertita ${n} del taller («${p.titulo}»)`);
+      paso2(n, false);
+    }
+  }
+
+  // calendario en pausa (ADVIENTO_EN_PAUSA en config.js): cualquier puertita muestra el aviso de Eduardo
+  function enPausa(n) {
+    mostrar(`<span class="chapter-kicker">Día ${n} · Taller de Alejandro</span><h2 id="tallerTitulo">Un momentito ✨</h2>
+      <div class="tl-brillo chico"><span class="tl-emoji">🛠️</span></div><p class="tl-texto">${esc(ADVIENTO_MENSAJE_PAUSA)}</p>`);
+    anotar(`tocó la puertita ${n} del taller (en pausa)`);
+  }
+
+  /* ---------- el diálogo ---------- */
+  let detenerJuego = null;
+  const pararJuego = () => { if (detenerJuego) { try { detenerJuego(); } catch {} detenerJuego = null; } };
+  dlg.addEventListener('close', () => { pararJuego(); dlg.classList.remove('tl-24'); });
+
+  function mostrar(html, clase = '') {
+    pararJuego();
+    dlg.classList.toggle('tl-24', clase === 'tl-24');
+    cuerpo.innerHTML = html;
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+    // el contenido cambia de alto entre pasos: Alejandro (que anda por encima) se vuelve a apartar
+    if (typeof apartarseDeCartas === 'function') setTimeout(apartarseDeCartas, 150);
+  }
+  // los 3 pasos arriba; al volver a abrir una puertita se puede saltar entre ellos
+  function pasos(n, paso, libre) {
+    const t = ['Taller', 'Regalo', 'Adorno'];
+    return `<div class="tl-pasos">${t.map((x, i) => {
+      const k = i + 1, cls = k === paso ? 'si' : k < paso || libre ? 'ya' : '';
+      const txt = `${k < paso ? '✓ ' : ''}${k} · ${x}`;
+      return libre && k !== paso ? `<button type="button" class="${cls}" data-paso="${k}">${txt}</button>` : `<span class="${cls}">${txt}</span>`;
+    }).join('')}</div>`;
+  }
+  function enlazarPasos(n) {
+    cuerpo.querySelectorAll('[data-paso]').forEach(b => b.onclick = () => [paso1, paso2, paso3][b.dataset.paso - 1](n, false));
+  }
+  const kicker = (n, txt) => `<span class="chapter-kicker">Día ${n} · ${txt}</span>`;
+  const brillo = (html, cls = '') => `<div class="tl-brillo ${cls}">${html}<span class="tl-chispa" style="left:14%;top:16%">✦</span><span class="tl-chispa" style="right:14%;top:26%">✧</span><span class="tl-chispa" style="left:24%;bottom:16%">✧</span></div>`;
+
+  function paso1(n, nueva = true) {
+    const p = TALLER[n - 1];
+    mostrar(pasos(n, 1, !nueva) + kicker(n, fecha(n)) + escenaTaller(p.actividad)
+      + `<h2 id="tallerTitulo">${TITULO_TALLER[p.actividad] || 'Alejandro está en su taller…'}</h2>
+      <p class="tl-texto">«${esc(p.frase)}»</p>
+      <div class="tl-botones"><button class="btn" type="button" data-ir="2">Ver mi regalito 🎁</button></div>
+      ${n === 1 && nueva ? '<p class="tl-nota">Cada día Alejandro hace algo distinto en el taller: pinta, envuelve, hornea galletas… y a veces se queda dormido 😴</p>' : ''}`);
+    cuerpo.querySelector('[data-ir="2"]').onclick = () => paso2(n, nueva);
+    enlazarPasos(n);
+  }
+
+  function paso2(n, nueva = true) {
+    const p = TALLER[n - 1], cab = pasos(n, 2, !nueva);
+    const seguir = `<button class="btn" type="button" data-ir="3">${n === 24 ? 'Ver la estrella ⭐' : 'Seguir: tu adorno 🎄'}</button>`;
+    const firma = p.firma ? `<p class="tl-firma">— ${esc(p.firma)}</p>` : '';
+    let html = '';
+    if (p.tipo === 'sticker') {
+      const st = STICKERS_TALLER[p.sticker];
+      html = kicker(n, 'tu regalo') + `<h2 id="tallerTitulo">${esc(p.titulo)}</h2>` + brillo(sticker(p.sticker, 'grande'))
+        + `<span class="tl-ficha">⭐ ${esc(st.nombre)} · ${nStickers()} de ${STICKERS_TALLER.length}</span>
+        <p class="tl-texto">«${esc(p.texto)}»</p><div class="tl-botones"><button class="btn" type="button" data-ir="3">Pegarlo en mi álbum ⭐</button></div>`;
+    } else if (p.tipo === 'juego') {
+      juego(n, nueva); return;
+    } else if (p.tipo === 'postal') {
+      html = kicker(n, 'postal') + `<h2 id="tallerTitulo">${esc(p.titulo)}</h2>
+        <div class="tl-postal"><img src="${R}postal-${p.postal}.png${V}" alt="Postal: ${esc(p.lugar)}" decoding="async"><span class="pie">${esc(p.lugar)}</span>
+          <div class="sello" aria-hidden="true"><div><em>🦀</em>CORREO<br>ALEJANDRO</div></div>
+          <div class="matasello" aria-hidden="true">${esc(p.sello)}<br>${n} DIC<br>${new Date().getFullYear()}</div></div>
+        <div class="tl-reverso">${parrafos(p.texto)}${p.firma ? `<p class="f">${esc(p.firma)}</p>` : ''}</div>
+        <div class="tl-botones">${seguir}</div>`;
+    } else if (p.tipo === 'escena') {
+      html = kicker(n, 'un dibujo de ustedes') + `<h2 id="tallerTitulo">${esc(p.titulo)}</h2>
+        <div class="tl-marco"><img src="${esc(p.escena)}${p.escena.includes('?') ? '' : V}" alt="${esc(p.titulo)}" decoding="async"></div>
+        <p class="tl-texto">${esc(p.texto)}</p>${firma}<div class="tl-botones">${seguir}</div>`;
+    } else {   // carta
+      const st = p.sticker != null ? STICKERS_TALLER[p.sticker] : null;
+      html = kicker(n, n === 24 ? 'Nochebuena' : 'una carta') + `<h2 id="tallerTitulo">${esc(p.titulo)}</h2>
+        <div class="tl-carta">${parrafos(p.texto)}${p.firma ? `<p class="f">${esc(p.firma)}</p>` : ''}</div>
+        ${st ? `<p class="tl-nota">Y Alejandro te dejó un sticker especial:</p>${brillo(sticker(p.sticker, 'grande'), 'chico')}<span class="tl-ficha">⭐ ${esc(st.nombre)}</span>` : ''}
+        <div class="tl-botones">${seguir}</div>`;
+    }
+    mostrar(cab + html, n === 24 ? 'tl-24' : '');
+    cuerpo.querySelector('[data-ir="3"]').onclick = () => paso3(n, nueva);
+    enlazarPasos(n);
+  }
+
+  function paso3(n, nueva = true) {
+    const p = TALLER[n - 1], i = n - 1;
+    mostrar(pasos(n, 3, !nueva) + kicker(n, n === 24 ? 'la estrella' : 'adorno para tu árbol')
+      + `<h2 id="tallerTitulo">${esc(ADORNOS_TALLER[i])}</h2>` + brillo(adorno(i, 'grande'))
+      + `<span class="tl-ficha">🎄 Adorno ${n} de 24</span>
+      <p class="tl-texto">«${esc(p.adornoFrase)}»</p>
+      <div class="tl-botones"><button class="btn" type="button" data-ir="arbol">${n === 24 ? 'Ponerla en la punta ⭐' : 'Colgarlo en mi árbol 🎄'}</button></div>`, n === 24 ? 'tl-24' : '');
+    cuerpo.querySelector('[data-ir="arbol"]').onclick = () => verArbol(n);
+    enlazarPasos(n);
+  }
+
+  /* ---------- minijuegos ---------- */
+  function juego(n, nueva) {
+    const p = TALLER[n - 1], st = STICKERS_TALLER[p.sticker], gano = ganados.has(String(n));
+    const cab = pasos(n, 2, !nueva) + kicker(n, 'minijuego') + `<h2 id="tallerTitulo">${esc(p.titulo)}</h2>`;
+    const inicio = () => {
+      mostrar(cab + `<div class="tl-juego-intro">${gano ? brillo(sticker(p.sticker, 'grande'), 'chico') + '<span class="tl-ficha">🏆 ¡Ya lo ganaste! El sticker está en tu álbum</span>' : `<div class="tl-premio">${sticker(p.sticker)}<span>Si ganas, te llevas<br><b>${esc(st.nombre)}</b></span></div>`}
+        <p class="tl-texto chico">${esc(p.texto)}</p></div>
+        <div class="tl-botones"><button class="btn" type="button" data-ir="jugar">${gano ? 'Jugar otra vez 🎮' : '¡A jugar! 🎮'}</button>
+        ${gano || !nueva ? '<button class="btn secondary" type="button" data-ir="3">Ver el adorno 🎄</button>' : ''}</div>`);
+      cuerpo.querySelector('[data-ir="jugar"]').onclick = jugar;
+      cuerpo.querySelector('[data-ir="3"]')?.addEventListener('click', () => paso3(n, nueva));
+      enlazarPasos(n);
+    };
+    const jugar = () => {
+      mostrar(cab + '<div class="tl-juego" id="tallerJuego"></div>');
+      const fn = typeof JUEGOS_TALLER !== 'undefined' && JUEGOS_TALLER[p.juego];
+      if (!fn) { resultado(true); return; }
+      detenerJuego = fn($('tallerJuego'), p, g => setTimeout(() => resultado(g), 350));
+    };
+    const resultado = g => {
+      if (!dlg.open) return;
+      if (g) {
+        const primera = !ganados.has(String(n));
+        if (primera) { ganados.add(String(n)); guardarSet('dallanaTallerJuegos', ganados); marcarRespaldo(); }
+        anotar(`ganó el minijuego «${p.titulo}» del día ${n}${primera ? ` y se llevó el sticker ${st.nombre}` : ''} 🏆`);
+        mostrar(cab + `<p class="tl-gano">¡Ganaste, mamá! 🏆</p>` + brillo(sticker(p.sticker, 'grande'))
+          + `<span class="tl-ficha">⭐ ${esc(st.nombre)} · ${nStickers()} de ${STICKERS_TALLER.length}</span>
+          <div class="tl-botones"><button class="btn" type="button" data-ir="3">Pegarlo en mi álbum ⭐</button></div>`);
+        if (primera && typeof lanzarCelebracion === 'function' && movimiento) lanzarCelebracion();
+        pintar();
+      } else {
+        anotar(`perdió el minijuego «${p.titulo}» del día ${n} (lo puede reintentar)`);
+        mostrar(cab + `${escenaTaller('envuelve')}<p class="tl-gano casi">¡Casi, mamá!</p>
+          <p class="tl-texto">«No pasa nada, yo también me caí como diez veces practicando. ¡Inténtalo otra vez, tú puedes! 💪»</p>
+          <div class="tl-botones"><button class="btn" type="button" data-ir="jugar">Intentar de nuevo 💪</button>
+          <button class="btn secondary" type="button" data-ir="3">Seguir sin sticker</button></div>
+          <p class="tl-nota">Puedes volver a jugar cuando quieras desde la puertita ${n}.</p>`);
+        cuerpo.querySelector('[data-ir="jugar"]').onclick = jugar;
+      }
+      cuerpo.querySelector('[data-ir="3"]').onclick = () => paso3(n, nueva);
+      enlazarPasos(n);
+    };
+    inicio();
+  }
+
+  /* ---------- el árbol ---------- */
+  function verArbol(nuevo = 0) {
+    const completo = arbolCompleto(), a = nAdornos();
+    const colgados = TALLER.map((_, i) => {
+      const n = i + 1, [x, y] = SLOTS_ARBOL[i];
+      const pos = `left:${x / 1.2}%;top:${y / 1.56}%`;
+      return abiertas.has(String(n))
+        ? `<button type="button" class="ad${n === nuevo ? ' nuevo' : ''}${n === 24 ? ' punta' : ''}" style="${pos}" data-n="${n}" aria-label="Día ${n}: ${esc(ADORNOS_TALLER[i])}">${adorno(i)}</button>`
+        : `<span class="vacio${n === 24 ? ' punta' : ''}" style="${pos}">${n}</span>`;
+    }).join('');
+    const faltan = Math.max(0, 24 - Math.min(24, hoy()));
+    const ficha = completo ? '🎄 24 de 24 adornos · ¡completo!' : `🎄 ${a} de 24 adornos${faltan ? ` · faltan ${faltan} día${faltan === 1 ? '' : 's'}` : ''}`;
+    const confeti = completo ? `<div class="tl-confeti" aria-hidden="true">${Array.from({ length: 30 }, (_, i) => `<i style="left:${(i * 37) % 100}%;--d:${(i % 7) * .35}s;background:${['#e2b04a', '#d6343f', '#7fd0a0', '#9ec3ff', '#fff'][i % 5]}"></i>`).join('')}</div>` : '';
+    mostrar(`<span class="chapter-kicker">Diciembre ${new Date().getFullYear()}</span><h2 id="tallerTitulo">${completo ? '¡Tu árbol se encendió! ✨' : 'El árbol de Dallana'}</h2>
+      <div class="tl-arbol-fondo${completo ? ' noche' : ''}">${completo ? '<div class="tl-noche-copos" aria-hidden="true"></div>' : ''}${confeti}
+        <div class="tl-arbol-caja">${completo ? '<span class="estrella-brilla" aria-hidden="true"></span>' : ''}<img class="arbol" src="${R}${completo ? 'arbol-encendido' : 'arbol'}.png${V}" alt="Tu árbol de Navidad">${colgados}</div></div>
+      <span class="tl-ficha" id="tallerArbolFicha">${ficha}</span>
+      <p class="tl-nota" id="tallerArbolNota">${completo ? 'Los 24 adornos están colgados. Feliz Navidad, mi amor 💛' : 'Toca un adorno para recordar qué día lo ganaste. El 24 Alejandro trae la estrella para la punta… y si están todos, el árbol se enciende ✨'}</p>
+      <div class="tl-botones"><button class="btn secondary" type="button" data-ir="album">Ver mi álbum ⭐</button></div>`, completo ? 'tl-24' : '');
+    cuerpo.querySelectorAll('.tl-arbol-caja .ad').forEach(b => b.onclick = () => {
+      const k = +b.dataset.n;
+      $('tallerArbolFicha').textContent = `Día ${k} · ${ADORNOS_TALLER[k - 1]}`;
+      $('tallerArbolNota').textContent = `«${TALLER[k - 1].adornoFrase}»`;
+      cuerpo.querySelectorAll('.tl-arbol-caja .ad.elegido').forEach(x => x.classList.remove('elegido'));
+      b.classList.add('elegido');
+    });
+    cuerpo.querySelector('[data-ir="album"]').onclick = () => verAlbum();
+    if (completo && nuevo === 24) {
+      if (typeof lanzarCelebracion === 'function') lanzarCelebracion();
+      try {
+        if (localStorage.getItem('dallanaTallerEncendido') !== '1') {
+          localStorage.setItem('dallanaTallerEncendido', '1');
+          notificar('completó los 24 adornos: ¡su árbol del taller se encendió! 🎄✨', 'christmas_tree,sparkles');
+        }
+      } catch {}
+    }
+    if (!nuevo) anotar(`miró su árbol del taller (${a} de 24 adornos)`);
+  }
+
+  /* ---------- el álbum ---------- */
+  function verAlbum() {
+    const s = nStickers(), total = STICKERS_TALLER.length, completo = s >= total;
+    const rot = ['-6deg', '5deg', '-3deg', '4deg', '-5deg', '3deg', '-4deg', '6deg', '-2deg', '4deg', '-3deg', '5deg'];
+    const celdas = STICKERS_TALLER.map((st, i) => tieneSticker(i)
+      ? `<div class="st" style="--r:${rot[i % rot.length]}" title="${esc(st.nombre)}">${sticker(i)}<small>Día ${st.dia}</small></div>`
+      : `<div class="st no"><b>?</b><small>Día ${st.dia}</small></div>`).join('');
+    const vale = typeof VALE_ALBUM !== 'undefined' ? VALE_ALBUM : null;
+    mostrar(`<span class="chapter-kicker">Colección de Navidad</span><h2 id="tallerTitulo">El álbum de Dallana</h2>
+      <div class="tl-album">${celdas}</div>
+      <span class="tl-ficha">⭐ ${s} de ${total} stickers</span>
+      ${completo && vale ? `<div class="tl-vale"><span class="tl-vale-titulo">${esc(vale.titulo)}</span><p>${esc(vale.texto)}</p><small>Premio por completar el álbum · Correo Alejandro 🦀</small></div>`
+      : `<p class="tl-nota">Se ganan en las puertitas de sticker, en las cartas y al ganar cada minijuego.${vale ? ' Si completas el álbum, Alejandro te regala un vale especial 🎟️' : ''}</p>`}
+      <div class="tl-botones"><button class="btn secondary" type="button" data-ir="arbol">Ver mi árbol 🎄</button></div>`);
+    cuerpo.querySelector('[data-ir="arbol"]').onclick = () => verArbol();
+    if (completo) {
+      try {
+        if (localStorage.getItem('dallanaTallerAlbum') !== '1') {
+          localStorage.setItem('dallanaTallerAlbum', '1');
+          notificar('completó el álbum de stickers del taller y desbloqueó su vale 🎟️', 'christmas_tree,tada');
+        }
+      } catch {}
+    }
+    anotar(`miró su álbum del taller (${s} de ${total} stickers)`);
+  }
+
+  pintar();
+  // a medianoche aparece la puertita nueva sin recargar
+  let ultimoDia = hoy();
+  setInterval(() => { if (hoy() !== ultimoDia && !dlg.open) { ultimoDia = hoy(); pintar(); } }, 60000);
+})();

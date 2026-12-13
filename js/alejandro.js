@@ -4,14 +4,13 @@
    Se abre solo una vez por versión; después se puede tocar a Alejandro para volver a verlas.
    ============================================================ */
 const NOVEDADES = {
-  version: '2026-11-30b',
+  version: '2026-12-13',
   mensajes: [
-    '¡Mamá! Papá llenó tu rincón de cosas nuevas. Te las cuento rapidito. 🦀',
-    '📚 «Ábreme cuando» ahora es una repisa de libritos mágicos, cada uno con su portada de dragones y varias hojas para leer. ¡Hay uno nuevo: «Ábreme cuando me extrañes»! 🌙',
-    '🎟️ Dentro hay vales para canjear con papá: fotos, citas, tardes tranquilas… ¡Búscalos al final de los libritos!',
-    '⚽ Y en «Ábreme cuando estés orgullosa de ti» hay una celebración muy especial con alguien famoso. ¡SIUUU! 😆',
-    '✨ Desde ahora, cuando papá agregue algo nuevo, tu rincón te avisa y se actualiza solito. ¡Ya no tienes que recargar!',
-    '¡Eso es todo! Si quieres mi secreto, mantenme presionado. 🤫'
+    '¡Mamá! ¡Abrí mi taller de Navidad! 🎄 Está arriba, en «El taller de Alejandro».',
+    '🎁 Cada día te preparo algo: un minijuego, un dibujo de ustedes, una postal, un sticker o una carta de papá… ¡y siempre un adorno para tu árbol!',
+    '🖼️ Papá me pidió un dibujo especial: ustedes dos caminando de la mano por la U, con el Campanil. ¡Te espera en la puertita 4!',
+    '⭐ Junta los stickers en tu álbum, y el 24 llega la estrella… si tienes los 24 adornos, tu árbol se enciende ✨',
+    '📅 Las puertitas de los días que ya pasaron las puedes abrir todas de una; las que vienen, una cada día. ¡Vamos, mamá! 🦀'
   ]
 };
 let alejandroPaso = 0;
@@ -197,7 +196,8 @@ const enCasa = () => !alejandroMoviendo && Math.abs(alejandroPos.x) < 1 && Math.
 
 function zonasCarta() {
   const sel = '#letterDialog[open] .letter-paper, #letterDialog[open] .letter-head, #libroDialog[open] .libro-abierto, '
-    + '#libroDialog[open] .libro-controles, #cartaPapaDialog[open] .carta-papa-papel, #cartaPapaDialog[open] .buzon-lista, #paraPapaDialog[open] form';
+    + '#libroDialog[open] .libro-controles, #cartaPapaDialog[open] .carta-papa-papel, #cartaPapaDialog[open] .buzon-lista, #paraPapaDialog[open] form, '
+    + '#advientoDialog[open]';
   return [...document.querySelectorAll(sel)].map(e => e.getBoundingClientRect()).filter(r => r.width > 0 && r.height > 0);
 }
 

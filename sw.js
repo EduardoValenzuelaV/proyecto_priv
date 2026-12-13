@@ -1,24 +1,26 @@
-const CACHE_NAME = 'dallana-v4.30';
+const CACHE_NAME = 'dallana-v4.31';
 // Solo lo básico para abrir sin internet. Lo demás (fotos, GIF de recuerdos, stickers) se guarda
 // en la caché cuando ella lo ve, así cada actualización no vuelve a bajar varios MB por adelantado.
 // Ojo: no incluir './' — en GitHub Pages la carpeta no tiene index.html y responde 404, y eso
 // hacía fallar toda la instalación (sin modo sin conexión en la página publicada).
 const ASSETS_TO_CACHE = [
   './Dallana.html',
-  './Dallana.css?v=11.6',
-  './js/config.js?v=4.06',
-  './js/base.js?v=4.06',
-  './js/libritos.js?v=4.06',
-  './js/secciones.js?v=4.06',
-  './js/uso.js?v=4.06',
-  './js/avisos.js?v=4.06',
-  './js/alejandro.js?v=4.06',
-  './js/animaciones.js?v=4.06',
-  './js/juego.js?v=4.06',
-  './js/respaldo.js?v=4.06',
-  './js/navidad.js?v=4.06',
-  './js/menu.js?v=4.06',
-  './js/inicio.js?v=4.06',
+  './Dallana.css?v=11.7',
+  './js/config.js?v=4.07',
+  './js/base.js?v=4.07',
+  './js/libritos.js?v=4.07',
+  './js/secciones.js?v=4.07',
+  './js/uso.js?v=4.07',
+  './js/avisos.js?v=4.07',
+  './js/alejandro.js?v=4.07',
+  './js/animaciones.js?v=4.07',
+  './js/juego.js?v=4.07',
+  './js/respaldo.js?v=4.07',
+  './js/navidad.js?v=4.07',
+  './js/taller-juegos.js?v=4.07',
+  './js/taller.js?v=4.07',
+  './js/menu.js?v=4.07',
+  './js/inicio.js?v=4.07',
   './manifest.json',
   './assets/icons/icon-192.png',
   './assets/pixel/alejandro.png?v=5',
@@ -30,6 +32,16 @@ const ASSETS_TO_CACHE = [
   './assets/pixel/dragones.png?v=3',
   './assets/pixel/disfraces/cartero.png?v=2',
   './assets/pixel/disfraces/reno.png?v=2',
+  './assets/pixel/disfraces/duende-ayudante.png?v=2',
+  './assets/pixel/taller/taller.gif?v=1',
+  './assets/pixel/taller/adornos.png?v=1',
+  './assets/pixel/taller/stickers.png?v=1',
+  './assets/pixel/taller/arbol.png?v=1',
+  './assets/pixel/taller/arbol-encendido.png?v=1',
+  './assets/pixel/taller/prop-pinta.png?v=1',
+  './assets/pixel/taller/prop-envuelve.png?v=1',
+  './assets/pixel/taller/prop-hornea.png?v=1',
+  './assets/pixel/taller/prop-duerme.png?v=1',
   './assets/fotos/portada-polaroid.jpg?v=2',
   './assets/fotos/portada-tira.jpg?v=1'
 ];

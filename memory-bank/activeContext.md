@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Modo Navidad (diciembre) + calendario de adviento + disfraces navideños de Alejandro (1 dic–14 ene), en PR #1 esperando aprobación de Eduardo. Pendientes a futuro: cofre del día, cartas programadas, más recuerdos pixel, cumplemes automático.
+**Current focus**: «El taller de Alejandro» (calendario de adviento nuevo, `js/taller.js` + `js/taller-juegos.js`) y escena pixel de la UdeC, en la rama `claude/admiring-mendel-s98ynb`; falta que Eduardo autorice unirlo a main (publicar). Pendientes a futuro: cofre del día, cartas programadas, más recuerdos pixel, cumplemes automático.
 
 **In progress**:
 
@@ -9,6 +9,9 @@
 - [x] Canciones comprimidas a 128 kbps con volumen parejo; la música ya no se precarga en el service worker.
 
 **Decisions (recent)**:
+
+- Taller: del 1 al 12 se abren todas; desde el 13, cada una desde su día (`n <= hoy()`); fuera de diciembre la sección no aparece. Contenido editable en config.js (`TALLER`); `VALE_ALBUM` es un texto propuesto que Eduardo puede cambiar.
+- Pruebas siempre con `Dallana.html?de=prueba` y ntfy bloqueado en Playwright.
 
 - Cartas de papá llegan por ntfy (tema `NTFY_CARTAS` en `js/alejandro.js`); los mensajes de Dallana van al tema de avisos `NTFY_TEMA`. ntfy.sh guarda solo 12 h.
 - Alejandro vive en la capa superior (`popover="manual"`) para seguir visible sobre los diálogos de cartas; nunca camina sobre el texto (`zonasCarta()`).

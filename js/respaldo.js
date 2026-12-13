@@ -100,7 +100,8 @@ if (URL_RINCON) {
 const RESPALDO_CLAVES = ['dallanaSonrisas', 'dallanaDias', 'dallanaLibrosLeidos', 'dallanaLibrosPagina', 'dallanaRecordJuego', 'dallanaUso',
   'dallanaStickers', 'dallanaStickersCompletos', 'dallanaObrasVistas', 'dallanaDreamsDone', 'dallanaLetterUnlocked',
   'dallanaFavorites', 'dallanaSeen', 'dallanaRondaSonrisas', 'dallanaNovedades', 'dallanaTutorialBuzon', 'dallanaCartasBorradas',
-  'dallanaComandosHechos', 'dallanaQuien', 'dallanaRutinas', 'dallanaJuegoSonido', 'dallanaFavoriteTexts', 'dallanaBuzon', 'dallanaAdviento'];
+  'dallanaComandosHechos', 'dallanaQuien', 'dallanaRutinas', 'dallanaJuegoSonido', 'dallanaFavoriteTexts', 'dallanaBuzon', 'dallanaAdviento',
+  'dallanaTaller', 'dallanaTallerJuegos', 'dallanaTallerEncendido', 'dallanaTallerAlbum'];
 const RESPALDO_MAX = 3300;
 
 const aBase64url = bytes => { let s = ''; bytes.forEach(b => { s += String.fromCharCode(b); }); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };

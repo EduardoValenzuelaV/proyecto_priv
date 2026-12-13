@@ -132,40 +132,150 @@ const CONTENIDO_LOCAL = {
 };
 
 /* ============================================================
-   CALENDARIO DE ADVIENTO (se muestra todo diciembre; cada puertita se abre desde su día)
-   tipo: 'frase' | 'vale' | 'foto' (foto: ruta) | 'cancion' (cancion: número en PLAYLIST, desde 0) | 'pregunta' (botón para responderle a papá)
-   Puedes cambiar cualquier texto; el número de la puertita es su posición (1 a 24).
+   EL TALLER DE ALEJANDRO (calendario de adviento: se muestra todo diciembre)
+   Cada puertita tiene 3 pasos: 1) Alejandro en su taller con una frase, 2) el regalo del día
+   y 3) un adorno para el árbol de Dallana (el 24 es la estrella y el árbol se enciende).
+   Del 1 al 12 se abren todas; desde el 13, cada una desde su día.
+   - actividad: lo que hace Alejandro en el taller: 'pinta' | 'envuelve' | 'hornea' | 'duerme' | 'estrella'
+   - tipo:
+       'sticker' → sticker: número en STICKERS_TALLER
+       'juego'   → juego: 'copos' | 'regalos' | 'trineo' | 'memorice' | 'arbol'; al ganarlo se lleva el sticker
+       'postal'  → postal: assets/pixel/taller/postal-<postal>.png; lugar: el pie; sello: el matasellos
+       'escena'  → escena: ruta del GIF
+       'carta'   → texto largo (párrafos separados por una línea en blanco), y puede traer sticker
+   - frase: lo que dice Alejandro · titulo y texto: el regalo · firma · adornoFrase: al recibir el adorno
+   Los dibujos salen de propuesta/taller.py, propuesta/escenas_navidad.py y propuesta/escena_udec.py.
    ============================================================ */
-/* Calendario en pausa: mientras sea true, ninguna puertita se abre y al tocarla sale este mensaje.
-   Cuando las sorpresas estén listas, cámbialo a false. */
-const ADVIENTO_EN_PAUSA = true;
+/* Calendario en pausa: mientras sea true, ninguna puertita se abre y al tocarla sale este mensaje. */
+const ADVIENTO_EN_PAUSA = false;
 const ADVIENTO_MENSAJE_PAUSA = 'Eduardo está trabajando en estos minutos. Gracias por su comprensión y cariño 💛';
 
-const ADVIENTO = [
-  {icono:'💌', tipo:'frase', titulo:'Empieza la cuenta regresiva', texto:'Hoy empieza nuestro calendario. Cada día hay una puertita nueva con algo pensado solo para ti. Y la primera sorpresa es esta: alguien en Arauco ya está contando los días contigo.'},
-  {icono:'🎵', tipo:'cancion', cancion:0, titulo:'Una canción para hoy', texto:'Ponla, cierra los ojos y haz como que la estamos escuchando juntos.'},
-  {icono:'🎬', tipo:'vale', titulo:'Tarde de películas', texto:'Una tarde de películas navideñas, con mantita y snacks elegidos por ti.'},
-  {icono:'⭐', tipo:'frase', titulo:'Tu voz', texto:'Me gusta que cantes aunque creas que nadie te escucha. Yo siempre estoy escuchando, y siempre me encanta.'},
-  {icono:'📸', tipo:'foto', foto:'assets/fotos/Dallana1.jpg', titulo:'Una de mis favoritas', texto:'La miro y vuelvo a ese momento. Gracias por regalarme tantos así.'},
-  {icono:'🪨', tipo:'frase', titulo:'Capas', texto:'Si una geóloga estudiara mi corazón, encontraría una capa nueva por cada día contigo. Ya van muchas, y todas brillan.'},
-  {icono:'🍜', tipo:'vale', titulo:'Cita de comida asiática', texto:'Una cita de comida asiática donde tú eliges todo y yo solo digo «sí, mi amor».'},
-  {icono:'💭', tipo:'pregunta', titulo:'Cuéntame', texto:'¿Qué es lo que más te gusta de la Navidad? Una comida, una tradición, un recuerdo… Quiero saberlo todo.'},
-  {icono:'🦀', tipo:'frase', titulo:'Recado de Alejandro', texto:'«Mamá, papá me pidió que te cuidara mientras él no está. Estoy haciendo mi mejor esfuerzo. Si me porto bien, ¿me das un abrazo?» 🦀'},
-  {icono:'🎶', tipo:'cancion', cancion:6, titulo:'Hasta el final', texto:'Esta canción dice que quiere estar contigo hasta el final. Yo pienso igual.'},
-  {icono:'🍬', tipo:'vale', titulo:'Turrones', texto:'Los turrones que quieras la próxima vez que nos veamos. Sin compartir: todos tuyos.'},
-  {icono:'🌧️', tipo:'frase', titulo:'Bajo la lluvia', texto:'¿Te acuerdas de cuando corrimos bajo la lluvia en nuestro primer cumplemes? Desde ese día la lluvia me cae bien.'},
-  {icono:'📷', tipo:'foto', foto:'assets/fotos/Dallana2.jpg', titulo:'Contigo', texto:'Contigo todo es más bonito. Hasta las fotos.'},
-  {icono:'💪', tipo:'frase', titulo:'Para los días pesados', texto:'Si estás con pruebas o trabajos finales: vas a poder. Y si un día no puedes, también está bien. Yo te espero con un abrazo al final.'},
-  {icono:'📚', tipo:'vale', titulo:'Día de estudio juntos', texto:'Un día de estudio juntos: yo llevo los snacks, tú pones la sabiduría geológica.'},
-  {icono:'🎄', tipo:'frase', titulo:'Nuestra primera Navidad', texto:'Esta es nuestra primera Navidad juntos. No sé cómo será, pero ya sé que va a ser mi favorita.'},
-  {icono:'🎂', tipo:'frase', titulo:'¡Dos meses!', texto:'¡Hoy cumplimos 2 meses! Dos meses de risas, de conversaciones largas y de extrañarte un poquito más cada día. Feliz cumplemes, mi amor.'},
-  {icono:'🎤', tipo:'cancion', cancion:1, titulo:'Para cantar fuerte', texto:'Para escucharla fuerte y cantarla como solo tú sabes.'},
-  {icono:'✨', tipo:'frase', titulo:'Lista de cosas que me gustan de ti', texto:'Versión corta: todo. Versión larga: no me alcanza el calendario.'},
-  {icono:'🥂', tipo:'vale', titulo:'Un brindis', texto:'Una michelada o un vino, tú y yo, brindando por todo lo que viene.'},
-  {icono:'🖼️', tipo:'foto', foto:'assets/fotos/Dallana3.jpg', titulo:'Pequeños instantes', texto:'Pequeños instantes, grandes recuerdos. Quiero muchos más de estos contigo.'},
-  {icono:'🌠', tipo:'pregunta', titulo:'Un deseo para 2027', texto:'Si pudieras pedir un deseo para nosotros en 2027, ¿cuál sería? Yo ya tengo el mío.'},
-  {icono:'🤗', tipo:'vale', titulo:'El abrazo pendiente', texto:'Un abrazo de esos largos, de los que no se sueltan, apenas nos veamos.'},
-  {icono:'🎁', tipo:'frase', titulo:'Nochebuena', texto:'Mañana es Navidad, y quería que la última puertita fuera para decirte gracias: por llegar, por quedarte y por hacer que este diciembre se sintiera tan bonito aunque estemos lejos.\n\nFeliz Nochebuena, mi Dallana. Te quiero muchísimo.', firma:'Tu amorcito'}
+// mismo orden que assets/pixel/taller/stickers.png; dia = puertita que lo regala
+const STICKERS_TALLER = [
+  {nombre:'Alejandro duende', dia:1}, {nombre:'Dragoncito bebé azul', dia:2}, {nombre:'Dragón cereza', dia:5},
+  {nombre:'Dragón gordito mantequilla', dia:6}, {nombre:'Alejandro reno', dia:9}, {nombre:'Dragón lila dormilón', dia:10},
+  {nombre:'Alejandro muñeco de nieve', dia:13}, {nombre:'Dragoncito menta', dia:14}, {nombre:'Alejandro con suéter navideño', dia:17},
+  {nombre:'Dragón estrellado', dia:18}, {nombre:'Dragón arcoíris', dia:22}, {nombre:'Alejandro viejito pascuero', dia:24}
+];
+// premio al completar el álbum (los 12 stickers): cámbialo por lo que quieras regalarle
+const VALE_ALBUM = {titulo:'Vale por una cita sorpresa', texto:'Una salida planeada entera por papá, con todo lo que te gusta. Canjeable con Eduardo cuando tú quieras 💛'};
+// mismo orden que assets/pixel/taller/adornos.png (el adorno N es el de la puertita N)
+const ADORNOS_TALLER = ['Esfera con corazón', 'Galleta de jengibre', 'Cangrejito Alejandro', 'Bastón de caramelo', 'Geoda brillante',
+  'Gorrito navideño', 'Campana dorada', 'Dragoncito azul', 'Copo de nieve', 'Nota musical', 'Calcetín', 'Esfera azul', 'Luna dormilona',
+  'Muñeco de nieve', 'Turrón', 'Esfera verde', 'Corazón de cumplemes', 'Mango de cristal', 'Dragoncito rosa', 'Regalito', 'Velita',
+  'Piña del bosque', 'Esfera dorada', 'Estrella de la punta'];
+
+const TALLER = [
+  {actividad:'pinta', tipo:'sticker', sticker:0,
+    frase:'¡Mamá! Abrí mi taller de Navidad. Hoy pinté tu primer regalo… y quedé manchado entero 🎨',
+    titulo:'¡Tu primer sticker!', texto:'Soy yo, versión duende. Pégame en tu álbum: este mes lo vamos a llenar juntos.',
+    adornoFrase:'El primer adorno para tu árbol: un corazón, para que se sepa de quién es.'},
+  {actividad:'envuelve', tipo:'juego', juego:'copos', sticker:1,
+    frase:'Papá me pidió juntar copos de nieve para tu árbol, pero son muy rápidos… ¿me ayudas? ❄️',
+    titulo:'Atrapa los copos', texto:'Mueve a Alejandro con el dedo y atrapa 20 copos antes de que se acabe el tiempo. ¡Ojo con el carbón!',
+    adornoFrase:'La horneé yo… bueno, papá me ayudó a no quemarla 🍪'},
+  {actividad:'hornea', tipo:'postal', postal:'conce', lugar:'Concepción, con nieve ❄️', sello:'CONCE',
+    frase:'Estaba horneando galletas y llegó el cartero… ¡te mandaron una postal! 💌',
+    titulo:'Saludos desde Conce', texto:'Mi amor: Conce es donde empezó lo nuestro. Imagínatelo nevado, nosotros caminando con bufanda y de la mano. Contigo hasta el frío sería bonito.',
+    firma:'Con amor, Eduardo', adornoFrase:'Para que yo también esté colgadito en tu árbol 🦀'},
+  {actividad:'duerme', tipo:'escena', escena:'assets/pixel/udec.gif',
+    frase:'Me quedé dormidito… pero antes terminé un dibujo de ustedes dos caminando por la U 😴',
+    titulo:'De la mano por la UdeC', texto:'Caminar contigo por la U, con el Campanil mirándonos, los árboles y el pasto. De esas cosas simples que contigo se vuelven mis favoritas. Te amo.',
+    firma:'Eduardo', adornoFrase:'Dulce como tú 🍬'},
+  {actividad:'pinta', tipo:'sticker', sticker:2,
+    frase:'¡Mira, mamá! Pinté un dragón… creo que me quedó un poquito color cereza 🐉',
+    titulo:'¡Sticker nuevo!', texto:'Un dragoncito cereza para tu colección. Dice que te cuida mientras duermes.',
+    adornoFrase:'Para mi geóloga favorita: brilla por dentro, igual que tú 💎'},
+  {actividad:'envuelve', tipo:'juego', juego:'regalos', sticker:3,
+    frase:'Tengo un montón de regalos que envolver y me enredo con la cinta… ¿me echas una mano? 🎀',
+    titulo:'Envuelve los regalos', texto:'Toca el regalo que esté envuelto igualito al pedido de Alejandro: mismo papel, mismo diseño y misma cinta.',
+    adornoFrase:'Para que tu árbol también ande con gorrito 🎅'},
+  {actividad:'hornea', tipo:'postal', postal:'pasarela', lugar:'La pasarela, nevada ❄️', sello:'PASARELA',
+    frase:'Saqué galletas del horno y el cartero trajo otra postal… ¡es de la pasarela! 🦆',
+    titulo:'Saludos desde la pasarela', texto:'Mi amor: en esta pasarela te pregunté si las parejas deberían parecerse o ser distintas. Hoy tengo mi respuesta: deberían ser como nosotros.',
+    firma:'Con amor, Eduardo', adornoFrase:'Para que suene cada vez que te extraño 🔔'},
+  {actividad:'pinta', tipo:'escena', escena:'assets/pixel/taller/escena-estudio.gif',
+    frase:'Hoy pinté otro dibujo de ustedes… ¡y les puse gorritos navideños! 🎨',
+    titulo:'Estudiando juntos (en Navidad)', texto:'Tú explicándome la materia con toda la paciencia del mundo y yo sin entender nada… pero mirándote. Ahora con arbolito y lucecitas.',
+    firma:'Eduardo', adornoFrase:'Un dragoncito azul que voló hasta tu árbol 🐉'},
+  {actividad:'envuelve', tipo:'sticker', sticker:4,
+    frase:'Me disfracé de reno para tirar el trineo de papá… ¡mira mi nariz! 🔴',
+    titulo:'¡Sticker de reno!', texto:'Alejandro reno, listo para llevarle regalos a mamá.',
+    adornoFrase:'Un copo que nunca se derrite ❄️'},
+  {actividad:'hornea', tipo:'juego', juego:'trineo', sticker:5,
+    frase:'Papá me prestó su trineo para repartir regalos… ¡ayúdame a no chocar con los pinos! 🛷',
+    titulo:'Alejandro en trineo', texto:'Toca a la izquierda o a la derecha para cambiar de carril. Junta 12 regalos y esquiva los pinos.',
+    adornoFrase:'Para que tu árbol tenga música 🎵'},
+  {actividad:'hornea', tipo:'postal', postal:'udec', lugar:'La UdeC, nevada ❄️', sello:'UDEC',
+    frase:'Llegó otra postal… ¡es la U con nieve! Nunca había visto el Campanil así ⛄',
+    titulo:'Saludos desde la U', texto:'Mi amor: ¿te imaginas el Campanil con nieve y nosotros caminando por ahí de la mano? Si algún día nieva en Conce, ese es nuestro panorama.',
+    firma:'Con amor, Eduardo', adornoFrase:'Para que te dejen dulces en Navidad 🧦'},
+  {actividad:'duerme', tipo:'escena', escena:'assets/pixel/taller/escena-laguna.gif',
+    frase:'Ups, me dormí… pero antes terminé otro dibujo. ¡Es la laguna! 🦆',
+    titulo:'La laguna en Navidad', texto:'Nuestra tarde en la laguna, ahora con nieve, lucecitas y gorritos. Cualquier lugar es mejor si estoy contigo.',
+    firma:'Eduardo', adornoFrase:'Azul como el cielo de nuestra laguna 💙'},
+  {actividad:'pinta', tipo:'sticker', sticker:6,
+    frase:'Hoy me disfracé de muñeco de nieve… ¡me congelé un poquito! ⛄',
+    titulo:'¡Sticker de muñeco de nieve!', texto:'Un Alejandro muñeco de nieve para tu álbum. ¡Ya vas por más de la mitad!',
+    adornoFrase:'Para que tu árbol tenga lucecita hasta de noche 🌙'},
+  {actividad:'envuelve', tipo:'juego', juego:'memorice', sticker:7,
+    frase:'Desordené todos los adornos del taller… ¿me ayudas a encontrar los pares? 🧩',
+    titulo:'Memorice navideño', texto:'Da vuelta las cartas de a dos y encuentra los 6 pares de adornos.',
+    adornoFrase:'Un muñeco de nieve que te saluda desde tu árbol ⛄'},
+  {actividad:'hornea', tipo:'postal', postal:'talca', lugar:'Talca, con nieve ❄️', sello:'TALCA',
+    frase:'¡Llegó una postal de Talca! Papá sonrió cuando la vio… dice que tú eres su Talca 💛',
+    titulo:'Saludos desde Talca', texto:'Mi Talca: no voy a explicar nuestra frase, porque es nuestra. Solo te digo que cada vez que me acuerdo, sonrío. Y que Arauco siempre está pensando en ti.',
+    firma:'Tu Arauco', adornoFrase:'Un turrón, como los que nos gusta comer juntos 🍬'},
+  {actividad:'pinta', tipo:'escena', escena:'assets/pixel/taller/escena-lluvia.gif',
+    frase:'Pinté el día de su primer cumplemes… ¡y les puse gorritos! 🎅',
+    titulo:'Bajo la lluvia (con gorritos)', texto:'Nuestro primer cumplemes, corriendo de la mano bajo la lluvia. Volvería a mojarme mil veces si es contigo.',
+    firma:'Eduardo', adornoFrase:'Verde como los pinos de Navidad 🌲'},
+  {actividad:'pinta', tipo:'carta', sticker:8,
+    frase:'¡Hoy es su cumplemes! Pinté un corazón gigante y papá te escribió una carta 💌',
+    titulo:'Feliz cumplemes, mi amor',
+    texto:`Mi Dallana:
+
+Hoy cumplimos dos meses juntos, y esta vez nos toca en pleno diciembre, con arbolito y todo. Gracias por cada día, por tu paciencia, por tus risas y por elegirme.
+
+Alejandro y yo te armamos este taller para que diciembre se sienta como un abrazo largo. Y hoy, además de la carta, te ganaste un sticker especial.
+
+Te amo mucho.`,
+    firma:'Feliz cumplemes, Eduardo', adornoFrase:'El corazón de nuestro cumplemes ❤️'},
+  {actividad:'envuelve', tipo:'juego', juego:'copos', dificil:true, sticker:9,
+    frase:'¡Volvió a nevar en el taller! Esta vez los copos caen más rápido… ¿te atreves? ❄️',
+    titulo:'Atrapa los copos (nivel 2)', texto:'Ahora son 28 copos y caen más rápido. ¡Y hay más carbón!',
+    adornoFrase:'Un mango de cristal, dulce y brillante 🥭'},
+  {actividad:'hornea', tipo:'postal', postal:'arauco', lugar:'Arauco, con nieve ❄️', sello:'ARAUCO',
+    frase:'Llegó una postal de Arauco… ¡huele a mar! Papá dice que él es tu Arauco 💙',
+    titulo:'Saludos desde Arauco', texto:'Mi amor: desde Arauco, con el mar de fondo y un montón de ganas de verte. Este Arauco siempre está extrañando a su Talca.',
+    firma:'Tu Arauco', adornoFrase:'Un dragoncito rosa, para que haga pareja con el azul 🐉'},
+  {actividad:'duerme', tipo:'escena', escena:'assets/pixel/taller/escena-dormir.gif',
+    frase:'Shhh… me dormí junto al arbolito, igual que ustedes en este dibujo 😴',
+    titulo:'Dormiditos junto al árbol', texto:'Dormir abrazados con el arbolito encendido. Si pudiera elegir dónde pasar la Navidad, sería ahí: contigo.',
+    firma:'Eduardo', adornoFrase:'Un regalito chiquito, de los muchos que te mereces 🎁'},
+  {actividad:'hornea', tipo:'postal', postal:'mapa', lugar:'De Arauco a Talca 🗺️', sello:'CON AMOR',
+    frase:'Hoy hice un mapa… ¡es el camino de Arauco a Talca! Papá dice que se lo sabe de memoria 🗺️',
+    titulo:'Tú eres mi Arauco y yo soy tu Talca', texto:'No importa cuántos kilómetros haya en el mapa: el camino de Arauco a Talca siempre termina en ti.',
+    firma:'Tu Arauco', adornoFrase:'Una velita para que siempre encuentres el camino a casa 🕯️'},
+  {actividad:'envuelve', tipo:'juego', juego:'arbol', sticker:10,
+    frase:'¡Se me desarmó el arbolito del taller! ¿Me ayudas a armarlo de nuevo? 🎄',
+    titulo:'Arma el árbol', texto:'Toca dos piezas para cambiarlas de lugar hasta que el arbolito quede armado.',
+    adornoFrase:'Una piña del bosque, de los pinos de la U 🌲'},
+  {actividad:'hornea', tipo:'escena', escena:'assets/pixel/taller/escena-cena.gif',
+    frase:'Estoy cocinando para Nochebuena… ¡y les hice un dibujo cenando! 🍔',
+    titulo:'Cena de Nochebuena', texto:'El almuerzo de nuestro cumplemes, versión Nochebuena: con gorritos, lucecitas y yo otra vez lleno con las papas. Mañana es Nochebuena, mi amor.',
+    firma:'Eduardo', adornoFrase:'La última esfera, dorada como esta Navidad ✨'},
+  {actividad:'estrella', tipo:'carta', sticker:11,
+    frase:'¡Es Nochebuena, mamá! Traje la estrella para la punta de tu árbol ⭐',
+    titulo:'Feliz Navidad, mi amor',
+    texto:`Mi Dallana:
+
+Estos 24 adornos son 24 días pensando en ti. Alejandro y yo armamos este arbolito, adorno por adorno, solo para ti.
+
+Gracias por ser mi persona favorita, por cuidarme, por reírte conmigo y por hacer que todo sea más bonito.
+
+Esta es nuestra primera Navidad juntos, y quiero que sea la primera de muchas.`,
+    firma:'Feliz Navidad. Te amo, Eduardo 💛', adornoFrase:'¡La estrella! Ahora tu árbol está completo… y se enciende ✨'}
 ];
 
 const RESPALDO = [

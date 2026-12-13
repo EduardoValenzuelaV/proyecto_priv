@@ -169,7 +169,8 @@ const HITOS_PIXEL = [
   { titulo: 'Dormiditos abrazados', imagen: 'assets/pixel/dormir.gif', frase: 'Tuvimos que dormir porque el Eduardo estaba muy cansadito por sus vecinos JSJSJS' },
   { titulo: 'Estudiando juntos', imagen: 'assets/pixel/estudio.gif', frase: 'Dallana tratando de explicarme la materia y no estoy entendiendo nada' },
   { titulo: 'Los patitos de la pasarela', imagen: 'assets/pixel/pasarela.gif', frase: '' },
-  { titulo: 'La pregunta en la pasarela', imagen: 'assets/pixel/pasarela2.gif', frase: '' }
+  { titulo: 'La pregunta en la pasarela', imagen: 'assets/pixel/pasarela2.gif', frase: '' },
+  { titulo: 'De la mano por la UdeC', imagen: 'assets/pixel/udec.gif?v=1', frase: 'Caminando juntitos por la U, con el Campanil mirándonos.' }
 ].map((h, i) => ({ ...h, sonrisas: (i + 1) * SONRISAS_POR_RECUERDO }));
 const txtSonrisas = n => n === 1 ? '1 sonrisa' : `${n} sonrisas`;
 const hoyLocal = () => new Date().toLocaleDateString('en-CA');
