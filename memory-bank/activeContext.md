@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Ronda 13 (en main): 6 travesuras en la ventana del taller inspiradas en películas navideñas (gruñón verde que roba regalos y le crece el corazón; Mi pobre angelito con adornos, tarro de pintura y plancha; Expreso Polar con boleto dorado; Mi pobre angelito 2 con ventilador de plumas y gorro en llamas; Un duende en Nueva York con guerra de bolas de nieve; viejito pascuero que se cae por la chimenea). Ladrones con 17 poses (`ladrones.png`: pintado, chamuscado, emplumado, chichón, nevado, cojea, huye). Rendimiento: cielo en capa fija aparte y texturas PNG (scroll en celular 12× más liviano). Rondas 11 y 12 en main.
+**Current focus**: Ronda 14 (en rama, falta autorización para main): más fluidez y limpieza de código muerto. Hallazgo: cada cuadro que dibuja el hilo principal recalcula el estilo de TODAS las animaciones CSS que corren (aunque vayan en el compositor), así que importa cuántas corren a la vez: nieve de fondo con una sola animación por destello, menos destellos/estrellas, luces pares de la guirnalda fijas, sin `body:has()`. Rondas 11–13b en main.
 
 **In progress**:
 

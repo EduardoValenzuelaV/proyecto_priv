@@ -18,7 +18,6 @@
   --rosa:#efc0b4;
   --coral:#ff7a6b;
   --durazno:#ffecd9;
-  --lila:#e4edfb;
   --linea:#ece0cf;
   --azul:#3d72c4;
   --azul-claro:#e4edfb;
@@ -29,12 +28,9 @@
   --oro-claro:#f7dd92;
   --oro-oscuro:#9c6d22;
   --madera:#a86f43;
-  --terciopelo:#b0243a;
   --kraft:#efdcbc;
   --kraft-claro:#fbf1de;
   --kraft-oscuro:#cfb184;
-  --mesa:#f4e4cb;
-  --mesa-veta:#e7cba4;
   --cera:#e8505a;
   --postit:#ffe99a;
   --noche:#232a55;
@@ -85,7 +81,6 @@
   --doodle-estrella:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg stroke='%232b2a33' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M40 24l4.5 10 11 1-8.3 7.4 2.5 10.8L40 47.5l-9.7 5.7 2.5-10.8L24.5 35l11-1z' fill='%23f7d154'/%3E%3Cpath d='M40 6v8M40 66v8M8 40h8M64 40h8M16 16l6 6M58 58l6 6M64 16l-6 6M22 58l-6 6' fill='none'/%3E%3C/g%3E%3C/svg%3E");
   --doodle-flor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='%23fff' stroke='%232b2a33' stroke-width='2' transform='translate(40 40)'%3E%3Cellipse cy='-17' rx='10' ry='15'/%3E%3Cellipse cy='-17' rx='10' ry='15' transform='rotate(72)'/%3E%3Cellipse cy='-17' rx='10' ry='15' transform='rotate(144)'/%3E%3Cellipse cy='-17' rx='10' ry='15' transform='rotate(216)'/%3E%3Cellipse cy='-17' rx='10' ry='15' transform='rotate(288)'/%3E%3Ccircle r='7' fill='%23bcd3f5'/%3E%3C/g%3E%3C/svg%3E");
   --doodle-rama:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='60' viewBox='0 0 170 60'%3E%3Cg stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M6 44c40-6 90-6 158-22' fill='none' stroke='%233f9a4a'/%3E%3Cpath d='M120 32c2-14 14-22 24-20-2 12-12 20-24 20z' fill='%23d8efcf' stroke='%233f9a4a'/%3E%3Cpath d='M40 42l-8-16M70 40l4-16M98 37l-14 12' fill='none' stroke='%233f9a4a'/%3E%3Ccircle cx='30' cy='22' r='7' fill='%23ffc2bb' stroke='%23e5574d'/%3E%3Ccircle cx='75' cy='19' r='7' fill='%23ffc2bb' stroke='%23e5574d'/%3E%3Ccircle cx='82' cy='52' r='6' fill='%23ffc2bb' stroke='%23e5574d'/%3E%3C/g%3E%3C/svg%3E");
-  --doodle-esquina:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%232b2a33' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 8v74h74'/%3E%3Cpath d='M10 6c-1.5-3-6-1.5-4.5 1.5L10 12l4.5-4.5C16 4.5 11.5 3 10 6z'/%3E%3Cpath d='M86 82c3-1.5 1.5-6-1.5-4.5L80 82l4.5 4.5c3 1.5 4.5-3 1.5-4.5z'/%3E%3Cpath d='M5 30l5 5 5-5M5 52l5 5 5-5M32 77l5 5-5 5M56 77l5 5-5 5'/%3E%3C/g%3E%3C/svg%3E");
   --doodle-ramita:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70' viewBox='0 0 70 70'%3E%3Cg stroke-linecap='round' stroke-linejoin='round' stroke-width='2'%3E%3Cpath d='M6 66C14 46 26 30 46 18' fill='none' stroke='%233f9a4a'/%3E%3Cpath d='M18 46c-10-2-14-10-12-16 8 2 12 8 12 16zM30 32c0-10 6-16 14-16 0 8-6 14-14 16z' fill='%23d8efcf' stroke='%233f9a4a'/%3E%3Cg transform='translate(52 14)' fill='%23ffc2bb' stroke='%23e5574d'%3E%3Ccircle cx='0' cy='-6' r='5'/%3E%3Ccircle cx='6' cy='0' r='5'/%3E%3Ccircle cx='0' cy='6' r='5'/%3E%3Ccircle cx='-6' cy='0' r='5'/%3E%3Ccircle r='3.2' fill='%23f7d154'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 
@@ -229,7 +224,7 @@ main>section:has(>.sticker--bl,>.sticker--br){padding-bottom:calc(var(--st) - va
 .envelope.manana{--mantel:var(--oro);--tinta-mantel:26%}
 .envelope.noche{--mantel:var(--azul);--fondo-mantel:var(--noche);--tinta-mantel:40%}
 /* Mientras la bienvenida está abierta, los corazones flotan por encima de ella */
-body:has(#welcome:not(.closed)) .heart-drift{z-index:11}
+body.con-portada .heart-drift{z-index:11}
 .envelope.closed{visibility:hidden;opacity:0;pointer-events:none}
 /* Luz: rayos de sol de día; de noche, todo más oscuro con una lámpara cálida */
 .portada-luz{position:absolute;inset:-20%;z-index:0;pointer-events:none;
@@ -1279,7 +1274,7 @@ dialog.juego-dialog{width:min(420px,calc(100% - 20px));max-height:96dvh;padding:
 .juego-racha{padding:1px 7px;border-radius:999px;background:var(--vino);color:#fff!important;font-size:13px;animation:sticker-late .6s ease-in-out}
 .juego-racha[hidden]{display:none}
 /* mientras juega, el Alejandro de la página se esconde (es popover y quedaría encima del juego) */
-body:has(#juegoDialog[open]) #alejandro{visibility:hidden}
+#juegoDialog[open]~#alejandro{visibility:hidden}
 .juego-sonido{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:var(--tarjeta);font-size:17px;cursor:pointer}
 @keyframes sticker-salta{30%{scale:1.18;translate:0 -8px}60%{scale:.95;translate:0 0}}
 .sticker-globo{position:absolute;z-index:30;max-width:min(240px,80vw);padding:6px 11px;border:2px solid var(--vino);border-radius:12px;background:var(--tarjeta);box-shadow:3px 3px 0 var(--vino);color:var(--tinta);font:600 17px/1.25 var(--firma);text-align:center;pointer-events:none;animation:sticker-globo-in .3s cubic-bezier(.2,1.5,.4,1) both;transition:opacity .4s ease}
@@ -1948,7 +1943,7 @@ main>section,main>header{scroll-margin-top:92px}
    NAVIDAD (todo diciembre: body.navidad, lo pone js/navidad.js)
    ============================================================ */
 :root{
-  --pino:#2f6b4f;--pino-osc:#1f4c38;--pino-claro:#e6f1e8;--nieve:#ffffff;
+  --pino:#2f6b4f;--pino-claro:#e6f1e8;
   --copos:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='%23c9962f' fill-opacity='.13'%3E%3Cpath d='M20 10l2.4 7.6 7.6 2.4-7.6 2.4L20 30l-2.4-7.6L10 20l7.6-2.4z'/%3E%3Cpath d='M48 40l1.6 4.4 4.4 1.6-4.4 1.6L48 52l-1.6-4.4L42 46l4.4-1.6z'/%3E%3C/g%3E%3C/svg%3E");
 }
 body.navidad{--tono-1:#fff6ea;--tono-2:#eef5ec;--tono-3:#fff3e6;--tono-4:#edf4ea;--tono-5:#fff1e4;--tono-6:#ecf3e9;--tono-7:#fff0e2;--cielo-1:#cfe0f4;--cielo-2:#e9edf6;--cielo-3:#f8ece4;--cielo-4:#f3d9d3}
@@ -1968,6 +1963,7 @@ body.navidad .nav-guirnalda{position:absolute;z-index:3;top:-14px;left:50%;width
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 34'%3E%3Cpath d='M4 8 Q150 40 296 8' fill='none' stroke='%231f4c38' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M4 8 Q150 40 296 8' fill='none' stroke='%232f6b4f' stroke-width='6' stroke-dasharray='3 4' stroke-linecap='round'/%3E%3Cpath d='M4 8 Q150 40 296 8' fill='none' stroke='%234f9a6a' stroke-width='2' stroke-dasharray='2 7'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 body.navidad .nav-guirnalda i{position:absolute;width:8px;height:11px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 8px 2px color-mix(in srgb,var(--c) 70%,transparent);animation:nav-luz 1.6s ease-in-out infinite alternate;animation-delay:var(--r)}
 body.navidad .nav-guirnalda i::before{content:"";position:absolute;top:-3px;left:2px;width:4px;height:4px;background:#9c6d22;border-radius:1px}
+body.navidad .nav-guirnalda i:nth-child(even){animation:none;opacity:.85}
 @keyframes nav-luz{from{opacity:.55}to{opacity:1}}
 body.navidad .nav-lazo{position:absolute;z-index:4;top:-20px;left:50%;translate:-50% 0;width:44px;height:34px;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 34'%3E%3Cpath d='M22 15 C10 2 0 6 4 15 C0 24 12 26 22 15Z' fill='%23d1343f' stroke='%23a5222e' stroke-width='1.5'/%3E%3Cpath d='M22 15 C34 2 44 6 40 15 C44 24 32 26 22 15Z' fill='%23d1343f' stroke='%23a5222e' stroke-width='1.5'/%3E%3Cpath d='M20 17 L14 33 M24 17 L30 33' stroke='%23d1343f' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='15' r='4.5' fill='%23e2b04a' stroke='%239c6d22'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -2254,13 +2250,12 @@ button.tl-foto-marco img{animation:tl-foto-ver .45s ease}
 body.navidad .nav-nieve-fondo{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 body.navidad .nav-nieve-fondo--portada{position:absolute;z-index:0}
 /* caer y mecerse en el MISMO elemento (antes el vaivén iba en ::before: el doble de capas animadas) */
-body.navidad .nav-nieve-fondo i{position:absolute;top:-20px;left:var(--x);width:var(--t);height:var(--t);opacity:var(--o);animation:nav-cae-fondo var(--d) linear var(--r) infinite,nav-mece var(--md) ease-in-out infinite alternate}
+body.navidad .nav-nieve-fondo i{position:absolute;top:-20px;left:var(--x);width:var(--t);height:var(--t);opacity:var(--o);animation:nav-cae-fondo var(--d) linear var(--r) infinite}
 body.navidad .nav-nieve-fondo i::before{content:"";position:absolute;inset:0;border-radius:50%;background:#ffe9a8;box-shadow:0 0 5px rgba(255,196,80,.85)}
 body.navidad .nav-nieve-fondo i.cristal{width:calc(var(--t) * 1.8);height:calc(var(--t) * 1.8)}
 body.navidad .nav-nieve-fondo i.cristal::before{border-radius:0;box-shadow:none;background:#ffd76a;filter:drop-shadow(0 0 3px rgba(255,190,70,.9));
   clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
-@keyframes nav-cae-fondo{to{transform:translateY(calc(100vh + 40px)) rotate(240deg)}}
-@keyframes nav-mece{from{translate:calc(var(--m) * -1) 0}to{translate:var(--m) 0}}
+@keyframes nav-cae-fondo{0%{transform:translate(0,0) rotate(0deg)}6.25%{transform:translate(calc(var(--m) * 0.71),calc((100vh + 40px) * 0.0625)) rotate(15deg)}12.5%{transform:translate(var(--m),calc((100vh + 40px) * 0.125)) rotate(30deg)}18.75%{transform:translate(calc(var(--m) * 0.71),calc((100vh + 40px) * 0.1875)) rotate(45deg)}25%{transform:translate(0,calc((100vh + 40px) * 0.25)) rotate(60deg)}31.25%{transform:translate(calc(var(--m) * -0.71),calc((100vh + 40px) * 0.3125)) rotate(75deg)}37.5%{transform:translate(calc(var(--m) * -1),calc((100vh + 40px) * 0.375)) rotate(90deg)}43.75%{transform:translate(calc(var(--m) * -0.71),calc((100vh + 40px) * 0.4375)) rotate(105deg)}50%{transform:translate(0,calc((100vh + 40px) * 0.5)) rotate(120deg)}56.25%{transform:translate(calc(var(--m) * 0.71),calc((100vh + 40px) * 0.5625)) rotate(135deg)}62.5%{transform:translate(var(--m),calc((100vh + 40px) * 0.625)) rotate(150deg)}68.75%{transform:translate(calc(var(--m) * 0.71),calc((100vh + 40px) * 0.6875)) rotate(165deg)}75%{transform:translate(0,calc((100vh + 40px) * 0.75)) rotate(180deg)}81.25%{transform:translate(calc(var(--m) * -0.71),calc((100vh + 40px) * 0.8125)) rotate(195deg)}87.5%{transform:translate(calc(var(--m) * -1),calc((100vh + 40px) * 0.875)) rotate(210deg)}93.75%{transform:translate(calc(var(--m) * -0.71),calc((100vh + 40px) * 0.9375)) rotate(225deg)}100%{transform:translate(0,calc(100vh + 40px)) rotate(240deg)}}
 @media (prefers-reduced-motion:reduce){body.navidad .nav-nieve-fondo{display:none}}
 @media (prefers-reduced-motion:reduce){body.navidad .nav-nieve{display:none}.adv-dia.hoy,body.navidad .nav-guirnalda i,.adv-ale::before{animation:none}}
 

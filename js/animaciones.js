@@ -287,7 +287,7 @@ function pintarCielo() {
   const chico = innerWidth < 600;
   if (noche) {
     const cols = ['#ffe7a3', '#ffe7a3', '#ffc2cc', '#bcd3ff'];
-    for (let k = 0, n = chico ? 24 : 44; k < n; k++) {
+    for (let k = 0, n = chico ? 16 : 36; k < n; k++) {
       const e = document.createElement('i');
       e.className = 'estrella';
       e.style.left = `${Math.random() * 100}%`; e.style.top = `${Math.random() * 78}%`;

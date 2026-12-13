@@ -7,6 +7,12 @@
    Usa la clase .fuera-de-vista (en Dallana.css).
    ============================================================ */
 (() => {
+  // el sobre de la portada, una vez abierto, queda escondido: sus animaciones (destellos, polaroid, sello…) se congelan.
+  // body.con-portada reemplaza a un body:has(), que obligaba a revisar toda la página con cada cambio
+  const sobre = document.getElementById('welcome');
+  if (sobre) { const cerrado = () => { const c = sobre.classList.contains('closed');
+      document.body.classList.toggle('con-portada', !c); sobre.classList.toggle('fuera-de-vista', c && !sobre.classList.contains('opening')); };
+    cerrado(); new MutationObserver(cerrado).observe(sobre, { attributes: true, attributeFilter: ['class'] }); }
   if (!('IntersectionObserver' in window)) return;
   const secciones = [...document.querySelectorAll('main>header, main>section')];
   const fondos = () => document.querySelectorAll('#cielo, #heartDrift, .nav-nieve, .nav-nieve-fondo, .nav-paisaje');
@@ -21,8 +27,4 @@
     conVentana = v; secciones.forEach(aplicar); fondos().forEach(aplicar);
   };
   new MutationObserver(revisar).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
-  // el sobre de la portada, una vez abierto, queda escondido: sus animaciones (destellos, polaroid, sello…) se congelan
-  const sobre = document.getElementById('welcome');
-  if (sobre) { const cerrado = () => sobre.classList.toggle('fuera-de-vista', sobre.classList.contains('closed') && !sobre.classList.contains('opening'));
-    cerrado(); new MutationObserver(cerrado).observe(sobre, { attributes: true, attributeFilter: ['class'] }); }
 })();

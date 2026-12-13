@@ -1,4 +1,4 @@
-"""Arte navideño en SVG (pino, corona, guirnalda, acebo, naranja seca, canela, esferas y el diorama del calendario).
+"""Arte navideño en SVG (pino, corona, guirnalda, acebo, naranja seca, canela y esferas).
 Uso: python propuesta/navidad_svg.py  → escribe assets/navidad/*.svg"""
 import math, random, urllib.parse as u
 def uri(s): return 'url("data:image/svg+xml,'+u.quote(s,safe=" =:/,'.-()")+'")'
@@ -73,35 +73,6 @@ arte['canela']=("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 40'><g 
 arte['esfera-roja']=f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46'><defs>{esfera('e','#e0485a','#a01828')}</defs>{bola(20,26,17,'e')}</svg>"
 arte['esfera-oro']=f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46'><defs>{esfera('e','#ffe39a','#b8862f')}</defs>{bola(20,26,17,'e')}</svg>"
 
-# ---------- diorama del calendario: árboles recortados en madera, copos y nieve ----------
-def pino_recortado(cx, base, h, w, relleno, borde):
-  p=[(cx, base-h)]; n=4
-  for k in range(1,n+1):
-    y=base-h+h*k/n; ww=w*(.35+.65*k/n)/2
-    p.append((cx+ww, y)); 
-    if k<n: p.append((cx+ww*.45, y))
-  izq=[(2*cx-x,y) for x,y in reversed(p[1:])]
-  pts=p+izq
-  d='M'+' L'.join(f"{x:.1f} {y:.1f}" for x,y in pts)+'Z'
-  return f"<rect x='{cx-4}' y='{base-2}' width='8' height='12' fill='{borde}'/><path d='{d}' fill='{relleno}' stroke='{borde}' stroke-width='1.5' stroke-linejoin='round'/>"
-def copo(x,y,r,c):
-  L=''.join(f"M{x} {y}l{r*math.cos(math.radians(a)):.1f} {r*math.sin(math.radians(a)):.1f}" for a in range(0,360,60))
-  R=''.join(f"M{x+r*.6*math.cos(math.radians(a)):.1f} {y+r*.6*math.sin(math.radians(a)):.1f}l{r*.3*math.cos(math.radians(a+40)):.1f} {r*.3*math.sin(math.radians(a+40)):.1f}M{x+r*.6*math.cos(math.radians(a)):.1f} {y+r*.6*math.sin(math.radians(a)):.1f}l{r*.3*math.cos(math.radians(a-40)):.1f} {r*.3*math.sin(math.radians(a-40)):.1f}" for a in range(0,360,60))
-  return f"<path d='{L}{R}' stroke='{c}' stroke-width='1.6' stroke-linecap='round' fill='none'/>"
-dio=["<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220'>"]
-dio.append(pino_recortado(34,196,150,62,'#e6caa0','#b98c5e')+pino_recortado(64,200,104,48,'#d6b383','#a87a4c'))
-dio.append(pino_recortado(186,198,160,64,'#f7f2ea','#c9bfb2')+pino_recortado(158,202,92,44,'#e6caa0','#b98c5e'))
-for x,y,r,c in [(70,30,8,'#c9a27a'),(110,18,6,'#d9c3a4'),(150,40,7,'#c9a27a'),(98,54,4,'#d9c3a4'),(26,22,5,'#d9c3a4'),(196,20,5,'#c9a27a')]: dio.append(copo(x,y,r,c))
-dio.append("<g fill='#d9c3a4'>"+''.join(f"<circle cx='{x}' cy='{y}' r='{r}'/>" for x,y,r in [(46,60,2),(130,66,2.4),(176,80,1.8),(90,84,1.6),(14,100,1.8),(206,110,2)])+"</g>")
-dio.append("<path d='M0 206 Q40 194 80 202 T160 200 T220 204 V220 H0Z' fill='#ffffff'/><path d='M0 206 Q40 194 80 202 T160 200 T220 204' fill='none' stroke='#dfe6ee' stroke-width='2'/>")
-dio.append("</svg>")
-arte['diorama']=''.join(dio)
-# techo nevado del tallercito
-arte['techito']=("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 46'><path d='M6 44 L100 6 L194 44Z' fill='#9a3328' stroke='#6e2219' stroke-width='2' stroke-linejoin='round'/>"
-  "<path d='M14 41 L100 10 L186 41' fill='none' stroke='#b8473a' stroke-width='3' opacity='.7'/>"
-  "<path d='M2 42 Q12 36 22 41 Q32 34 44 38 L100 3 L156 38 Q168 34 178 41 Q188 36 198 42 L196 46 L4 46Z' fill='#fff' opacity='0'/>"
-  "<path d='M100 2 L30 32 Q36 40 46 34 Q54 42 62 33 Q70 40 78 30 L100 20 L122 30 Q130 40 138 33 Q146 42 154 34 Q164 40 170 32Z' fill='#ffffff' stroke='#dfe6ee' stroke-width='1'/>"
-  "<rect x='138' y='4' width='16' height='22' fill='#b0654a' stroke='#6e2219'/><rect x='135' y='1' width='22' height='6' rx='2' fill='#fff'/></svg>")
 import os
 dest=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','navidad')
 os.makedirs(dest,exist_ok=True)
