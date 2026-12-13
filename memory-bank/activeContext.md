@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Ronda 12 (en la rama, esperando que Eduardo apruebe las fotos para subir a main): la ventana de la casita de adviento ahora es el taller entero (sin casita adentro: `pared-arriba.png` continúa la pared pixel con letrero, lámparas, tulipanes y cuadrito); travesuras de Alejandro en la ventana (`travesuras()` en `js/taller.js`: gruñón verde que roba un regalo y se arrepiente; ladrones espantados con canicas y un tarro de pintura; cada 22 s o al tocar la ventana; nada con «reducir movimiento»); regalo 3D con la pared del taller de fondo; tulipanes morados SVG en `assets/tulipanes/` (separadores de sección, doodle de la portada, ramo sobre la postal, tulipán sobre la carta, florero en la estantería). Arte: `propuesta/taller_travesuras.py` y `propuesta/tulipanes_svg.py`. Ronda 11 (Navidad en todas las secciones) ya en main.
+**Current focus**: Ronda 13 (en main): 6 travesuras en la ventana del taller inspiradas en películas navideñas (gruñón verde que roba regalos y le crece el corazón; Mi pobre angelito con adornos, tarro de pintura y plancha; Expreso Polar con boleto dorado; Mi pobre angelito 2 con ventilador de plumas y gorro en llamas; Un duende en Nueva York con guerra de bolas de nieve; viejito pascuero que se cae por la chimenea). Ladrones con 17 poses (`ladrones.png`: pintado, chamuscado, emplumado, chichón, nevado, cojea, huye). Rendimiento: cielo en capa fija aparte y texturas PNG (scroll en celular 12× más liviano). Rondas 11 y 12 en main.
 
 **In progress**:
 

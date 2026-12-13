@@ -55,7 +55,7 @@
   --tono-5:#fde0d9;
   --tono-6:#fcdbd6;
   --tono-7:#fad5d2;
-  --fibra:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --fibra:url(assets/texturas/fibra.png?v=1);
   --cordon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='38' viewBox='0 0 120 38'%3E%3Cpath d='M6 12Q62 34 120 12' fill='none' stroke='%23b0243a' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M8 11Q62 31 118 11' fill='none' stroke='%23e2576a' stroke-width='1'/%3E%3Crect x='2.5' y='8' width='3' height='26' fill='%23c8962f'/%3E%3Crect x='0' y='33' width='8' height='5' rx='1' fill='%239c6d22'/%3E%3Ccircle cx='4' cy='6' r='3.5' fill='%23e2b04a' stroke='%239c6d22'/%3E%3C/svg%3E");
   --poste:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='38' viewBox='0 0 8 38'%3E%3Crect x='2.5' y='8' width='3' height='26' fill='%23c8962f'/%3E%3Crect x='0' y='33' width='8' height='5' rx='1' fill='%239c6d22'/%3E%3Ccircle cx='4' cy='6' r='3.5' fill='%23e2b04a' stroke='%239c6d22'/%3E%3C/svg%3E");
   --corazones:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpath d='M28 38c-6-5-10-8-10-12a4.5 4.5 0 0 1 10-2 4.5 4.5 0 0 1 10 2c0 4-4 7-10 12z' fill='%23d1343f' fill-opacity='.08'/%3E%3C/svg%3E");
@@ -95,21 +95,21 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{
   margin:0;min-height:100svh;overflow-x:hidden;
   padding:20px 14px calc(40px + var(--safe-bottom));
-  background:
-    radial-gradient(620px 440px at 86% 4%,rgba(255,243,212,.95) 0,transparent 70%),
-    linear-gradient(180deg,var(--cielo-1) 0%,var(--cielo-2) 36%,var(--cielo-3) 68%,var(--cielo-4) 100%);
-  background-attachment:fixed;
+  background:var(--cielo-1);
   color:var(--tinta);
   font:400 16px/1.6 var(--sans);
   -webkit-font-smoothing:antialiased;
 }
-@media (max-width:599px){body{background-attachment:scroll}}
+/* el cielo vive en una capa fija aparte (body::before): así el scroll no obliga a repintar la pantalla entera */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:100lvh;z-index:-2;pointer-events:none;contain:strict;will-change:transform;
+  background:
+    radial-gradient(620px 440px at 86% 4%,rgba(255,243,212,.95) 0,transparent 70%),
+    linear-gradient(180deg,var(--cielo-1) 0%,var(--cielo-2) 36%,var(--cielo-3) 68%,var(--cielo-4) 100%)}
 /* de noche (20–6) el cielo se oscurece: azul tinta arriba y el rosa del atardecer abajo; las secciones siguen claras */
-body.noche-visual{background:
+body.noche-visual{background:var(--noche)}
+body.noche-visual::before{background:
     radial-gradient(520px 380px at 84% 6%,rgba(255,236,190,.28) 0,transparent 70%),
-    linear-gradient(180deg,var(--noche) 0%,var(--noche-2) 38%,var(--noche-3) 72%,var(--noche-4) 100%);
-  background-attachment:fixed}
-@media (max-width:599px){body.noche-visual{background-attachment:scroll}}
+    linear-gradient(180deg,var(--noche) 0%,var(--noche-2) 38%,var(--noche-3) 72%,var(--noche-4) 100%)}
 body.noche-visual .page-footer,body.noche-visual .page-footer .reset-link{color:var(--mantequilla)}
 button,input,textarea,select{font:inherit;color:inherit}
 button{touch-action:manipulation}
@@ -1918,7 +1918,7 @@ body.leyendo-libro .alejandro{visibility:hidden}
 
 /* ---------- Menú de accesos: cinta de estampillas ---------- */
 .atajos{position:fixed;z-index:60;top:0;left:0;right:0;padding:calc(6px + env(safe-area-inset-top,0px)) 0 9px;
-  background:linear-gradient(180deg,rgba(253,248,240,.97) 70%,rgba(253,248,240,.88));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  background:linear-gradient(180deg,rgba(253,248,240,.97) 70%,rgba(253,248,240,.94));
   box-shadow:0 6px 16px -10px rgba(120,48,40,.35);transform:translateY(-115%);transition:transform .35s cubic-bezier(.2,.9,.3,1);pointer-events:none}
 /* borde de abajo como cinta washi */
 .atajos::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;
@@ -1953,9 +1953,9 @@ main>section,main>header{scroll-margin-top:92px}
 }
 body.navidad{--tono-1:#fff6ea;--tono-2:#eef5ec;--tono-3:#fff3e6;--tono-4:#edf4ea;--tono-5:#fff1e4;--tono-6:#ecf3e9;--tono-7:#fff0e2;--cielo-1:#cfe0f4;--cielo-2:#e9edf6;--cielo-3:#f8ece4;--cielo-4:#f3d9d3}
 /* Fondo: cielo de invierno con nieve que se acumula abajo */
-body.navidad{background:
+body.navidad::before{background:
   radial-gradient(620px 440px at 86% 4%,rgba(255,243,212,.9) 0,transparent 70%),
-  linear-gradient(180deg,var(--cielo-1) 0%,var(--cielo-2) 36%,var(--cielo-3) 68%,var(--cielo-4) 100%) fixed}
+  linear-gradient(180deg,var(--cielo-1) 0%,var(--cielo-2) 36%,var(--cielo-3) 68%,var(--cielo-4) 100%)}
 
 /* Secciones: papel crema y verde menta alternados, con copos suaves */
 body.navidad main>header,body.navidad main>section:not(.letter-feature){background:var(--copos) 0 0/64px 64px,linear-gradient(165deg,var(--tarjeta) 0%,var(--tinte,#fff6ee) 100%)}
@@ -2268,13 +2268,14 @@ body.navidad .nav-nieve-fondo i.cristal::before{border-radius:0;box-shadow:none;
 :root{--ramito:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 74 56'%3E%3Cg stroke='%231f4c38' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M72 54 L30 30'/%3E%3Cpath d='M64 50 l-6-10 M58 46 l-4-12 M52 43 l-2-12 M46 39 l-1-11 M40 36 l0-10 M60 48 l-12-1 M54 45 l-12 0 M48 41 l-12 1 M42 38 l-11 2'/%3E%3C/g%3E%3Cg stroke='%233f8460' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M70 53 L38 24 M66 48 l-4-9 M60 44 l-2-10 M54 40 l-1-10 M48 36 l0-9'/%3E%3C/g%3E%3Cline x1='34' y1='31' x2='34' y2='38' stroke='%23c8962f'/%3E%3Ccircle cx='34' cy='43' r='7' fill='%23d1343f'/%3E%3Ccircle cx='31.5' cy='40.5' r='2' fill='%23fff' opacity='.7'/%3E%3Cline x1='50' y1='42' x2='50' y2='46' stroke='%23c8962f'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23e2b04a'/%3E%3Ccircle cx='48.5' cy='48.5' r='1.4' fill='%23fff' opacity='.7'/%3E%3Ccircle cx='22' cy='28' r='4' fill='%233d72c4'/%3E%3Cpath d='M22 24 v-4' stroke='%23c8962f'/%3E%3C/svg%3E");--oro-brillo:linear-gradient(135deg,#b07d24 0%,#f3d27a 30%,#fff1b8 46%,#d9a640 62%,#a87420 100%)}
 
 /* 1. Cielo de atardecer de invierno con estrellas y luna */
-body.navidad{background:
+body.navidad{background:#1b2552}
+body.navidad::before{background:
   radial-gradient(circle at 84% 9%,#fff7dc 0 26px,rgba(255,240,190,.45) 27px 34px,rgba(255,240,190,.12) 35px 70px,transparent 71px),
   radial-gradient(1.4px 1.4px at 12% 8%,#fff 98%,transparent),radial-gradient(1.2px 1.2px at 28% 16%,#fff 98%,transparent),
   radial-gradient(1.6px 1.6px at 46% 6%,#fff 98%,transparent),radial-gradient(1.2px 1.2px at 62% 18%,#fff 98%,transparent),
   radial-gradient(1.4px 1.4px at 72% 4%,#fff 98%,transparent),radial-gradient(1.2px 1.2px at 8% 26%,#fff 98%,transparent),
   radial-gradient(1.3px 1.3px at 38% 28%,#fff 98%,transparent),radial-gradient(1.1px 1.1px at 92% 30%,#fff 98%,transparent),
-  linear-gradient(180deg,#1b2552 0%,#2f3474 26%,#5b4a8c 52%,#a77aa2 74%,#e4b3ad 100%) fixed}
+  linear-gradient(180deg,#1b2552 0%,#2f3474 26%,#5b4a8c 52%,#a77aa2 74%,#e4b3ad 100%)}
 body.navidad .page-footer,body.navidad .page-footer *{color:#fff3d4!important}
 
 /* 2. Paisaje nevado fijo abajo: cerros, pinos con nieve y las casitas de Conce encendidas */
@@ -2418,8 +2419,8 @@ body.navidad .btn{box-shadow:0 0 0 2px #f3d27a,0 8px 18px -8px rgba(120,20,30,.7
 
 /* (variables de madera e íconos de los cajoncitos) */
 :root{
---veta-h:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='90'%3E%3Cfilter id='f' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.003 0.2' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .12 0 0 0 0 .04 0 0 0 1.5 -.55'/%3E%3C/filter%3E%3Crect width='360' height='90' filter='url(%23f)'/%3E%3C/svg%3E");
---veta-v:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='360'%3E%3Cfilter id='f' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.2 0.003' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .12 0 0 0 0 .04 0 0 0 1.5 -.55'/%3E%3C/filter%3E%3Crect width='90' height='360' filter='url(%23f)'/%3E%3C/svg%3E");
+--veta-h:url(assets/texturas/veta-h.png?v=1);
+--veta-v:url(assets/texturas/veta-v.png?v=1);
 }
 :root{--ico-copo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M12 5.5l-2.5-2M12 5.5l2.5-2M12 18.5l-2.5 2M12 18.5l2.5 2M5.6 8.3l-.6-3.2M5.6 8.3l-3.1 1M18.4 15.7l.6 3.2M18.4 15.7l3.1-1M5.6 15.7l-3.1-1M5.6 15.7l-.6 3.2M18.4 8.3l3.1 1M18.4 8.3l.6-3.2'/%3E%3C/g%3E%3C/svg%3E");--ico-estrella:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Cpath d='M12 2.2l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.3l-6 3.3 1.3-6.7-5-4.7 6.8-.8z'/%3E%3C/g%3E%3C/svg%3E");--ico-corazon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Cpath d='M12 21s-8.5-5.2-8.5-11.2A4.8 4.8 0 0 1 12 7a4.8 4.8 0 0 1 8.5 2.8C20.5 15.8 12 21 12 21z'/%3E%3C/g%3E%3C/svg%3E");--ico-arbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Cpath d='M12 2l5 6h-2.6l4.6 6h-2.8L21 19.5H3L7.8 14H5l4.6-6H7z'/%3E%3Crect x='10.6' y='19' width='2.8' height='3.5'/%3E%3C/g%3E%3C/svg%3E");--ico-campana:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Cpath d='M12 3a1.5 1.5 0 0 1 1.5 1.5v.4A6 6 0 0 1 18 10.8v3.7l2 3.2H4l2-3.2v-3.7a6 6 0 0 1 4.5-5.9v-.4A1.5 1.5 0 0 1 12 3z'/%3E%3Ccircle cx='12' cy='20.2' r='2'/%3E%3C/g%3E%3C/svg%3E");--ico-bota:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Cpath d='M8 2h8v4H8z'/%3E%3Cpath d='M8.4 7h7.4v8.2c0 3.6-2.8 6.6-6.4 6.8H6.2A3.4 3.4 0 0 1 2.8 18.6c0-1.9 1.5-3.4 3.4-3.4h2.2z'/%3E%3C/g%3E%3C/svg%3E");--ico-regalo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Cpath d='M3 9h18v4H3zM4.5 13h15v8.5h-15z'/%3E%3Cpath d='M12 9c-2-4-6.5-4.6-6.5-2 0 1.8 3.4 2 6.5 2 3.1 0 6.5-.2 6.5-2 0-2.6-4.5-2-6.5 2z' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3Crect x='10.8' y='9' width='2.4' height='12.5' fill='%23fff' opacity='0'/%3E%3C/g%3E%3C/svg%3E");--ico-flor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Cellipse cx='12' cy='6.2' rx='2.6' ry='5' transform='rotate(0 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.6' ry='5' transform='rotate(45 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.6' ry='5' transform='rotate(90 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.6' ry='5' transform='rotate(135 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.6' ry='5' transform='rotate(180 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.6' ry='5' transform='rotate(225 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.6' ry='5' transform='rotate(270 12 12)'/%3E%3Cellipse cx='12' cy='6.2' rx='2.6' ry='5' transform='rotate(315 12 12)'/%3E%3Ccircle cx='12' cy='12' r='2.4' fill='%23000'/%3E%3C/g%3E%3C/svg%3E");--ico-rama:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Cpath d='M11.5 13C8 9.5 3.8 10.5 2.5 13.5c1.6-.3 2.4.6 2 1.8 1.4-.8 2.7-.2 2.9 1.2.8-1.3 2.4-1.6 3.4-.7 0-1.3.3-2.2.7-2.8zM12.5 13c3.5-3.5 7.7-2.5 9-.5-1.6-.3-2.4.6-2 1.8-1.4-.8-2.7-.2-2.9 1.2-.8-1.3-2.4-1.6-3.4-.7 0-1.3-.3-2.2-.7-1.8z'/%3E%3Ccircle cx='10.6' cy='9.6' r='2'/%3E%3Ccircle cx='13.6' cy='9.2' r='2'/%3E%3Ccircle cx='12.2' cy='6.6' r='2'/%3E%3C/g%3E%3C/svg%3E");--ico-esfera:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Crect x='9.5' y='2.5' width='5' height='3.4' rx='.8'/%3E%3Ccircle cx='12' cy='14.2' r='7.8'/%3E%3C/g%3E%3C/svg%3E");--ico-corona:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23000'%3E%3Ccircle cx='12' cy='11' r='7.2' fill='none' stroke='%23000' stroke-width='3.6'/%3E%3Cpath d='M12 17.5l-4 4.8 3.2-.6.8 1.8M12 17.5l4 4.8-3.2-.6-.8 1.8' fill='none' stroke='%23000' stroke-width='1.8'/%3E%3C/g%3E%3C/svg%3E");--ico-baston:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 22V8.5a3.5 3.5 0 0 1 7 0v1.5' stroke-width='3.4'/%3E%3C/g%3E%3C/svg%3E");}
 .adv-dia[data-ico="copo"] .ico{--ico:var(--ico-copo)}.adv-dia[data-ico="estrella"] .ico{--ico:var(--ico-estrella)}.adv-dia[data-ico="corazon"] .ico{--ico:var(--ico-corazon)}.adv-dia[data-ico="arbol"] .ico{--ico:var(--ico-arbol)}.adv-dia[data-ico="campana"] .ico{--ico:var(--ico-campana)}.adv-dia[data-ico="bota"] .ico{--ico:var(--ico-bota)}.adv-dia[data-ico="regalo"] .ico{--ico:var(--ico-regalo)}.adv-dia[data-ico="flor"] .ico{--ico:var(--ico-flor)}.adv-dia[data-ico="rama"] .ico{--ico:var(--ico-rama)}.adv-dia[data-ico="esfera"] .ico{--ico:var(--ico-esfera)}.adv-dia[data-ico="corona"] .ico{--ico:var(--ico-corona)}.adv-dia[data-ico="baston"] .ico{--ico:var(--ico-baston)}
@@ -2444,26 +2445,34 @@ body.navidad .btn{box-shadow:0 0 0 2px #f3d27a,0 8px 18px -8px rgba(120,20,30,.7
 .adv-ventana .tl-escena{margin:0;max-width:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
 .adv-ventana .tl-ale,.adv-ventana .tl-zzz{transition:opacity .35s}
 .adv-ventana.jugando .tl-ale,.adv-ventana.jugando .tl-zzz{opacity:0}
-/* travesuras: actores que se mueven con translate (en cqw = % del ancho de la escena) */
+/* travesuras: actores que se mueven con translate/rotate/scale (Web Animations, en cqw = % del ancho de la escena) */
+.adv-ventana .tl-prop{transition:opacity .35s}
+.adv-ventana.jugando .tl-prop{opacity:0}
 .tv{position:absolute;inset:0;z-index:2;container-type:inline-size;pointer-events:none}
-.tv>*{position:absolute;left:0;bottom:5%;margin:0;opacity:0;translate:calc(var(--x,0) * 1cqw - 50%) calc(var(--y,0) * -1cqw);transition:translate 0s linear,opacity .35s,scale 1.2s cubic-bezier(.3,1.6,.5,1)}
-.tv>.on{opacity:1}
+.tv>*{position:absolute;left:0;bottom:5%;margin:0;translate:-50% 0;transform-origin:50% 100%}
 .tv-ale{width:20%;aspect-ratio:72/86;overflow:hidden}
 .tv-ladron{width:20%;aspect-ratio:40/48;bottom:3%;overflow:hidden;--col:4}
-.tv-ladron::before{content:"";position:absolute;left:0;top:0;width:800%;height:200%;background:url(assets/pixel/taller/ladrones.png?v=1) 0 0/100% 100% no-repeat;image-rendering:pixelated;translate:calc(var(--col) * -12.5%) calc(var(--t,0) * -50%)}
+.tv-ladron::before{content:"";position:absolute;left:0;top:0;width:1700%;height:200%;background:url(assets/pixel/taller/ladrones.png?v=2) 0 0/100% 100% no-repeat;image-rendering:pixelated;translate:calc(var(--col) * -100% / 17) calc(var(--t,0) * -50%)}
 .tv-ladron.b{--t:1}
-.tv-ladron.camina::before{translate:0 calc(var(--t,0) * -50%);animation:tv-pasos .5s steps(4) infinite}
-@keyframes tv-pasos{to{transform:translateX(-50%)}}
-.tv-cosa{width:8%;aspect-ratio:1;background:url(assets/pixel/taller/travesuras.png?v=1) 0 0/500% 100% no-repeat;image-rendering:pixelated}
-.tv-cosa.tarro{background-position:25% 0}
-.tv-cosa.tarro::before{content:"";position:absolute;left:50%;bottom:62%;width:1px;height:900%;background:#3a2618}
-.tv-cosa.canica{width:6%;background-position:50% 0}
-.tv-cosa.estrellas{width:10%;background-position:75% 0}
-.tv-cosa.estrellas.on{animation:tv-gira 1s linear infinite}
+.tv-ladron.camina::before{--col:0;animation:tv-pasos4 .5s steps(4) infinite}
+.tv-ladron.cojea::before{--col:8;animation:tv-pasos2 .3s steps(2) infinite}
+.tv-ladron.huye::before{--col:15;animation:tv-pasos2 .22s steps(2) infinite}
+@keyframes tv-pasos4{to{transform:translateX(calc(-400% / 17))}}
+@keyframes tv-pasos2{to{transform:translateX(calc(-200% / 17))}}
+.tv-cosa{width:8%;aspect-ratio:1;transform-origin:50% 50%;background:url(assets/pixel/taller/travesuras.png?v=2) calc(var(--i,0) * 100% / 15) 0/1600% 100% no-repeat;image-rendering:pixelated}
+.tv-cosa.colgando{transform-origin:50% -38cqw}
+.tv-cosa.colgando::before{content:"";position:absolute;left:50%;bottom:62%;width:1px;height:600%;background:#3a2618}
+.tv-cosa.canica,.tv-cosa.adorno{width:6%}
+.tv-cosa.grande{width:13%}
+.tv-cosa.gira{width:12%;animation:tv-gira 1s linear infinite}
+.tv-cosa.arde{width:10%;animation:tv-arde .18s steps(2) infinite alternate}
 @keyframes tv-gira{to{transform:rotate(1turn)}}
-.tv-cosa.corazon{background-position:100% 0;scale:.4}
-.tv-cosa.corazon.crece{scale:1.8}
-.tv-globo{bottom:66%;width:max-content;max-width:62%;padding:3px 8px;border:1.5px solid #4a2a16;border-radius:9px;background:#fffaf0;color:#4a2a16;font:700 13px/1.15 var(--firma);text-align:center;box-shadow:0 2px 0 rgba(74,42,22,.25);translate:calc(var(--x,50) * 1cqw - 50%) 0;transition:opacity .25s}
+@keyframes tv-arde{to{transform:scale(1.15,.9)}}
+.tv-tren{width:32%;aspect-ratio:64/26;background:url(assets/pixel/taller/tren.png?v=1) 0 0/100% 100% no-repeat;image-rendering:pixelated}
+.tv-grito{z-index:3;width:max-content;font:900 clamp(10px,3.4cqw,15px)/1 var(--sans);color:#fff;letter-spacing:.02em;white-space:nowrap;transform-origin:50% 50%;
+  text-shadow:-1.5px -1.5px 0 #b51a2b,1.5px -1.5px 0 #b51a2b,-1.5px 1.5px 0 #b51a2b,1.5px 1.5px 0 #b51a2b,0 3px 0 #6e0f1a}
+.tv-globo{bottom:66%;width:max-content;max-width:62%;padding:3px 8px;border:1.5px solid #4a2a16;border-radius:9px;background:#fffaf0;color:#4a2a16;font:700 13px/1.15 var(--firma);text-align:center;box-shadow:0 2px 0 rgba(74,42,22,.25);opacity:0;translate:calc(var(--x,50) * 1cqw - 50%) 0;transition:opacity .25s}
+.tv-globo.on{opacity:1}
 /* cajoncitos: rojo, crema o gris, con su dibujito, número y perilla de madera */
 .adv-dia{--cara:#a8262f;--tinta:#fff7ec;position:relative;display:block;aspect-ratio:1;min-width:0;border:0;border-radius:2px;color:var(--tinta);font:inherit;animation:none;filter:none;
   background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 35%,rgba(0,0,0,.14)),var(--cara);

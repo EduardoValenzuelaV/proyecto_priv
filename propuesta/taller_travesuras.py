@@ -2,9 +2,12 @@
 Uso: python propuesta/taller_travesuras.py
   -> assets/pixel/taller/pared-arriba.png  (200x88: la pared del taller sigue hacia arriba, con viga, letrero,
                                              lámparas, repisa con tulipanes morados y un cuadrito de mamá y papá)
-  -> assets/pixel/taller/ladrones.png      (8x2 cuadros de 40x48: fila 0 el bajito, fila 1 el flaco;
-                                             columnas 0-3 caminan, 4 quieto, 5 asustado, 6 tirado, 7 mareado)
-  -> assets/pixel/taller/travesuras.png    (cuadros de 16x16: regalo, tarro de pintura, canica, estrellitas, corazón verde)
+  -> assets/pixel/taller/ladrones.png      (17x2 cuadros de 40x48: fila 0 el bajito, fila 1 el flaco; columnas:
+                                             0-3 caminan, 4 quieto, 5 asustado, 6 tirado, 7 mareado, 8-9 cojea (pisó un adorno),
+                                             10 chamuscado, 11 pintado de morado, 12 emplumado, 13 chichón, 14 nevado, 15-16 huye)
+  -> assets/pixel/taller/travesuras.png    (16 cuadros de 16x16: regalo, tarro, canica, estrellitas, corazón verde, plancha,
+                                             llama, humo, pluma, adorno roto, bola de nieve, boleto dorado, vapor, hollín, saco, copito)
+  -> assets/pixel/taller/tren.png          (64x26: trencito de juguete del expreso polar)
 La escala es la misma del taller (1 píxel = 1 píxel de taller.gif)."""
 from PIL import Image, ImageDraw
 import os
@@ -155,13 +158,89 @@ def ladron(d, ox, tipo, pose, paso=0):
         d.line([cx - 3, hy + 2, cx - 1, hy + 3], fill=(90, 60, 40)); d.line([cx + 2, hy + 3, cx + 4, hy + 2], fill=(90, 60, 40))  # cejas de malo
         d.line([cx - 1, hy + 7, cx + 2, hy + 7], fill=(150, 80, 70))
 
+POSES = [('camina', 0), ('camina', 1), ('camina', 2), ('camina', 3), ('quieto', 0), ('asustado', 0), ('tirado', 0), ('mareado', 0),
+         ('cojea', 0), ('cojea', 1), ('chamuscado', 0), ('pintado', 0), ('emplumado', 0), ('chichon', 0), ('nevado', 0), ('huye', 0), ('huye', 1)]
+MORADO, MORADO_L, MORADO_D = (142, 84, 204), (186, 140, 236), (98, 52, 156)
+
+def pose_extra(sd, ox, tipo, pose, paso):
+    """poses que se dibujan encima de una base: devuelve True si ya la dibujó."""
+    d = sd
+    cx = ox + 20; hy = 10 - 6 * tipo
+    if pose == 'cojea':  # salta en un pie sujetándose el otro, con cara de dolor
+        sub = Image.new('RGBA', (40, 48), (0, 0, 0, 0)); ladron(ImageDraw.Draw(sub), 0, tipo, 'quieto')
+        px = sub.load()
+        for y in range(36, 48):  # borra la pierna derecha y la dibuja doblada hacia atrás
+            for x in range(21, 28): px[x, y] = (0, 0, 0, 0)
+        sd2 = ImageDraw.Draw(sub)
+        pant = (52, 78, 130) if tipo == 0 else (64, 56, 52)
+        sd2.rectangle([21, 34, 24, 38], fill=pant); sd2.rectangle([24, 36, 29, 39], fill=pant); sd2.rectangle([28, 34, 31, 39], fill=(240, 196, 160))
+        for (x, y) in ((17, hy + 3), (18, hy + 4), (17, hy + 5), (23, hy + 3), (22, hy + 4), (23, hy + 5)): sub.putpixel((x, y), OSC)  # > <
+        for x in range(18, 23): sub.putpixel((x, hy + 7), OSC)
+        sub.putpixel((14, hy + 1), (120, 190, 255)); sub.putpixel((14, hy + 2), (120, 190, 255))  # lagrimita
+        sd.bitmap if False else None
+        return sub.crop((0, 0, 40, 48)), (-2 if paso else 0)
+    base = Image.new('RGBA', (40, 48), (0, 0, 0, 0)); bd = ImageDraw.Draw(base)
+    ladron(bd, 0, tipo, 'asustado' if pose == 'huye' else ('mareado' if pose == 'chichon' else 'quieto'), paso)
+    px = base.load(); c = 20
+    if pose == 'huye':  # brazos arriba y piernas corriendo
+        for y in range(36, 48):
+            for x in range(10, 31): px[x, y] = (0, 0, 0, 0)
+        pant = (52, 78, 130) if tipo == 0 else (64, 56, 52)
+        s = 3 if paso else -3
+        bd.rectangle([c - 5 + s, 36, c - 2 + s, 44], fill=pant); bd.rectangle([c + 1 - s, 36, c + 4 - s, 44], fill=pant)
+        bd.rectangle([c - 6 + s, 44, c - 1 + s, 46], fill=(40, 30, 30)); bd.rectangle([c + 1 - s, 44, c + 6 - s, 46], fill=(40, 30, 30))
+        for (x, y) in ((6, 6), (33, 9), (31, 5)): bd.line([x, y, x + 2, y - 2], fill=(120, 190, 255))  # gotas de susto
+    elif pose == 'chamuscado':  # cara tiznada, pelo parado y humeante, sin gorro
+        for y in range(0, 48):
+            for x in range(40):
+                r, g, b, a = px[x, y]
+                if a and y < hy + 11 and (r, g, b) not in ((255, 255, 255),):
+                    px[x, y] = (70, 58, 56, 255) if (x + y) % 5 else (110, 90, 80, 255)
+        for x in range(c - 7, c + 8, 2): bd.line([x, hy - 1, x + (1 if x % 4 else -1), hy - 6], fill=(30, 26, 26))
+        bd.point((c - 2, hy + 4), fill=(255, 255, 255)); bd.point((c + 3, hy + 4), fill=(255, 255, 255))
+        for y in range(hy + 12, 36):
+            for x in range(40):
+                if px[x, y][3] and (x * 7 + y * 3) % 6 == 0: px[x, y] = (60, 50, 48, 255)
+    elif pose == 'pintado':  # baldazo de pintura morada desde la cabeza
+        for y in range(0, 30):
+            for x in range(40):
+                if px[x, y][3]:
+                    px[x, y] = (MORADO_L if (x + y) % 7 == 0 else MORADO) + (255,)
+        for (x, l) in ((c - 6, 6), (c - 2, 9), (c + 3, 4), (c + 6, 7)):
+            bd.line([x, 30, x, 30 + l], fill=MORADO); bd.point((x, 31 + l), fill=MORADO_D)
+        bd.point((c - 2, hy + 4), fill=(255, 255, 255)); bd.point((c + 3, hy + 4), fill=(255, 255, 255))
+    elif pose == 'emplumado':  # pegamento y plumas del ventilador: parece gallina
+        for y in range(0, 46):
+            for x in range(40):
+                if px[x, y][3] and (x * 3 + y * 5) % 4 == 0: px[x, y] = (255, 255, 255, 255)
+                elif px[x, y][3] and (x + y * 2) % 7 == 0: px[x, y] = (232, 230, 236, 255)
+        for (x, y) in ((c - 2, hy - 9), (c + 1, hy - 10), (c + 3, hy - 8)): bd.line([x, y, x, y + 4], fill=(255, 255, 255)); bd.point((x - 1, y + 1), fill=(236, 236, 240))
+        bd.point((c - 2, hy + 4), fill=OSC); bd.point((c + 3, hy + 4), fill=OSC)
+    elif pose == 'chichon':  # chichón enorme y curita
+        bd.ellipse([c - 4, hy - 13, c + 4, hy - 3], fill=(250, 130, 140)); bd.ellipse([c - 2, hy - 11, c + 1, hy - 8], fill=(255, 200, 205))
+        bd.rectangle([c - 5, hy - 9, c + 5, hy - 7], fill=(240, 214, 170)); bd.point((c - 1, hy - 8), fill=(200, 170, 130)); bd.point((c + 1, hy - 8), fill=(200, 170, 130))
+    elif pose == 'nevado':  # cubierto de nieve, cara azul y moquito congelado
+        for y in range(0, 48):
+            for x in range(40):
+                r, g, b, a = px[x, y]
+                if a and (y < hy - 1 or (y > hy + 10 and (x + y) % 3)): px[x, y] = (246, 250, 255, 255) if (x + y) % 4 else (214, 228, 244, 255)
+                elif a and hy - 1 <= y <= hy + 10 and (r, g, b) in (PIEL, PIEL_D): px[x, y] = (170, 200, 236, 255)
+        bd.line([c + 1, hy + 7, c + 1, hy + 10], fill=(200, 236, 255))
+        bd.point((c - 2, hy + 4), fill=OSC); bd.point((c + 3, hy + 4), fill=OSC)
+        bd.line([c - 2, hy + 8, c + 3, hy + 8], fill=(80, 110, 160))
+    return base, 0
+
 def ladrones():
-    im = Image.new('RGBA', (40 * 8, 48 * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    N = len(POSES)
+    im = Image.new('RGBA', (40 * N, 48 * 2), (0, 0, 0, 0))
     for t in (0, 1):
-        sub = Image.new('RGBA', (40 * 8, 48), (0, 0, 0, 0)); sd = ImageDraw.Draw(sub)
-        for c, (pose, paso) in enumerate([('camina', 0), ('camina', 1), ('camina', 2), ('camina', 3), ('quieto', 0), ('asustado', 0), ('tirado', 0), ('mareado', 0)]):
-            ladron(sd, c * 40, t, pose, paso)
-        # contorno oscuro de 1 px para que se lean sobre la pared
+        sub = Image.new('RGBA', (40 * N, 48), (0, 0, 0, 0)); sd = ImageDraw.Draw(sub)
+        for c, (pose, paso) in enumerate(POSES):
+            if pose in ('camina', 'quieto', 'asustado', 'tirado', 'mareado'):
+                ladron(sd, c * 40, t, pose, paso)
+            else:
+                cuadro, dy = pose_extra(sd, c * 40, t, pose, paso)
+                sub.alpha_composite(cuadro, (c * 40, dy) if dy >= 0 else (c * 40, 0), (0, -dy) if dy < 0 else (0, 0))
         px = sub.load(); con = sub.copy(); pc = con.load()
         for y in range(sub.height):
             for x in range(sub.width):
@@ -171,29 +250,84 @@ def ladrones():
     im.save(os.path.join(RAIZ, 'ladrones.png'))
 
 def travesuras():
-    im = Image.new('RGBA', (16 * 5, 16), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    im = Image.new('RGBA', (16 * 16, 16), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    P = lambda o, pts, c: [d.point((o + x, y), fill=c) for (x, y) in pts]
     # 0 regalo
     d.rectangle([2, 5, 13, 15], fill=(214, 52, 63)); d.rectangle([1, 4, 14, 7], fill=(236, 80, 90)); d.rectangle([7, 4, 8, 15], fill=(255, 214, 100))
     d.line([1, 7, 14, 7], fill=(170, 30, 44)); d.polygon([(7, 4), (3, 0), (4, 4)], fill=(255, 214, 100)); d.polygon([(8, 4), (12, 0), (11, 4)], fill=(255, 214, 100))
     # 1 tarro de pintura
     o = 16
-    d.rectangle([o + 3, 5, o + 12, 15], fill=(190, 196, 204)); d.rectangle([o + 3, 8, o + 12, 12], fill=(142, 84, 204)); d.line([o + 3, 5, o + 12, 5], fill=(230, 232, 236))
-    d.arc([o + 2, 0, o + 13, 10], 180, 360, fill=(90, 90, 100)); d.rectangle([o + 4, 13, o + 6, 15], fill=(142, 84, 204))
+    d.rectangle([o + 3, 5, o + 12, 15], fill=(190, 196, 204)); d.rectangle([o + 3, 8, o + 12, 12], fill=MORADO); d.line([o + 3, 5, o + 12, 5], fill=(230, 232, 236))
+    d.arc([o + 2, 0, o + 13, 10], 180, 360, fill=(90, 90, 100)); d.rectangle([o + 4, 13, o + 6, 15], fill=MORADO)
     # 2 canica
     o = 32
     d.ellipse([o + 5, 9, o + 10, 14], fill=(90, 140, 230)); d.point((o + 6, 10), fill=(230, 240, 255)); d.point((o + 8, 12), fill=(250, 210, 90))
     # 3 estrellitas de mareo
     o = 48
     for (x, y, c) in ((3, 6, (255, 214, 90)), (12, 4, (255, 255, 255)), (8, 11, (255, 214, 90))):
-        d.point((o + x, y), fill=c); d.point((o + x - 1, y), fill=c); d.point((o + x + 1, y), fill=c); d.point((o + x, y - 1), fill=c); d.point((o + x, y + 1), fill=c)
-    # 4 corazón verde que crece
+        P(o, ((x, y), (x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)), c)
+    # 4 corazón verde
     o = 64
     for y, fila in enumerate(['0110110', '1111111', '1111111', '0111110', '0011100', '0001000']):
         for x, b in enumerate(fila):
             if b == '1': d.point((o + 4 + x, 5 + y), fill=(84, 196, 96))
     d.point((o + 5, 6), fill=(200, 255, 200)); d.point((o + 6, 6), fill=(200, 255, 200))
+    # 5 plancha
+    o = 80
+    d.polygon([(o + 1, 13), (o + 5, 6), (o + 15, 6), (o + 15, 13)], fill=(214, 60, 66)); d.rectangle([o + 1, 13, o + 15, 15], fill=(200, 206, 214))
+    d.line([o + 7, 3, o + 13, 3], fill=(60, 50, 50)); d.line([o + 7, 3, o + 7, 6], fill=(60, 50, 50)); d.line([o + 13, 3, o + 13, 6], fill=(60, 50, 50)); d.point((o + 9, 9), fill=(255, 220, 120))
+    # 6 llama
+    o = 96
+    d.polygon([(o + 8, 0), (o + 13, 8), (o + 12, 14), (o + 4, 14), (o + 3, 8)], fill=(255, 120, 40)); d.polygon([(o + 8, 5), (o + 11, 10), (o + 10, 14), (o + 6, 14), (o + 5, 10)], fill=(255, 210, 80))
+    d.point((o + 8, 12), fill=(255, 250, 220))
+    # 7 humo
+    o = 112
+    for (x, y, r) in ((5, 10, 4), (10, 9, 4), (8, 5, 4)): d.ellipse([o + x - r, y - r, o + x + r, y + r], fill=(150, 146, 150))
+    d.ellipse([o + 5, 3, o + 9, 7], fill=(186, 182, 186))
+    # 8 pluma
+    o = 128
+    for i in range(10): d.line([o + 3 + i, 13 - i, o + 3 + i + (2 if i < 8 else 1), 13 - i + 2], fill=(255, 255, 255))
+    d.line([o + 2, 14, o + 12, 4], fill=(214, 210, 220))
+    # 9 adorno roto
+    o = 144
+    d.polygon([(o + 2, 14), (o + 5, 9), (o + 7, 14)], fill=(214, 52, 63)); d.polygon([(o + 8, 14), (o + 11, 10), (o + 14, 14)], fill=(84, 160, 220)); d.polygon([(o + 6, 15), (o + 8, 12), (o + 10, 15)], fill=(255, 214, 100))
+    d.point((o + 4, 10), fill=(255, 255, 255)); d.point((o + 11, 11), fill=(255, 255, 255))
+    # 10 bola de nieve
+    o = 160
+    d.ellipse([o + 4, 5, o + 12, 13], fill=(246, 250, 255)); d.arc([o + 4, 5, o + 12, 13], 20, 160, fill=(196, 214, 236)); d.point((o + 6, 7), fill=(255, 255, 255))
+    # 11 boleto dorado
+    o = 176
+    d.rectangle([o + 1, 4, o + 15, 12], fill=(232, 184, 64)); d.rectangle([o + 2, 5, o + 14, 11], fill=(255, 220, 110))
+    d.line([o + 5, 5, o + 5, 11], fill=(200, 150, 40)); P(o, ((9, 7), (10, 7), (11, 7), (9, 9), (10, 9), (12, 9)), (170, 110, 30))
+    # 12 vapor
+    o = 192
+    for (x, y, r) in ((6, 10, 4), (10, 8, 4), (7, 5, 3)): d.ellipse([o + x - r, y - r, o + x + r, y + r], fill=(250, 250, 255))
+    # 13 hollín
+    o = 208
+    for (x, y, r) in ((5, 10, 5), (11, 9, 4), (8, 5, 4)): d.ellipse([o + x - r, y - r, o + x + r, y + r], fill=(70, 62, 64))
+    d.point((o + 6, 6), fill=(110, 100, 100))
+    # 14 saco del gruñón
+    o = 224
+    d.ellipse([o + 1, 3, o + 15, 16], fill=(196, 176, 136)); d.polygon([(o + 5, 4), (o + 8, 0), (o + 11, 4)], fill=(176, 156, 116)); d.line([o + 5, 4, o + 11, 4], fill=(120, 96, 60))
+    d.rectangle([o + 4, 1, o + 6, 3], fill=(214, 52, 63)); d.rectangle([o + 10, 0, o + 12, 3], fill=(84, 160, 100))
+    # 15 copito de papel
+    o = 240
+    for (a, b) in ((8, 3), (8, 13), (3, 8), (13, 8), (5, 5), (11, 11), (5, 11), (11, 5)): d.line([o + 8, 8, o + a, b], fill=(255, 255, 255))
+    d.point((o + 8, 8), fill=(220, 236, 255))
     im.save(os.path.join(RAIZ, 'travesuras.png'))
 
+def tren():
+    im = Image.new('RGBA', (64, 26), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    ROJO, NEGRO, ORO = (200, 40, 50), (40, 36, 44), (240, 190, 70)
+    # locomotora (mira a la derecha)
+    d.rectangle([30, 8, 52, 19], fill=NEGRO); d.rectangle([30, 4, 40, 19], fill=ROJO); d.rectangle([31, 5, 39, 10], fill=(255, 226, 150))
+    d.rectangle([28, 2, 42, 4], fill=NEGRO); d.rectangle([46, 3, 49, 8], fill=NEGRO); d.rectangle([45, 2, 50, 3], fill=ORO)
+    d.ellipse([52, 10, 56, 14], fill=(255, 240, 160)); d.line([30, 12, 52, 12], fill=ORO); d.polygon([(53, 18), (58, 22), (53, 22)], fill=ROJO)
+    # vagón
+    d.rectangle([4, 9, 25, 19], fill=(40, 110, 70)); d.rectangle([6, 11, 23, 14], fill=(255, 226, 150)); d.line([4, 9, 25, 9], fill=ORO); d.rectangle([25, 16, 30, 17], fill=NEGRO)
+    for x in (9, 20, 35, 47): d.ellipse([x - 3, 18, x + 3, 24], fill=NEGRO); d.point((x, 21), fill=ORO)
+    im.save(os.path.join(RAIZ, 'tren.png'))
+
 if __name__ == '__main__':
-    pared_arriba(); ladrones(); travesuras()
+    pared_arriba(); ladrones(); travesuras(); tren()
     print('listo')

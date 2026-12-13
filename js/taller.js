@@ -143,70 +143,186 @@
   }
 
   function travesuras(v) {
-    const T = 'assets/pixel/disfraces/', caja = v.querySelector('.adv-tallercito');
-    const capa = el('div', 'tv');
-    capa.innerHTML = `<span class="tv-ale"><i class="ale-hoja"></i></span><span class="tv-ladron a"></span><span class="tv-ladron b"></span>
-      <span class="tv-cosa regalo"></span><span class="tv-cosa tarro"></span><span class="tv-cosa canica"></span><span class="tv-cosa canica"></span><span class="tv-cosa canica"></span>
-      <span class="tv-cosa estrellas"></span><span class="tv-cosa estrellas"></span><span class="tv-cosa corazon"></span><p class="tv-globo"></p>`;
-    caja.append(capa);
-    const q = s => capa.querySelector(s), [ale, la, lb, regalo, tarro, globo] = ['.tv-ale', '.a', '.b', '.regalo', '.tarro', '.tv-globo'].map(q);
-    const canicas = [...capa.querySelectorAll('.canica')], estrellas = [...capa.querySelectorAll('.estrellas')], corazon = q('.corazon');
-    const espera = ms => new Promise(r => setTimeout(r, ms));
-    // pone a un actor en x (% del ancho de la escena) e y (alto sobre el piso, también en % del ancho), en «s» segundos
-    const ir = (e, x, s = 0, y) => { e.style.transitionDuration = `${s}s, .35s, 1.2s`; e.style.setProperty('--x', x); if (y != null) e.style.setProperty('--y', y); };
-    const ver = (e, si = true) => e.classList.toggle('on', si);
-    const pose = (fila, vel = 1.1) => { ale.style.setProperty('--fila', fila); ale.style.setProperty('--vel', `${vel}s`); };
-    const ladron = (e, col) => { e.classList.toggle('camina', col === 'camina'); if (col !== 'camina') e.style.setProperty('--col', col); };
-    const decir = (txt, x = 50) => { globo.textContent = txt; globo.style.setProperty('--x', Math.max(30, Math.min(70, x))); ver(globo, !!txt); };
+    const D = 'assets/pixel/disfraces/', caja = v.querySelector('.adv-tallercito');
+    const capa = el('div', 'tv'), globo = el('p', 'tv-globo');
+    capa.append(globo); caja.append(capa);
+    let vivos = [];
+    const w = ms => new Promise(r => setTimeout(r, ms));
+    const azar = (a, b) => a + Math.random() * (b - a);
+    // posiciones: x en % del ancho de la escena; y = altura sobre el piso (también en % del ancho)
+    const P = (x, y = 0) => `calc(${x}cqw - 50%) ${-y}cqw`;
+    const nuevo = (cls, x, y = 0, i) => {
+      const e = el('span', cls); e._x = x; e._y = y; e.style.translate = P(x, y);
+      if (i != null) e.style.setProperty('--i', i);
+      capa.append(e); vivos.push(e); return e;
+    };
+    const mover = (e, x, y = e._y, ms = 0, { ease = 'linear', arco = 0 } = {}) => {
+      const de = P(e._x, e._y), a = P(x, y), alto = Math.max(e._y, y) + arco, mx = (e._x + x) / 2;
+      e._x = x; e._y = y; e.style.translate = a;
+      if (!ms) return;
+      e.animate(arco ? [{ translate: de, easing: 'ease-out' }, { translate: P(mx, alto), offset: .5, easing: 'ease-in' }, { translate: a }]
+        : [{ translate: de }, { translate: a }], { duration: ms, easing: arco ? 'linear' : ease });
+    };
+    const anim = (e, k, ms, o = {}) => e.animate(k, { duration: ms, ...o });
+    const aparecer = (e, ms = 300) => anim(e, [{ opacity: 0, scale: .3 }, { opacity: 1, scale: 1.15, offset: .7 }, { opacity: 1, scale: 1 }], ms);
+    const quitar = (e, ms = 300) => { anim(e, [{ opacity: 1 }, { opacity: 0 }], ms, { fill: 'forwards' }); setTimeout(() => e.remove(), ms); };
+    const sacudir = (e, ms = 500, g = 10) => anim(e, [{ rotate: '0deg' }, { rotate: `${-g}deg` }, { rotate: `${g}deg` }, { rotate: `${-g / 2}deg` }, { rotate: '0deg' }], ms);
+    const saltitos = (e, n = 4, ms = 300, h = 4) => anim(e, [{ translate: '0 0', easing: 'ease-out' }, { translate: `0 ${-h}cqw`, easing: 'ease-in' }, { translate: '0 0' }], ms, { iterations: n, composite: 'add' });
+    // actores
+    const alejandro = (disfraz, x, fila, vel = 1.1, y = 0) => {
+      const e = nuevo('tv-ale', x, y); e.innerHTML = '<i class="ale-hoja"></i>';
+      e.style.setProperty('--hoja', `url(${D}${disfraz}.png?v=2)`); pose(e, fila, vel); return e;
+    };
+    const pose = (e, fila, vel = 1.1) => { e.style.setProperty('--fila', fila); e.style.setProperty('--vel', `${vel}s`); };
+    const ladron = (t, x, estado = 'camina') => { const e = nuevo(`tv-ladron ${t ? 'b' : 'a'}`, x); hace(e, estado); return e; };
+    const COL = { quieto: 4, asustado: 5, tirado: 6, mareado: 7, chamuscado: 10, pintado: 11, emplumado: 12, chichon: 13, nevado: 14 };
+    const hace = (e, estado) => {
+      e.classList.remove('camina', 'cojea', 'huye');
+      if (COL[estado] != null) e.style.setProperty('--col', COL[estado]); else e.classList.add(estado);
+    };
+    const C = { regalo: 0, tarro: 1, canica: 2, estrellas: 3, corazon: 4, plancha: 5, llama: 6, humo: 7, pluma: 8, adorno: 9, bola: 10, boleto: 11, vapor: 12, hollin: 13, saco: 14, copito: 15 };
+    const cosa = (nombre, x, y = 0, extra = '') => nuevo(`tv-cosa ${nombre} ${extra}`, x, y, C[nombre]);
+    const decir = (txt, x = 50) => { globo.textContent = txt; globo.style.setProperty('--x', Math.max(28, Math.min(72, x))); globo.classList.toggle('on', !!txt); };
+    const gritar = (txt, x, y) => { const g = nuevo('tv-grito', x, y); g.textContent = txt; anim(g, [{ scale: .2, opacity: 0, rotate: '-12deg' }, { scale: 1.25, opacity: 1, rotate: '4deg', offset: .25 }, { scale: 1, opacity: 1, rotate: '-3deg', offset: .8 }, { scale: 1.1, opacity: 0 }], 1100, { fill: 'forwards' }); setTimeout(() => g.remove(), 1150); };
+    const nube = (nombre, x, y, n = 3, sube = 10, ms = 900) => { for (let k = 0; k < n; k++) { const h = cosa(nombre, x + azar(-4, 4), y + azar(0, 3)); anim(h, [{ opacity: .95, scale: .5 }, { opacity: 0, scale: 1.6 }], ms + k * 120, { fill: 'forwards' }); mover(h, h._x + azar(-5, 5), h._y + sube, ms + k * 120, { ease: 'ease-out' }); setTimeout(() => h.remove(), ms + k * 120); } };
+    const marear = (x, y) => { const s = cosa('estrellas', x, y, 'gira'); return s; };
 
+    /* 1 · El gruñón verde se roba los regalos… y le crece el corazón tres tallas */
     async function grunon() {
-      ale.style.setProperty('--hoja', `url(${T}grunon-verde.png?v=2)`);
-      pose(5, .9); ir(ale, -12); ir(regalo, 82, 0, 0); ver(regalo);
-      await espera(60); ver(ale); ir(ale, 30, 2.2); decir('Shhh… nadie me está viendo 🤫', 34);
-      await espera(2300); ir(ale, 72, 1.8); decir('');
-      await espera(1900); pose(9); ir(regalo, 72, .4, 17); decir('¡Este regalo es mío! 😈', 60);
-      await espera(1700); pose(5, .55); ir(ale, 28, 1.5); ir(regalo, 28, 1.5); decir('');
-      await espera(1600); pose(8); ir(corazon, 42, 0, 16); ver(corazon); corazon.classList.add('crece'); decir('…mejor se lo dejo a mamá 💚', 34);
-      await espera(2600); ver(corazon, false); corazon.classList.remove('crece'); pose(5, .9); ir(ale, 74, 1.8); ir(regalo, 74, 1.8); decir('');
-      await espera(1900); ir(regalo, 82, .4, 0); pose(2); decir('¡Feliz Navidad, mamá! 🎄', 60);
-      await espera(2300);
+      const g = alejandro('grunon-verde', -12, 5, .9), saco = cosa('saco', -16, 11);
+      mover(g, 26, 0, 2000); mover(saco, 22, 11, 2000); decir('Shhh… nadie me está viendo 🤫', 30);
+      await w(2100); decir(''); mover(g, 68, 0, 1700); mover(saco, 64, 11, 1700);
+      await w(1750); pose(g, 9); decir('¡Todos los regalos serán míos! 😈', 54);
+      for (let k = 0; k < 3; k++) { const r = cosa('regalo', 80 + k * 6, 2 + k * 5); await w(220); mover(r, 64, 13, 520, { arco: 12 }); anim(r, [{ rotate: '0deg' }, { rotate: '320deg' }], 520); await w(530); r.remove(); anim(saco, [{ scale: 1 }, { scale: 1.3 }, { scale: 1.1 }], 260, { fill: 'forwards' }); }
+      await w(300); decir(''); pose(g, 5, .45); mover(g, 30, 0, 1300); mover(saco, 26, 11, 1300);
+      await w(1350); pose(g, 7, 1.4); const c = cosa('corazon', 37, 16); c.style.scale = '.5';
+      decir('¿Qué es esto? ¡Mi corazón creció tres tallas! 💚', 40);
+      for (const s of [1, 1.7, 2.6]) { await w(600); anim(c, [{ scale: c.style.scale }, { scale: s * 1.25 }, { scale: s }], 380, { easing: 'ease-out' }); c.style.scale = s; }
+      await w(1200); quitar(c); pose(g, 5, .9); mover(g, 64, 0, 1500); mover(saco, 60, 11, 1500); decir('');
+      await w(1550); pose(g, 8);
+      for (let k = 0; k < 3; k++) { const r = cosa('regalo', 60, 13); mover(r, 80 + k * 6, 2 + k * 5, 520, { arco: 14 }); await w(260); }
+      await w(400); quitar(saco); pose(g, 2); decir('¡Perdón, mamá! Te devuelvo todo 🎁💚', 56);
+      await w(2600);
     }
 
-    async function ladrones() {
-      ale.style.setProperty('--hoja', `url(${T}mi-pobre-angelito.png?v=2)`);
-      pose(6); ir(ale, 64); ir(la, -14); ir(lb, -32); ladron(la, 'camina'); ladron(lb, 'camina');
-      await espera(60); ver(ale); ver(la); ver(lb); ir(la, 24, 2.4); ir(lb, 8, 2.4);
-      await espera(1200); pose(0); decir('¡Ladrones en el taller! 😱', 64);
-      await espera(1300); ladron(la, 4); ladron(lb, 4); pose(9); decir('¡Nadie toca los regalos de mamá! 😤', 60);
-      await espera(1700); pose(1); decir('');
-      canicas.forEach((c, i) => { ir(c, 60, 0, 0); ver(c); });
-      await espera(60); canicas.forEach((c, i) => ir(c, 30 + i * 4, 1));
-      await espera(500); ladron(la, 'camina'); ir(la, 32, .6);
-      await espera(600); ladron(la, 6); ir(estrellas[0], 26, 0, 8); ver(estrellas[0]);
-      await espera(700); ladron(lb, 'camina'); ir(lb, 22, .9); ir(tarro, 24, 0, 74); ver(tarro);
-      await espera(900); ladron(lb, 4); ir(tarro, 24, .3, 27);
-      await espera(320); ladron(lb, 7); ir(tarro, 24, .5, 74); ir(estrellas[1], 22, 0, 24); ver(estrellas[1]); pose(2);
-      await espera(1300); [la, lb].forEach(e => ladron(e, 5)); estrellas.forEach(e => ver(e, false)); canicas.forEach(c => ver(c, false)); ver(tarro, false); decir('¡Fuera de aquí! 💪', 64);
-      await espera(500); ir(la, -20, 1.1); ir(lb, -26, 1.2);
-      await espera(1300); ver(la, false); ver(lb, false); decir('¡Taller a salvo, mamá! 🎄', 60);
-      await espera(2300);
+    /* 2 · Mi pobre angelito: adornos en el piso, tarro de pintura y plancha */
+    async function trampas() {
+      const a = alejandro('mi-pobre-angelito', 72, 6), la = ladron(0, -14), lb = ladron(1, -32);
+      decir('¿Hay alguien ahí? 👀', 64); mover(la, 18, 0, 2000); mover(lb, 2, 0, 2000);
+      await w(1300); pose(a, 0); decir('¡Ladrones en el taller! 😱', 64);
+      await w(800); hace(la, 'quieto'); hace(lb, 'quieto');
+      await w(500); pose(a, 9); decir('¡Nadie toca los regalos de mamá! 😤', 58);
+      for (const x of [32, 38, 44]) { const o = cosa('adorno', 70, 10); mover(o, x, 0, 500, { arco: 10 }); await w(160); }
+      await w(700); decir(''); pose(a, 1); hace(la, 'camina'); mover(la, 36, 0, 1000);
+      await w(1000); hace(la, 'cojea'); gritar('¡AY, AY, AY!', 36, 30); mover(la, 16, 0, 1500); saltitos(la, 5, 300, 4);
+      await w(800); hace(lb, 'camina'); mover(lb, 30, 0, 1200);
+      const tarro = cosa('tarro', 30, 28, 'colgando'); tarro.style.rotate = '-75deg';
+      await w(1150); hace(lb, 'quieto'); anim(tarro, [{ rotate: '-75deg' }, { rotate: '0deg' }], 420, { easing: 'ease-in' }); tarro.style.rotate = '0deg';
+      await w(420); gritar('¡PLAF!', 30, 34); hace(lb, 'pintado'); mover(lb, 12, 0, 520, { arco: 8 }); anim(lb, [{ rotate: '0deg' }, { rotate: '-25deg' }, { rotate: '0deg' }], 520);
+      anim(tarro, [{ rotate: '0deg' }, { rotate: '55deg' }, { rotate: '-30deg' }, { rotate: '15deg' }, { rotate: '0deg' }], 1800, { easing: 'ease-in-out' });
+      await w(600); const s1 = marear(12, 24); hace(la, 'quieto');
+      await w(800); hace(la, 'camina'); mover(la, 30, 0, 900); pose(a, 0);
+      const pl = cosa('plancha', 30, 80);
+      await w(900); hace(la, 'quieto'); mover(pl, 30, 23, 360, { ease: 'ease-in' });
+      await w(360); gritar('¡TONK!', 30, 36); hace(la, 'chichon'); mover(pl, 40, 0, 600, { arco: 8 }); anim(pl, [{ rotate: '0deg' }, { rotate: '200deg' }], 600, { fill: 'forwards' }); sacudir(la, 500, 8);
+      const s2 = marear(30, 25);
+      await w(1300); [s1, s2].forEach(s => quitar(s)); hace(la, 'huye'); hace(lb, 'huye'); gritar('¡VÁMONOS!', 22, 36);
+      mover(la, -22, 0, 1100); mover(lb, -24, 0, 1300); quitar(tarro, 600);
+      await w(900); pose(a, 2); decir('¡Quédense con el cambio, animales! 😎', 60);
+      await w(2600);
     }
 
-    const obras = [grunon, ladrones];
-    let turno = 0, corriendo = false, visible = false, reloj = 0;
+    /* 3 · El Expreso Polar pasa por el taller con un boleto dorado */
+    async function expreso() {
+      const tren = nuevo('tv-tren', -26, 0), a = alejandro('pijama', -18, 6, 1.1, 8);
+      for (let k = 0; k < 6; k++) { const c = cosa('copito', azar(8, 92), 60); mover(c, c._x + azar(-8, 8), 0, azar(2600, 4200), { ease: 'ease-in' }); anim(c, [{ rotate: '0deg' }, { rotate: '360deg' }], 3000, { iterations: 2 }); setTimeout(() => quitar(c), 4200); }
+      mover(tren, 48, 0, 2600, { ease: 'cubic-bezier(.2,.6,.3,1)' }); mover(a, 56, 8, 2600, { ease: 'cubic-bezier(.2,.6,.3,1)' });
+      const chimenea = () => { const r = tren.getBoundingClientRect(), c = capa.getBoundingClientRect(); return (r.left - c.left + r.width * .74) / c.width * 100; };
+      const humo = setInterval(() => nube('vapor', chimenea(), 13, 1, 14, 900), 280);
+      gritar('¡CHU CHUUU!', 50, 40);
+      await w(2700); decir('¡Todos a bordo del Expreso Polar! 🚂', 50); pose(a, 1);
+      await w(1700); gritar('🔔 ¡TILÍN!', 62, 38); const b = cosa('boleto', 56, 20); aparecer(b, 400);
+      anim(b, [{ rotate: '-8deg', scale: 1.4 }, { rotate: '8deg', scale: 1.6 }], 600, { iterations: 4, direction: 'alternate', easing: 'ease-in-out' });
+      mover(b, 56, 32, 2400, { ease: 'ease-out' }); decir('Un boleto dorado para mamá 🎫✨', 50); pose(a, 8);
+      await w(2500); quitar(b); decir(''); pose(a, 6);
+      mover(tren, 130, 0, 2300, { ease: 'ease-in' }); mover(a, 138, 8, 2300, { ease: 'ease-in' }); gritar('¡CHU CHUUU!', 70, 40);
+      await w(2300); clearInterval(humo);
+      await w(400);
+    }
+
+    /* 4 · Mi pobre angelito 2: el ventilador con plumas y el gorro en llamas */
+    async function plumas() {
+      const a = alejandro('mi-pobre-angelito', 74, 9), la = ladron(0, -14), lb = ladron(1, -30);
+      mover(la, 30, 0, 2000); mover(lb, 16, 0, 2000); decir('¿Otra vez ustedes? 😏', 66);
+      await w(2000); hace(la, 'quieto'); hace(lb, 'quieto'); pose(a, 1); decir('¡Enciendan el ventilador! 🌀', 66);
+      await w(700); decir('');
+      for (let k = 0; k < 10; k++) { const f = cosa('pluma', 9, 22); mover(f, 30 + azar(-5, 5), azar(6, 22), 600 + k * 40, { arco: azar(2, 8) }); anim(f, [{ rotate: '0deg' }, { rotate: `${azar(200, 500)}deg` }], 700, { fill: 'forwards' }); setTimeout(() => quitar(f, 200), 700 + k * 40); await w(70); }
+      await w(500); hace(la, 'emplumado'); gritar('¡ACHÍS!', 30, 36); sacudir(la, 400, 6);
+      await w(700); decir('¡Parece una gallina! 🐔', 64); saltitos(la, 4, 280, 3);
+      await w(1400); decir(''); pose(a, 0);
+      const fuego = cosa('llama', 16, 22, 'arde');
+      await w(400); hace(lb, 'huye'); gritar('¡MI GORRO!', 16, 38);
+      const corre = async () => { for (const x of [26, 10, 24, 12]) { mover(lb, x, 0, 380); mover(fuego, x, 22, 380); await w(390); } };
+      await corre(); quitar(fuego, 150); nube('humo', 12, 24, 4, 14, 1100); hace(lb, 'chamuscado');
+      await w(900); decir('¡Ups! Eso quemó 🔥', 66);
+      await w(1100); hace(la, 'huye'); hace(lb, 'huye'); mover(la, -24, 0, 1100); mover(lb, -26, 0, 1200); gritar('¡SOCORRO!', 20, 38);
+      await w(900); pose(a, 2); decir('¡Taller a salvo, mamá! 💪🎄', 60);
+      await w(2500);
+    }
+
+    /* 5 · Un duende en Nueva York: guerra de bolas de nieve */
+    async function duende() {
+      const a = alejandro('duende-ayudante', 74, 2), la = ladron(0, -14), lb = ladron(1, -34);
+      decir('¡Sonreír es lo que más me gusta! 😄', 64); mover(la, 28, 0, 2000);
+      await w(2000); hace(la, 'quieto'); pose(a, 9); decir('¡Guerra de bolas de nieve! ❄️', 64);
+      for (let k = 0; k < 5; k++) {
+        await w(300); pose(a, 0);
+        const b = cosa('bola', 70, 14); mover(b, la._x + 2, 20 + azar(-4, 6), 380, { arco: 8 });
+        setTimeout(() => { b.remove(); nube('bola', la._x + 2, 20, 2, 4, 400); mover(la, la._x - 2, 0, 160); sacudir(la, 200, 5); }, 380);
+        if (k === 2) setTimeout(() => { hace(la, 'nevado'); gritar('¡BRRR!', la._x, 36); }, 400);
+      }
+      await w(700); hace(lb, 'camina'); mover(lb, 12, 0, 1300); decir('');
+      await w(1300); hace(lb, 'quieto'); pose(a, 9);
+      const big = cosa('bola', 70, 16, 'grande'); mover(big, 12, 22, 600, { arco: 12 });
+      await w(600); big.remove(); nube('bola', 12, 22, 4, 6, 500); hace(lb, 'nevado'); gritar('¡PAF!', 12, 36);
+      await w(500); hace(lb, 'tirado'); mover(lb, -6, 0, 900, { ease: 'ease-out' });
+      await w(700); hace(la, 'tirado'); mover(la, -20, 0, 1200, { ease: 'ease-in' }); gritar('¡SE CONGELARON!', 30, 38); pose(a, 2);
+      mover(lb, -30, 0, 1000, { ease: 'ease-in' });
+      await w(1200); decir('¡Ganó el duende Alejandro! 🧝‍♂️❄️', 60);
+      await w(2400);
+    }
+
+    /* 6 · El viejito pascuero se cae por la chimenea */
+    async function pascuero() {
+      nube('hollin', 50, 70, 4, -6, 900); gritar('¡JO, JO…!', 50, 66);
+      const a = alejandro('viejito-pascuero', 50, 5, .8, 80);
+      await w(700); mover(a, 50, 0, 560, { ease: 'cubic-bezier(.5,0,1,1)' });
+      await w(560); nube('hollin', 50, 2, 6, 10, 1200); gritar('¡PUM!', 50, 30); pose(a, 10, 1.3); const s = marear(50, 22);
+      await w(800); decir('¡Ay! Esta chimenea es muy chica 😵', 50);
+      await w(1800); quitar(s); pose(a, 0); decir('');
+      const saco = cosa('saco', 44, 0); aparecer(saco);
+      await w(500);
+      for (let k = 0; k < 3; k++) { const r = cosa('regalo', 44, 6); mover(r, 60 + k * 7, 0, 520, { arco: 14 }); anim(r, [{ rotate: '0deg' }, { rotate: '360deg' }], 520); await w(300); }
+      await w(400); pose(a, 6); decir('¡Jo, jo, jo! ¿Quién se portó bien? ¡Mamá! 🎅', 50);
+      await w(2400); quitar(saco); decir(''); pose(a, 0, .7); mover(a, 50, 82, 900, { ease: 'ease-in' }); nube('hollin', 50, 66, 3, 8, 800);
+      await w(1300);
+    }
+
+    const obras = [grunon, trampas, expreso, plumas, duende, pascuero];
+    let turno = Math.floor(Math.random() * obras.length), corriendo = false, visible = false, reloj = 0;
     async function jugar() {
       if (corriendo || document.hidden) return;
       corriendo = true; clearTimeout(reloj); v.classList.add('jugando');
       try { await obras[turno++ % obras.length](); } catch {}
-      decir(''); capa.querySelectorAll('.on').forEach(e => ver(e, false));
-      await espera(400); v.classList.remove('jugando'); corriendo = false;
-      if (visible) reloj = setTimeout(jugar, 22000);
+      decir(''); vivos.forEach(e => e.remove()); vivos = [];
+      await w(400); v.classList.remove('jugando'); corriendo = false;
+      if (visible) reloj = setTimeout(jugar, 12000);
     }
     v.addEventListener('click', jugar);
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting; clearTimeout(reloj);
-      if (visible && !corriendo) reloj = setTimeout(jugar, 4000);
-    }, { threshold: .6 }).observe(v);
+      if (visible && !corriendo) reloj = setTimeout(jugar, 3000);
+    }, { threshold: .5 }).observe(v);
   }
 
   // Casita de madera: 5 cajones por lado, 2 filas de 7 abajo y la ventana con el taller al medio (fila, columna, cara r/b/g, ícono).

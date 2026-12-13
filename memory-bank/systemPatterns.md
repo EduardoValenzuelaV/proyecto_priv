@@ -2,7 +2,7 @@
 
 - **Estructura**: una sola página (`Dallana.html`) con secciones en `main` y diálogos `<dialog>`; estilos en `Dallana.css`; lógica en `js/` (scripts clásicos, ámbito global compartido) y el taller 3D en `js/taller3d/` (módulos ES con three.js).
 - **Datos**: el contenido vive en `js/config.js` (cartas, libritos, frases, `TALLER`); lo que llega de Eduardo viene por ntfy; el progreso de Dallana queda en `localStorage` (respaldo por ntfy).
-- **Rendimiento**: animar solo `transform`/`translate`/`opacity` (nunca `background-position` ni colores en bucles); sprites con la regla común `hoja-12` (`::before` o `.ale-hoja`); arte pesado como `<img>` SVG (data URI) en vez de SVG en línea; `js/rendimiento.js` congela lo que no se ve (`.fuera-de-vista`).
+- **Rendimiento**: animar solo `transform`/`translate`/`opacity` (nunca `background-position` ni colores en bucles); sprites con la regla común `hoja-12` (`::before` o `.ale-hoja`); arte pesado como `<img>` SVG (data URI) en vez de SVG en línea; `js/rendimiento.js` congela lo que no se ve (`.fuera-de-vista`). Nunca `background-attachment:fixed` (el cielo vive en `body::before` fijo con capa propia) ni `backdrop-filter`; nada de filtros SVG (`feTurbulence`) como fondo: las texturas son PNG en `assets/texturas/` (`--veta-h`, `--veta-v`, `--fibra`). Travesuras del taller: Web Animations sobre `translate`/`rotate`/`scale`/`opacity` en `cqw`.
 - **Evitar**: reglas o `@keyframes` repetidos con el mismo nombre (gana el último y el primero queda muerto); dejar clases o archivos de propuestas viejas en el repo.
 
 ## Estilos (v3)
