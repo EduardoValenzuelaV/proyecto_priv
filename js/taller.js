@@ -122,6 +122,9 @@
   };
   const pendiente = () => { const d = Math.min(24, hoy()); for (let n = 1; n <= d; n++) if (!abiertas.has(String(n))) return n; return 0; };
 
+  // Casita de madera: 5 cajones por lado, 2 filas de 7 abajo y la ventana con el taller al medio (fila, columna, cara r/b/g, ícono).
+  const CAJONES = [[1,1,'r','copo'],[5,7,'r','arbol'],[2,1,'b','copo'],[2,7,'b','flor'],[6,1,'g','corazon'],[3,7,'g','rama'],[4,1,'b','estrella'],[4,7,'b','flor'],[5,1,'r','regalo'],[1,7,'r','copo'],[7,4,'b','flor'],[6,2,'g','rama'],[7,7,'r','copo'],[6,4,'b','corazon'],[6,5,'r','copo'],[6,6,'g','flor'],[6,7,'b','rama'],[7,1,'r','arbol'],[7,2,'b','corona'],[7,3,'g','campana'],[3,1,'r','regalo'],[7,5,'g','esfera'],[7,6,'b','estrella'],[6,3,'r','estrella']];
+
   function pintar() {
     const d = hoy(), dia = Math.min(24, d), hoyAbierta = abiertas.has(String(dia)), falta = pendiente();
     const act = d > 24 || (d === 24 && hoyAbierta) ? 'estrella' : TALLER[dia - 1].actividad;
@@ -130,7 +133,7 @@
       : GLOBO[act];
     const a = nAdornos(), s = nStickers();
     if (arriba) {
-      arriba.innerHTML = escenaTaller(act, globo)
+      arriba.innerHTML = `<p class="tl-globo" style="--cola:50%">${esc(globo)}</p>`
         + `<div class="tl-progreso"><p><span>🎄 Tu árbol: <b>${a}</b> de 24 adornos</span><span>⭐ ${s} de ${STICKERS_TALLER.length}</span></p><div class="tl-barra"><i style="--p:${a / 24 * 100}%"></i></div></div>`;
       const b = el('button', 'btn tl-hoy'); b.type = 'button';
       if (falta) {
@@ -142,10 +145,13 @@
       }
       arriba.append(b);
     }
-    grid.replaceChildren();
+    grid.innerHTML = `<div class="adv-ventana" aria-hidden="true"><span class="adv-diorama"></span><div class="adv-tallercito"><span class="adv-techito"></span>${escenaTaller(act)}</div></div>`;
     TALLER.slice(0, 24).forEach((p, i) => {
-      const n = i + 1, b = el('button', 'adv-dia');
+      const n = i + 1, b = el('button', 'adv-dia'), [fila, col, cara, ico] = CAJONES[i];
       b.type = 'button';
+      b.style.gridArea = `${fila}/${col}`;
+      b.dataset.cara = cara;
+      b.dataset.ico = ico;
       if (n === 24) b.classList.add('d24');
       if (abiertas.has(String(n))) {
         b.classList.add('abierto');
@@ -156,7 +162,7 @@
         if (n > d) b.classList.add('cerrada');
         if (n === d) b.classList.add('hoy');
         b.style.setProperty('--c', COLORES[n % COLORES.length]);
-        b.innerHTML = `<b>${n}</b>${n === d ? '<span>¡Ábreme hoy!</span>' : n === 24 ? '<span>Nochebuena ⭐</span>' : ''}`;
+        b.innerHTML = `<span class="ico"></span><b>${n}</b>${n === d ? '<span>¡Ábreme hoy!</span>' : n === 24 ? '<span>Nochebuena ⭐</span>' : ''}`;
         b.setAttribute('aria-label', n > d ? `Día ${n}: todavía no se puede abrir` : `Abrir la puertita del día ${n}`);
       }
       b.addEventListener('click', () => tocar(n));

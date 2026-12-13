@@ -88,7 +88,10 @@ function actualizarContador() {
   const ms = ahora - inicio;
   if (ms < 0) { el.textContent = `Faltan ${Math.ceil(-ms / 864e5)} días para comenzar 💕`; return; }
   const dias = Math.floor(ms / 864e5) + 1, horas = ahora.getHours(), min = ahora.getMinutes();
-  el.textContent = `${dias} ${dias === 1 ? 'día' : 'días'} · ${horas} h · ${String(min).padStart(2, '0')} min juntos`;
+  if (esDiciembre()) { // en Navidad los días juntos van dentro de una corona
+    el.classList.add('corona-contador');
+    el.innerHTML = `<span class="corona-dias"><b>${dias}</b> <small>${dias === 1 ? 'día juntos' : 'días juntos'}</small></span> <span class="corona-hora">y ${horas} h ${String(min).padStart(2, '0')} min ♥</span>`;
+  } else el.textContent = `${dias} ${dias === 1 ? 'día' : 'días'} · ${horas} h · ${String(min).padStart(2, '0')} min juntos`;
   // próximo cumplemes (cada día FECHA_INICIO.dia)
   const hito = $('coverHito'); if (!hito) return;
   const hoy = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());

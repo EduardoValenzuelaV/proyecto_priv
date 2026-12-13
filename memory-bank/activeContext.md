@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Ronda 10 (en la rama): limpieza de código muerto hecha; primera propuesta de diseño rechazada («no me gusta»); segunda enviada (pendiente que Eduardo elija): taller con regalitos envueltos en SVG (8 papeles navideños, etiqueta con el número, abiertos con papel de seda y el adorno brillando, hoy con halo y chispitas, 24 dorado con estrella) sobre terciopelo verde con luces; contador dentro de una corona navideña; onda de la canción como lucecitas y play como esfera; corazones colgando de una guirnalda y recuerdos como etiquetas kraft; dorso de tarjetita de terciopelo rojo con filete dorado y pino; buzón en una escena nevada con pino y sobres con lacre; fotos colgadas de un cordel con perritos de madera y luces; museo con pared ciruela, guirnalda y focos; la carta rodeada de pino, naranja seca, canela y esferas. Maquetas en el scratchpad de la sesión (`prop2/`: `gen.py` y `gen2.py` generan el arte SVG). Rondas 8, 8b (fluidez) y 9 (estantería de madera de los libritos) en main. Rondas 6 y 7 (taller 3D) ya en main.
+**Current focus**: Ronda 11 (en main): diseño navideño de todas las secciones. El taller de Alejandro es ahora una casita de madera de adviento (techo blanco con «Feliz Navidad», chimenea de ladrillo, 24 cajoncitos rojo/crema/gris con íconos nórdicos y perilla, desordenados: 5 por lado y 2 filas de 7) con el taller pixel iluminado al medio dentro de un diorama de pinos recortados. Mapa de cajones `CAJONES` en `js/taller.js` (fila, columna, cara, ícono). Arte SVG en `assets/navidad/` generado por `propuesta/navidad_svg.py`. Rondas 8–10 también en main.
 
 **In progress**:
 
@@ -9,6 +9,9 @@
 - [x] Canciones comprimidas a 128 kbps con volumen parejo; la música ya no se precarga en el service worker.
 
 **Decisions (recent)**:
+
+- Rediseños navideños van con `body.navidad` (o `esDiciembre()` en base.js para el contador con corona); fuera de diciembre todo queda como antes (`.buzon-escena` y `.cf` con `display:none`).
+- Variables de madera `--veta-h`/`--veta-v` viven en `:root`.
 
 - Taller: del 1 al 12 se abren todas; desde el 13, cada una desde su día (`n <= hoy()`); fuera de diciembre la sección no aparece. Contenido editable en config.js (`TALLER`); `VALE_ALBUM` es un texto propuesto que Eduardo puede cambiar.
 - Pruebas siempre con `Dallana.html?de=prueba` y ntfy bloqueado en Playwright.
