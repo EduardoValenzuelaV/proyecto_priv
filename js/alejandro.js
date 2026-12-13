@@ -4,13 +4,13 @@
    Se abre solo una vez por versión; después se puede tocar a Alejandro para volver a verlas.
    ============================================================ */
 const NOVEDADES = {
-  version: '2026-12-13',
+  version: '2026-12-13b',
   mensajes: [
-    '¡Mamá! ¡Abrí mi taller de Navidad! 🎄 Está arriba, en «El taller de Alejandro».',
-    '🎁 Cada día te preparo algo: un minijuego, un dibujo de ustedes, una postal, un sticker o una carta de papá… ¡y siempre un adorno para tu árbol!',
-    '🖼️ Papá me pidió un dibujo especial: ustedes dos caminando de la mano por la U, con el Campanil. ¡Te espera en la puertita 4!',
-    '⭐ Junta los stickers en tu álbum, y el 24 llega la estrella… si tienes los 24 adornos, tu árbol se enciende ✨',
-    '📅 Las puertitas de los días que ya pasaron las puedes abrir todas de una; las que vienen, una cada día. ¡Vamos, mamá! 🦀'
+    '¡Mamá! Mi taller de Navidad está arriba, en «El taller de Alejandro» 🎄 Cada día hay una puertita con una sorpresa y un adorno para tu árbol.',
+    '☀️ Papá me recordó que en Chile la Navidad es en verano… ¡así que chao nieve! Las postales y los dibujos ahora tienen sol, mariposas y fuegos artificiales 🎆',
+    '💚 Estrené dos disfraces: ¡gruñón verde y mi pobre angelito! A ver si me pillas con alguno…',
+    '🎮 Los minijuegos ahora tienen 3 fases, con ají picante 🌶️, helados 🍦, gorritos que protegen y estrellas turbo ⭐ Si pierdes, el siguiente intento parte desde la fase a la que llegaste.',
+    '⭐ Junta los stickers en tu álbum y el 24 llega la estrella… si tienes los 24 adornos, tu árbol se enciende ✨ ¡Vamos, mamá! 🦀'
   ]
 };
 let alejandroPaso = 0;
@@ -446,6 +446,8 @@ const DISFRACES = [
   ['duende-ayudante', 'duende', 'Mamá, estoy envolviendo tus regalitos en el taller. ¡No mires! 🎁'],
   ['muneco-de-nieve', 'muñeco de nieve', 'Mamá, me estoy derritiendo… pero de amor por ti. ☃️'],
   ['sueter-navideno', 'suéter navideño', 'Mamá, ¿un chocolate calientito y una peli navideña? Yo invito. ☕🎄'],
+  ['grunon-verde', 'gruñón verde', '¿Robarme la Navidad? Nooo, mamá… lo único que me robé fue un abrazo tuyo. 💚'],
+  ['mi-pobre-angelito', 'mi pobre angelito', '¡AAAH! Mamá, ¿me dejaron solito en casa? Ah no, si estás tú. 😱💛'],
   ['cumpleanos', 'cumpleaños', '¡Mamá, hagamos una fiesta! Cualquier día contigo hay que celebrarlo. 🎂'],
   ['fantasmita', 'fantasmita', '¡Buuu! ¿Te asusté, mamá? 👻 Es broma, soy yo, Alejandro.'],
   ['ano-nuevo', 'Año Nuevo', '¡Feliz año, mamá! Mi propósito es quererte todavía más. 🎆'],
@@ -460,8 +462,9 @@ const DISFRACES = [
   ['abejita', 'abejita', 'Bzzz… mamá, eres más dulce que la miel. 🐝'],
   ['marinero', 'marinero', '¡Ahoy, mamá! Navegué todos los mares y no encontré a nadie como tú. ⚓']
 ].map(([id, nombre, frase]) => ({ id, nombre, frase }));
-// Disfraces navideños: solo se usan en la temporada navideña (1 de diciembre al 14 de enero, ver temporadaNavidad en base.js)
-const DISFRACES_NAVIDAD = ['navidad', 'reno', 'viejito-pascuero', 'duende-ayudante', 'muneco-de-nieve', 'sueter-navideno'];
+// Disfraces navideños: solo se usan en la temporada navideña (1 de diciembre al 14 de enero, ver temporadaNavidad en base.js).
+// En Chile la Navidad es en verano: el muñeco de nieve y el suéter quedaron para el resto del año (en invierno sí tienen sentido).
+const DISFRACES_NAVIDAD = ['navidad', 'reno', 'viejito-pascuero', 'duende-ayudante', 'grunon-verde', 'mi-pobre-angelito'];
 /* Los disfraces que se pueden sortear hoy: en temporada solo los navideños; el resto del año todos menos los navideños.
    El pijama nunca se sortea (es para dormir). */
 function disfracesDeTemporada() {

@@ -1,7 +1,7 @@
 """Arte pixel del «Taller de Alejandro» (calendario de adviento de diciembre).
 Genera en assets/pixel/taller/: adornos.png (24 adornos, celdas de 18x18), arbol.png y arbol-encendido.png (120x156),
 taller.gif (200x112), prop-*.png (lo que hace Alejandro), stickers.png (12 stickers, celdas de 84x96)
-y postal-*.png (postales nevadas). Imprime los lugares de los adornos en el árbol (SLOTS) para js/taller.js.
+y postal-*.png (postales de una Navidad chilena: en verano). Imprime los lugares de los adornos en el árbol (SLOTS) para js/taller.js.
 Uso: python propuesta/taller.py assets/pixel/taller
 """
 import sys, os, json, math, random
@@ -9,6 +9,8 @@ from PIL import Image, ImageDraw
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import navidad_verano as NV
 
 OUTL = (70, 34, 44)
 def contorno(im, col=OUTL):
@@ -84,6 +86,14 @@ def a_copo():
         d.line([(7.5 - dx, 7.5 - dy), (7.5 + dx, 7.5 + dy)], fill=(214, 236, 255), width=2)
     d.point([(7, 7), (8, 8)], fill=BL)
     return contorno(im, (90, 130, 190))
+def a_cerezas():
+    """Cerezas: la fruta de la Navidad chilena."""
+    im = lienzo(); d = ImageDraw.Draw(im)
+    d.line([(8, 1), (4, 9)], fill=(90, 130, 50)); d.line([(8, 1), (11, 10)], fill=(90, 130, 50))
+    d.polygon([(8, 1), (13, 0), (12, 3), (9, 3)], fill=(70, 160, 80)); d.point((11, 1), fill=(130, 210, 120))
+    d.ellipse([0, 8, 7, 15], fill=(196, 22, 44)); d.ellipse([8, 9, 15, 16], fill=(176, 16, 38))
+    d.point([(2, 10), (3, 10), (2, 11)], fill=(255, 140, 150)); d.point([(10, 11), (11, 11)], fill=(255, 140, 150))
+    return contorno(im)
 def a_corazon():
     im = lienzo(); d = ImageDraw.Draw(im); gancho(d)
     forma = ["0110110", "1111111", "1111111", "0111110", "0011100", "0001000"]
@@ -149,6 +159,17 @@ def a_muneco():
     d.point([(6, 4), (9, 4)], fill=(40, 34, 46)); d.point((8, 6), fill=(250, 140, 40)); d.rectangle([4, 7, 11, 8], fill=ROJO)
     d.point([(7, 11), (7, 13)], fill=(40, 34, 46))
     return contorno(im, (110, 130, 170))
+def a_pan_pascua():
+    """Pan de pascua chileno con frutitas confitadas y una ramita de acebo."""
+    im = lienzo(); d = ImageDraw.Draw(im)
+    d.ellipse([1, 5, 14, 15], fill=(176, 110, 56)); d.rectangle([1, 11, 14, 14], fill=(150, 90, 44))
+    d.chord([2, 5, 13, 12], 180, 360, fill=(204, 140, 74))
+    for (x, y_, c) in ((4, 9, (214, 52, 63)), (8, 8, (70, 170, 90)), (11, 10, (240, 200, 80)), (6, 12, (90, 46, 30)),
+                       (10, 13, (214, 52, 63)), (3, 12, (70, 170, 90)), (12, 8, (90, 46, 30))):
+        d.point((x, y_), fill=c)
+    d.polygon([(7, 5), (3, 3), (6, 2)], fill=(40, 130, 70)); d.polygon([(8, 5), (12, 3), (9, 2)], fill=(40, 130, 70))
+    d.point([(7, 4), (8, 4)], fill=(220, 30, 40))
+    return contorno(im)
 def a_pina():
     im = lienzo(); d = ImageDraw.Draw(im); gancho(d)
     d.ellipse([3, 3, 12, 15], fill=(150, 96, 54))
@@ -169,9 +190,9 @@ ADORNOS = [
     ('Esfera con nuestras iniciales', a_iniciales), ('Galleta de jengibre', a_galleta), ('Cangrejito Alejandro', a_cangrejo),
     ('Bastón de caramelo', a_baston), ('Geoda brillante', a_geoda), ('Gorrito navideño', a_gorro),
     ('Campana dorada', a_campana), ('Dragoncito azul', lambda: a_dragon((90, 140, 230), (40, 80, 170), (160, 196, 255))),
-    ('Copo de nieve', a_copo), ('Nota musical', a_nota), ('Calcetín', a_calcetin),
+    ('Cerezas', a_cerezas), ('Nota musical', a_nota), ('Calcetín', a_calcetin),
     ('Esfera azul', lambda: esfera((61, 114, 196), (36, 72, 140), (150, 190, 255))), ('Luna dormilona', a_luna),
-    ('Muñeco de nieve', a_muneco), ('Turrón', a_turron), ('Esfera verde', lambda: esfera((47, 140, 90), (30, 96, 60), (140, 220, 170))),
+    ('Pan de pascua', a_pan_pascua), ('Turrón', a_turron), ('Esfera verde', lambda: esfera((47, 140, 90), (30, 96, 60), (140, 220, 170))),
     ('Corazón de cumplemes', a_corazon), ('Mango de cristal', a_mango), ('Dragoncito rosa', lambda: a_dragon((240, 140, 180), (190, 80, 130), (255, 200, 220))),
     ('Regalito', a_regalo), ('Velita', a_vela), ('Piña del bosque', a_pina), ('Esfera dorada', lambda: esfera(ORO, ORO_O, ORO_C)),
     ('Estrella de la punta', a_estrella),
@@ -255,22 +276,31 @@ def taller(f=0):
     d.line([0, 93, TW, 93], fill=(80, 48, 30))
     # alfombra
     d.ellipse([60, 98, 150, 112], fill=(176, 36, 58)); d.ellipse([66, 100, 144, 110], fill=(214, 52, 63))
-    # ventana con nieve
+    # ventana: tarde de verano (en Chile la Navidad es en verano)
     wx0, wy0, wx1, wy1 = 16, 14, 70, 62
     for y in range(wy0, wy1):
-        t = (y - wy0) / (wy1 - wy0); d.line([wx0, y, wx1, y], fill=(int(30 + 60 * t), int(40 + 50 * t), int(90 + 60 * t)))
-    d.ellipse([52, 18, 62, 28], fill=(255, 244, 200))
-    d.polygon([(wx0, 54), (30, 46), (46, 52), (60, 44), (wx1, 50), (wx1, wy1), (wx0, wy1)], fill=(226, 236, 252))
-    for (x, h) in ((24, 12), (34, 9), (58, 11)):
-        d.polygon([(x, 52 - h), (x - 4, 53), (x + 4, 53)], fill=(31, 76, 56)); d.point((x, 52 - h), fill=BL)
-    random.seed(f)
-    for _ in range(22):
-        x = random.randint(wx0 + 1, wx1 - 1); y = (random.randint(wy0, wy1) + f * 2) % (wy1 - wy0) + wy0
-        d.point((x, y), fill=BL)
+        t = (y - wy0) / (wy1 - wy0)
+        d.line([wx0, y, wx1, y], fill=(int(104 + 150 * t), int(170 + 36 * t), int(236 - 80 * t)))
+    d.ellipse([48, 28, 62, 42], fill=(255, 222, 110)); d.ellipse([50, 30, 59, 39], fill=(255, 240, 176))
+    nx = wx0 + 4 + (0, 1, 2, 3, 4, 3, 2, 1)[f % 8] * 2
+    d.ellipse([nx, 20, nx + 12, 25], fill=(252, 250, 255)); d.ellipse([nx + 5, 17, nx + 13, 24], fill=(252, 250, 255))
+    for k in range(2):
+        gx = wx0 + 6 + (f * 2 + k * 23) % 46; gy = 26 + k * 6
+        d.point([(gx - 1, gy - 1), (gx, gy), (gx + 1, gy - 1)], fill=(70, 70, 90))
+    d.polygon([(wx0, 52), (28, 44), (40, 49), (54, 42), (wx1, 47), (wx1, wy1), (wx0, wy1)], fill=(92, 166, 88))
+    d.polygon([(wx0, 57), (34, 52), (50, 56), (wx1, 52), (wx1, wy1), (wx0, wy1)], fill=(66, 136, 72))
+    for (x, yb, h) in ((26, 57, 13),):
+        for i in range(h): d.point((x + (i // 5), yb - i), fill=(120, 86, 56))
+        for ang in (-160, -120, -60, -20, 200):
+            for j in range(6): d.point((x + h // 5 + math.cos(math.radians(ang)) * j, yb - h + math.sin(math.radians(ang)) * j * .6 + j * j * .08), fill=(56, 130, 60))
+    for (x, y) in ((40, 58), (46, 59), (58, 57), (64, 59)): d.point((x, y), fill=(255, 220, 90) if x % 2 else (255, 140, 170))
     d.rectangle([wx0 - 3, wy0 - 3, wx1 + 3, wy0], fill=(96, 58, 36)); d.rectangle([wx0 - 3, wy1, wx1 + 3, wy1 + 3], fill=(96, 58, 36))
     d.rectangle([wx0 - 3, wy0, wx0, wy1], fill=(96, 58, 36)); d.rectangle([wx1, wy0, wx1 + 3, wy1], fill=(96, 58, 36))
     d.line([43, wy0, 43, wy1], fill=(96, 58, 36), width=2); d.line([wx0, 38, wx1, 38], fill=(96, 58, 36), width=2)
-    d.rectangle([wx0 - 5, wy1 + 2, wx1 + 5, wy1 + 4], fill=(236, 244, 255))
+    d.rectangle([wx0 - 5, wy1 + 2, wx1 + 5, wy1 + 4], fill=(122, 78, 48))
+    # en el alféizar: una fuentecita de cerezas
+    d.chord([54, wy1 - 2, 66, wy1 + 4], 0, 180, fill=(236, 236, 244))
+    for (x, y) in ((57, wy1), (60, wy1 - 1), (63, wy1), (59, wy1 + 1)): d.rectangle([x, y, x + 1, y + 1], fill=(196, 22, 44))
     # corona en la pared
     d.ellipse([88, 12, 112, 36], fill=(31, 76, 56)); d.ellipse([94, 18, 106, 30], fill=(138, 88, 54) if True else 0)
     for a in range(0, 360, 40):
@@ -291,10 +321,20 @@ def taller(f=0):
     d.rectangle([140, 70, 198, 74], fill=(96, 58, 36)); d.rectangle([144, 74, 147, 93], fill=(80, 48, 30)); d.rectangle([190, 74, 193, 93], fill=(80, 48, 30))
     d.rectangle([150, 62, 164, 70], fill=(214, 52, 63)); d.rectangle([156, 62, 158, 70], fill=ORO)
     d.ellipse([170, 64, 186, 70], fill=(240, 220, 170)); d.line([174, 66, 182, 66], fill=(200, 170, 120))
-    # estufita con fuego
-    d.rectangle([0, 60, 12, 93], fill=(60, 44, 50)); d.rectangle([2, 74, 10, 88], fill=(30, 20, 24))
-    fl = [(255, 170, 60), (255, 220, 120), (240, 110, 50)]
-    for k in range(5): d.point((3 + k + (f % 2), 84 - (k * 3 + f) % 7), fill=fl[(k + f) % 3])
+    # ventilador girando (hace calor en el taller: es diciembre en Chile)
+    d.rectangle([3, 90, 17, 93], fill=(80, 84, 96)); d.rectangle([9, 72, 11, 90], fill=(150, 156, 170))
+    fx, fy, fr = 10, 64, 9
+    d.ellipse([fx - fr, fy - fr, fx + fr, fy + fr], fill=(170, 112, 70))
+    for k in range(3):
+        a_ = math.radians(f * 47 + k * 120)
+        bx, by = fx + math.cos(a_) * 5, fy + math.sin(a_) * 5
+        d.ellipse([bx - 3, by - 3, bx + 3, by + 3], fill=(130, 196, 240))
+    d.ellipse([fx - 2, fy - 2, fx + 2, fy + 2], fill=(90, 96, 110))
+    d.ellipse([fx - fr, fy - fr, fx + fr, fy + fr], outline=(200, 206, 218))
+    d.line([fx - fr, fy, fx + fr, fy], fill=(200, 206, 218)); d.line([fx, fy - fr, fx, fy + fr], fill=(200, 206, 218))
+    for k in range(3):
+        wx = 22 + (f * 4 + k * 9) % 26; wy = 69 + k * 4
+        d.line([wx, wy, wx + 4, wy], fill=(236, 244, 255))
     # regalos en el piso
     for (x, w, h, c, cint) in ((150, 16, 12, (61, 114, 196), ORO), (168, 20, 16, ROJO, BL), (186, 14, 10, (47, 140, 90), ROJO)):
         d.rectangle([x, 93 - h, x + w, 93], fill=c); d.rectangle([x + w // 2 - 1, 93 - h, x + w // 2 + 1, 93], fill=cint)
@@ -310,31 +350,15 @@ def taller(f=0):
 frames = [taller(f).convert('RGB') for f in range(8)]
 frames[0].save(f'{OUT}/taller.gif', save_all=True, append_images=frames[1:], duration=180, loop=0)
 
-# ---------------- postal de Conce nevada ----------------
-p = Image.open(f'{RAIZ}/assets/pixel/postal-noche.png').convert('RGBA')
-pw, ph = p.size; px = p.load()
-from collections import Counter
-cielo_fila = {}
-for y in range(ph):
-    cs = Counter(px[x, y][:3] for x in range(pw))
-    cielo_fila[y] = cs.most_common(1)[0][0]
-def es_cielo(x, y):
-    if y >= 52: return False
-    c, s = px[x, y][:3], cielo_fila[min(y, 39)]
-    return y < 40 and c == s or (y >= 40 and c[2] > c[0] + 45 and c[1] < 56)
-nieve = p.copy(); pn = nieve.load()
-for x in range(pw):
-    for y in range(30, 52):
-        if es_cielo(x, y - 1) and not es_cielo(x, y) and px[x, y][:3] != (255, 250, 220):
-            pn[x, y] = (240, 246, 255, 255)
-            if (x * 7) % 3 and y + 1 < ph: pn[x, y + 1] = (214, 228, 248, 255)
-dn = ImageDraw.Draw(nieve)
-random.seed(3)
-for _ in range(70):
-    x, y = random.randint(0, pw - 1), random.randint(0, ph - 1); dn.point((x, y), fill=BL)
-for _ in range(14):
-    x, y = random.randint(0, pw - 2), random.randint(0, ph - 2); dn.rectangle([x, y, x + 1, y + 1], fill=BL)
-nieve.convert('RGB').save(f'{OUT}/postal-conce.png')
+# ---------------- postal de Conce: Nochebuena de verano en el puente ----------------
+p = Image.open(f'{RAIZ}/assets/pixel/postal-noche.png').convert('RGB'); dp = ImageDraw.Draw(p)
+for (x0, x1) in ((0, 16), (16, 48), (112, 144), (144, 160)):
+    NV.guirnalda(dp, x0, x1, 51, 4, 0, 5)
+for x in range(2, 160, 4):
+    if not 70 <= x <= 112: dp.point((x, 61), fill=NV.LUCES[(x // 4) % 5])
+NV.fuego_artificial(dp, 26, 22, 7, (255, 110, 130)); NV.fuego_artificial(dp, 62, 13, 6, (255, 214, 80))
+NV.fuego_artificial(dp, 96, 26, 5, (120, 220, 150))
+p.save(f'{OUT}/postal-conce.png')
 
 # ---------------- stickers navideños (con borde blanco), hoja de 12 celdas de 84x96 ----------------
 from PIL import ImageFilter
@@ -346,7 +370,7 @@ def sticker(im):
     blanco.alpha_composite(s)
     return blanco
 # orden = STICKERS_TALLER en config.js
-STICKERS = [('d', 'duende-ayudante'), ('g', 2), ('g', 0), ('g', 3), ('d', 'reno'), ('g', 5), ('d', 'muneco-de-nieve'), ('g', 7), ('d', 'sueter-navideno'), ('g', 8), ('g', 6), ('d', 'viejito-pascuero')]
+STICKERS = [('d', 'duende-ayudante'), ('g', 2), ('g', 0), ('g', 3), ('d', 'reno'), ('g', 5), ('d', 'grunon-verde'), ('g', 7), ('d', 'mi-pobre-angelito'), ('g', 8), ('g', 6), ('d', 'viejito-pascuero')]
 dr = Image.open(f'{RAIZ}/assets/pixel/dragones.png').convert('RGBA')
 hoja = Image.new('RGBA', (84 * len(STICKERS), 96), (0, 0, 0, 0))
 for i, (tipo, cual) in enumerate(STICKERS):
@@ -390,52 +414,37 @@ d.rounded_rectangle([10, 8, 47, 17], radius=3, fill=AZUL); d.rectangle([10, 8, 4
 for x in (16, 26, 36, 44): d.point((x, 13), fill=ORO); d.point((x - 3, 11), fill=(255, 236, 160))
 contorno(im).save(f'{OUT}/prop-duerme.png')
 
-# ---------------- postales nevadas a partir de escenas del museo ----------------
-def nevar(im, semilla, verde_a_nieve=True, cielo_gris=0.0):
-    """Cubre de nieve una escena pixel: el pasto se vuelve nieve, los bordes de arriba quedan nevados y caen copos."""
-    im = im.convert('RGB'); px = im.load(); w, h = im.size
-    es_cielo = lambda c: c[2] > c[0] + 35 and c[2] > c[1] + 5 and c[2] > 150
-    cielo = [[es_cielo(px[x, y]) for x in range(w)] for y in range(h)]
-    out = im.copy(); po = out.load()
-    for y in range(h):
-        for x in range(w):
-            c = px[x, y]
-            if cielo[y][x] and cielo_gris:
-                g = sum(c) // 3; po[x, y] = tuple(int(c[i] + (g + 30 - c[i]) * cielo_gris) for i in range(3))
-            elif verde_a_nieve and c[1] > c[0] + 18 and c[1] > c[2] + 4 and y > h * .55:
-                lum = (c[0] + c[1] + c[2]) / 3
-                po[x, y] = (232, 240, 252) if lum > 120 else (206, 220, 240) if lum > 90 else (170, 190, 220)
-    for x in range(w):
-        for y in range(1, h - 1):
-            if cielo[y - 1][x] and not cielo[y][x]:
-                po[x, y] = (244, 248, 255)
-                if (x * 7 + y) % 3: po[x, y + 1] = (220, 232, 250)
-    d = ImageDraw.Draw(out); rnd = random.Random(semilla)
-    for _ in range(w * h // 140):
-        x, y = rnd.randint(0, w - 1), rnd.randint(0, h - 1)
-        if rnd.random() < .2: d.rectangle([x, y, x + 1, y + 1], fill=BL)
-        else: d.point((x, y), fill=BL)
-    return out
+# ---------------- postales de verano a partir de escenas del museo ----------------
 def cuadro(gif, k=0):
     g = Image.open(gif); g.seek(k); im = g.convert('RGB')
     return im.resize((im.width // 2, im.height // 2), Image.NEAREST)
-nevar(cuadro(f'{RAIZ}/assets/pixel/pasarela.gif'), 4, cielo_gris=.35).save(f'{OUT}/postal-pasarela.png')
-nevar(cuadro(f'{RAIZ}/assets/pixel/udec.gif'), 5, cielo_gris=.4).save(f'{OUT}/postal-udec.png')
+im = cuadro(f'{RAIZ}/assets/pixel/pasarela.gif'); d = ImageDraw.Draw(im)
+NV.sol(d, 238, 13, 8)
+NV.guirnalda(d, 0, 128, 1, 8, 0, 8); NV.guirnalda(d, 128, 256, 1, 8, 2, 8)
+NV.arbolito(d, 218, 136, 26, 0)
+NV.gorro(d, 116, 95); NV.gorro(d, 142, 86, True)
+for k, (x, y_) in enumerate(((60, 100), (196, 92), (30, 126))): NV.mariposa(d, x, y_, k, [(255, 150, 200), (255, 220, 90), (150, 200, 255)][k])
+im.save(f'{OUT}/postal-pasarela.png')
+im = cuadro(f'{RAIZ}/assets/pixel/udec.gif'); d = ImageDraw.Draw(im); pu = im.load()
+# el pino grande de la U vestido de árbol de Navidad
+rnd = random.Random(8)
+for k in range(46):
+    x, y_ = rnd.randint(126, 154), rnd.randint(52, 102)
+    c = pu[x, y_]
+    if c[1] > c[0] + 20 and c[1] > c[2]: d.point((x, y_), fill=NV.LUCES[k % 5])
+NV.estrella(d, 140, 45)
+NV.gorro(d, 113, 99); NV.gorro(d, 141, 101, True)
+NV.guirnalda(d, 0, 128, 1, 8, 0, 8); NV.guirnalda(d, 128, 256, 1, 8, 2, 8)
+for k, (x, y_) in enumerate(((60, 96), (92, 70), (214, 92))): NV.mariposa(d, x, y_, k, [(255, 150, 200), (255, 220, 90), (150, 200, 255)][k])
+im.save(f'{OUT}/postal-udec.png')
 
-# ---------------- postal de Talca: cordillera nevada, plaza con palmeras, catedral y árbol de Navidad ----------------
+# ---------------- postal de Talca en verano: cordillera, plaza con palmeras, pileta, catedral y árbol de Navidad ----------------
 PW, PH = 200, 120
 def deg(d, y0, y1, c0, c1, x0=0, x1=PW):
     for y in range(y0, y1):
         t = (y - y0) / max(1, y1 - y0 - 1)
         d.line([x0, y, x1, y], fill=tuple(int(c0[i] + (c1[i] - c0[i]) * t) for i in range(3)))
-def copos(d, w, h, semilla, n):
-    rnd = random.Random(semilla)
-    for _ in range(n):
-        x, y = rnd.randint(0, w - 1), rnd.randint(0, h - 1)
-        if rnd.random() < .25: d.rectangle([x, y, x + 1, y + 1], fill=BL)
-        else: d.point((x, y), fill=BL)
 def palmerita(d, x, base, alto, sem):
-    rnd = random.Random(sem)
     for i in range(alto):
         d.point((x + int(math.sin(i / 9) * 1.5), base - i), fill=(110, 84, 58) if i % 2 else (90, 68, 48))
         d.point((x + 1 + int(math.sin(i / 9) * 1.5), base - i), fill=(130, 100, 70))
@@ -445,69 +454,74 @@ def palmerita(d, x, base, alto, sem):
         for j in range(11):
             t = j / 11
             px_, py_ = tx + math.cos(a) * j, ty + math.sin(a) * j * .7 + 5 * t * t
-            d.point((px_, py_), fill=(60, 110, 60) if j > 3 else (90, 140, 70))
-            if j % 2 == 0 and j > 2: d.point((px_, py_ + 1), fill=(40, 86, 50))
-        d.point((tx + math.cos(a) * 4, ty + math.sin(a) * 3 - 1), fill=(236, 244, 255))
+            d.point((px_, py_), fill=(60, 120, 60) if j > 3 else (96, 150, 70))
+            if j % 2 == 0 and j > 2: d.point((px_, py_ + 1), fill=(40, 92, 50))
+def flores(d, rect, n, sem):
+    rnd = random.Random(sem); x0, y0, x1, y1 = rect
+    for _ in range(n):
+        d.point((rnd.randint(x0, x1), rnd.randint(y0, y1)), fill=rnd.choice([(255, 220, 90), (255, 140, 170), (255, 255, 240), (214, 52, 63)]))
 im = Image.new('RGB', (PW, PH)); d = ImageDraw.Draw(im)
-deg(d, 0, 70, (96, 92, 160), (238, 176, 170))
+deg(d, 0, 70, (104, 168, 236), (250, 214, 176))
+NV.sol(d, 30, 18, 8)
 for k, (cx, alto, ancho) in enumerate([(20, 34, 40), (62, 44, 46), (110, 38, 44), (156, 48, 50), (196, 36, 40)]):
-    d.polygon([(cx - ancho, 72), (cx, 72 - alto), (cx + ancho, 72)], fill=(120, 110, 150))
-    d.polygon([(cx - ancho * .38, 72 - alto * .62), (cx, 72 - alto), (cx + ancho * .4, 72 - alto * .6), (cx + 6, 72 - alto * .5), (cx - 2, 72 - alto * .66), (cx - 8, 72 - alto * .5)], fill=(246, 246, 255))
-    d.polygon([(cx, 72 - alto), (cx + ancho, 72), (cx + 4, 72)], fill=(104, 96, 136))
-deg(d, 70, 82, (96, 100, 120), (80, 84, 104))
+    d.polygon([(cx - ancho, 72), (cx, 72 - alto), (cx + ancho, 72)], fill=(128, 122, 160))
+    d.polygon([(cx - ancho * .2, 72 - alto * .8), (cx, 72 - alto), (cx + ancho * .22, 72 - alto * .78), (cx + 3, 72 - alto * .72), (cx - 3, 72 - alto * .76)], fill=(246, 246, 255))
+    d.polygon([(cx, 72 - alto), (cx + ancho, 72), (cx + 4, 72)], fill=(112, 106, 146))
+deg(d, 70, 82, (84, 132, 88), (70, 116, 76))
 # catedral con su torre
 d.rectangle([118, 44, 128, 82], fill=(232, 222, 206)); d.rectangle([126, 44, 128, 82], fill=(196, 186, 172))
 d.polygon([(117, 44), (123, 30), (129, 44)], fill=(214, 204, 190)); d.line([123, 24, 123, 30], fill=(214, 190, 120)); d.line([121, 26, 125, 26], fill=(214, 190, 120))
 d.rectangle([121, 50, 124, 56], fill=(70, 60, 80)); d.ellipse([120, 60, 125, 65], fill=(250, 214, 120))
 d.rectangle([128, 62, 160, 82], fill=(226, 214, 198)); d.polygon([(127, 62), (144, 52), (161, 62)], fill=(206, 194, 178))
-d.rectangle([141, 70, 147, 82], fill=(110, 70, 50)); d.line([127, 62, 161, 62], fill=(246, 246, 255)); d.line([117, 44, 129, 44], fill=(246, 246, 255))
-for x in (132, 152): d.rectangle([x, 66, x + 3, 72], fill=(250, 214, 120))
+d.rectangle([141, 70, 147, 82], fill=(110, 70, 50))
+for x in (132, 152): d.rectangle([x, 66, x + 3, 72], fill=(120, 150, 190))
 # edificios de la plaza
 for (x0, x1, y0, c) in ((0, 30, 60, (206, 160, 140)), (30, 60, 66, (226, 196, 150)), (164, 200, 58, (190, 150, 160))):
-    d.rectangle([x0, y0, x1, 82], fill=c); d.line([x0, y0, x1, y0], fill=(246, 246, 255))
+    d.rectangle([x0, y0, x1, 82], fill=c); d.line([x0, y0, x1, y0], fill=tuple(v - 40 for v in c))
     for x in range(x0 + 3, x1 - 3, 6):
-        for y in range(y0 + 4, 80, 7): d.rectangle([x, y, x + 2, y + 3], fill=(250, 214, 120) if (x + y) % 3 else (90, 80, 110))
-# plaza nevada
-deg(d, 82, PH, (226, 234, 248), (246, 248, 255))
-d.ellipse([60, 92, 140, 112], fill=(206, 216, 236))
-# pileta
-d.ellipse([84, 96, 116, 106], fill=(150, 160, 186)); d.ellipse([86, 97, 114, 104], fill=(110, 160, 210))
-d.rectangle([98, 86, 102, 100], fill=(186, 192, 210)); d.ellipse([94, 84, 106, 88], fill=(186, 192, 210)); d.point((100, 82), fill=(160, 200, 240))
-for (x, y) in ((96, 90), (104, 90), (93, 94), (107, 94)): d.point((x, y), fill=(200, 230, 255))
+        for y in range(y0 + 4, 80, 7): d.rectangle([x, y, x + 2, y + 3], fill=(120, 150, 190) if (x + y) % 3 else (90, 80, 110))
+# plaza con pasto, caminito y flores
+deg(d, 82, PH, (124, 190, 98), (96, 166, 80))
+d.ellipse([60, 92, 140, 112], fill=(226, 208, 170))
+flores(d, (0, 86, 58, 118), 40, 3); flores(d, (142, 86, 200, 118), 40, 4)
+# pileta con agua
+d.ellipse([84, 96, 116, 106], fill=(150, 160, 186)); d.ellipse([86, 97, 114, 104], fill=(110, 170, 220))
+d.rectangle([98, 86, 102, 100], fill=(186, 192, 210)); d.ellipse([94, 84, 106, 88], fill=(186, 192, 210)); d.point((100, 82), fill=(170, 214, 250))
+for (x, y) in ((96, 90), (104, 90), (93, 94), (107, 94), (100, 80), (98, 81), (102, 81)): d.point((x, y), fill=(210, 236, 255))
 for (x, b, a) in ((14, 98, 32), (44, 96, 30), (176, 98, 34), (190, 104, 28)): palmerita(d, x, b, a, x)
 # árbol de Navidad grande con luces
 for k, (ya, yb, mw) in enumerate(((56, 70, 7), (64, 80, 11), (72, 92, 15))):
     d.polygon([(150, ya), (150 + mw, yb), (150 - mw, yb)], fill=(36, 92, 62) if k % 2 else (47, 110, 76))
 d.rectangle([148, 92, 152, 98], fill=(110, 70, 42))
-d.polygon([(150, 50), (151, 53), (154, 53), (152, 55), (153, 58), (150, 56), (147, 58), (148, 55), (146, 53), (149, 53)], fill=(250, 208, 80))
+NV.estrella(d, 150, 53)
 for k, (x, y) in enumerate(((147, 62), (152, 66), (145, 72), (155, 74), (150, 78), (142, 84), (158, 86), (148, 88))):
-    d.point((x, y), fill=[(255, 90, 90), (255, 220, 90), (110, 170, 255), (120, 230, 140)][k % 4])
+    d.point((x, y), fill=NV.LUCES[k % 5])
 # faroles con guirnalda
 for x in (66, 134):
     d.line([x, 84, x, 106], fill=(50, 50, 66)); d.rectangle([x - 2, 82, x + 2, 85], fill=(250, 220, 140))
-for t in range(0, 69):
-    x = 66 + t; y = 86 + 4 * math.sin(t / 68 * math.pi)
-    d.point((x, y), fill=(40, 80, 50))
-    if t % 6 == 0: d.point((x, y + 1), fill=[(255, 90, 90), (255, 220, 90), (110, 170, 255)][(t // 6) % 3])
-copos(d, PW, PH, 21, 150)
+NV.guirnalda(d, 66, 134, 86, 4, 0, 6)
+# pajaritos
+for (x, y) in ((70, 24), (78, 20), (86, 26)): d.point([(x - 1, y - 1), (x, y), (x + 1, y - 1)], fill=(70, 70, 90))
 im.save(f'{OUT}/postal-talca.png')
 
-# ---------------- postal de Arauco: el golfo, el cerro Colo Colo nevado, botes y pelícanos ----------------
+# ---------------- postal de Arauco en verano: el golfo al atardecer, el cerro, botes, pelícanos y la playa ----------------
 im = Image.new('RGB', (PW, PH)); d = ImageDraw.Draw(im)
-deg(d, 0, 64, (64, 92, 168), (250, 190, 150))
-d.ellipse([120, 44, 146, 70], fill=(255, 226, 160))
-# cerro con nieve
-d.polygon([(0, 70), (10, 40), (30, 26), (54, 30), (72, 46), (88, 62), (96, 70)], fill=(70, 104, 84))
-d.polygon([(10, 40), (30, 26), (54, 30), (60, 38), (46, 36), (36, 40), (24, 36), (16, 44)], fill=(244, 248, 255))
-for (x, y) in ((22, 50), (40, 48), (58, 54), (30, 60), (70, 60)): d.polygon([(x, y - 5), (x - 3, y + 1), (x + 3, y + 1)], fill=(44, 78, 60)); d.point((x, y - 5), fill=BL)
-d.line([31, 20, 31, 26], fill=(230, 230, 236)); d.line([29, 22, 33, 22], fill=(230, 230, 236))
+deg(d, 0, 64, (86, 150, 226), (252, 200, 150))
+d.ellipse([120, 44, 146, 70], fill=(255, 226, 160)); d.ellipse([124, 48, 142, 66], fill=(255, 240, 196))
+# cerro verde con la cruz
+d.polygon([(0, 70), (10, 40), (30, 26), (54, 30), (72, 46), (88, 62), (96, 70)], fill=(70, 120, 80))
+d.polygon([(10, 40), (30, 26), (54, 30), (40, 34), (24, 32)], fill=(96, 150, 92))
+for (x, y) in ((22, 50), (40, 48), (58, 54), (30, 60), (70, 60), (16, 58), (48, 40)): d.polygon([(x, y - 5), (x - 3, y + 1), (x + 3, y + 1)], fill=(44, 90, 60))
+d.line([31, 20, 31, 26], fill=(240, 240, 244)); d.line([29, 22, 33, 22], fill=(240, 240, 244))
 # cerros lejanos al otro lado del golfo
-d.polygon([(110, 66), (140, 56), (170, 60), (200, 52), (200, 66)], fill=(150, 140, 170)); d.line([140, 56, 170, 60], fill=(246, 246, 255))
+d.polygon([(110, 66), (140, 56), (170, 60), (200, 52), (200, 66)], fill=(150, 140, 170))
 # mar
-deg(d, 66, 100, (88, 130, 190), (52, 92, 156))
+deg(d, 64, 100, (88, 140, 200), (52, 100, 166))
 for y in range(68, 100, 4):
-    for x in range((y * 7) % 11, PW, 13): d.line([x, y, x + 4, y], fill=(150, 190, 230))
-for y in range(68, 96, 3): d.line([133 - (y - 66) // 3, y, 133 + (y - 66) // 3, y], fill=(255, 214, 150))
+    for x in range((y * 7) % 11, PW, 13): d.line([x, y, x + 4, y], fill=(150, 196, 236))
+for k, y in enumerate(range(68, 98, 2)):
+    w = 2 + (k * 7) % 5; o = (k * 5) % 3 - 1
+    d.line([133 - w + o, y, 133 + w + o, y], fill=(255, 226, 170) if k < 8 else (236, 190, 150))
 # botes de colores
 for (x, y, c) in ((60, 84, (214, 52, 63)), (98, 78, (61, 114, 196)), (150, 88, (232, 184, 70))):
     d.polygon([(x - 8, y), (x + 8, y), (x + 5, y + 4), (x - 5, y + 4)], fill=c); d.line([x - 8, y, x + 8, y], fill=BL)
@@ -515,15 +529,21 @@ for (x, y, c) in ((60, 84, (214, 52, 63)), (98, 78, (61, 114, 196)), (150, 88, (
 # pelícanos
 for (x, y) in ((150, 22), (162, 28), (174, 20)):
     d.line([x - 4, y - 2, x, y], fill=(60, 56, 66)); d.line([x, y, x + 4, y - 2], fill=(60, 56, 66)); d.point((x + 1, y), fill=(230, 200, 120))
-# playa nevada y muelle
-d.polygon([(0, 100), (PW, 96), (PW, PH), (0, PH)], fill=(236, 238, 248))
-d.polygon([(0, 104), (PW, 101), (PW, 104), (0, 108)], fill=(214, 206, 190))
+# playa de arena con espuma, muelle, quitasoles y un arbolito en la arena
+d.polygon([(0, 100), (PW, 96), (PW, PH), (0, PH)], fill=(240, 216, 164))
+d.line([(0, 100), (PW, 96)], fill=(250, 250, 252)); d.line([(0, 101), (PW, 97)], fill=(220, 236, 246))
+for k in range(60): d.point(((k * 37) % PW, 104 + (k * 13) % 15), fill=(222, 194, 140))
 d.rectangle([150, 92, 200, 95], fill=(130, 96, 70))
 for x in range(152, 200, 8): d.line([x, 95, x, 102], fill=(100, 72, 54))
-d.line([150, 92, 200, 92], fill=BL)
-# huellitas de cangrejo en la nieve
-for k in range(7): d.point([(30 + k * 9, 112 - (k % 2) * 2), (32 + k * 9, 112 - (k % 2) * 2)], fill=(200, 206, 226))
-copos(d, PW, PH, 22, 150)
+d.line([150, 92, 200, 92], fill=(160, 120, 88))
+for (x, c1, c2) in ((24, (214, 52, 63), BL), (58, (61, 114, 196), (255, 214, 80))):
+    d.line([x, 101, x, 114], fill=(110, 90, 70))
+    for k in range(6):
+        d.pieslice([x - 12, 96, x + 12, 112], 180 + k * 30, 210 + k * 30, fill=c1 if k % 2 else c2)
+    d.ellipse([x - 6, 113, x + 2, 116], fill=(214, 190, 140))
+NV.arbolito(d, 116, 115, 16, 0, regalos=False)
+# huellitas de cangrejo en la arena
+for k in range(7): d.point([(72 + k * 9, 116 - (k % 2) * 2), (74 + k * 9, 116 - (k % 2) * 2)], fill=(200, 168, 110))
 im.save(f'{OUT}/postal-arauco.png')
 
 # ---------------- postal mapa: de Arauco a Talca (se dibuja al doble para los nombres) ----------------

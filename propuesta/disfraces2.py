@@ -989,6 +989,72 @@ def sueter():
         copos(d, ((cx - 25, y(-10)), (cx - 20, y(-20)), (cx + 27, y(-18)), (cx - 27, y(10))))
     return armar(None, adel, det, tenir=tenir, ojos='felices', boca='sonrisa', gr=(19, 4))
 
+# 6. Gruñón verde (el Grinch): pelaje verde con mechones, ojos amarillos con pupila roja, sonrisa torcida,
+#    gorro de Santa y una esfera «robada» en la pinza
+def grinch():
+    VERDE_G, VERDE_GO, VERDE_GC = (132, 176, 56), (94, 134, 38), (170, 208, 88)
+    mapa = {R: VERDE_G, r: VERDE_GO, L: VERDE_GC, BRI: (200, 228, 126), BELLY: (186, 206, 100),
+            (236, 170, 150): (156, 178, 72), RR: (72, 102, 30), BLUSH: (110, 152, 42),
+            BL: (246, 226, 92), EYE: (196, 36, 40), (90, 70, 110): (150, 30, 30)}
+    def tenir(im):
+        teñir(im, mapa)
+        p = im.load()
+        # mechones de pelaje en los bordes y en la cabeza
+        for (xx, yy) in ((cx - 15, y(20)), (cx - 16, y(26)), (cx - 15, y(31)), (cx + 15, y(21)), (cx + 16, y(27)), (cx + 15, y(32)),
+                         (cx - 10, y(13)), (cx + 10, y(13)), (cx - 3, y(12)), (cx + 3, y(12))):
+            for (a, b) in ((0, 0), (0, -1), (-1, 0), (1, -1)):
+                if 0 <= xx + a < CW and 0 <= yy + b < CH and p[xx + a, yy + b][3]:
+                    p[xx + a, yy + b] = VERDE_GO + (255,)
+    def adel(d):
+        gorro_cono(d, ROJO, BLANCO, alto=15, caida=9, pompon=BLANCO)
+        px, py = cx - 21, y(-1)
+        d.ellipse([px - 5, py, px + 5, py + 10], fill=ROJO)
+        d.rectangle([px - 2, py - 3, px + 2, py], fill=ORO)
+    def det(d):
+        # sonrisa torcida de oreja a oreja (sube más hacia un lado)
+        d.line([cx - 8, y(17), cx - 5, y(20), cx - 1, y(21), cx + 4, y(20), cx + 7, y(18), cx + 9, y(14)], fill=(52, 64, 16))
+        d.line([cx - 4, y(21), cx + 3, y(21)], fill=(52, 64, 16))
+        d.point([(cx - 2, y(20)), (cx + 2, y(20))], fill=(250, 250, 230))
+        px, py = cx - 21, y(-1)
+        d.point([(px - 2, py + 2), (px - 1, py + 2)], fill=(255, 190, 190))
+        d.line([px - 4, py + 6, px + 4, py + 6], fill=ORO)
+    return armar(None, adel, det, tenir=tenir, ojos='enojados', boca=('bostezo', 0), gl=(21, -1))
+
+# 7. Mi pobre angelito: chasquilla rubia, suéter rojo con cuello verde, pinzas en los cachetes y el grito de la película
+def angelito():
+    RUBIO, RUBIO_O = (246, 208, 112), (214, 168, 66)
+    def tenir(im):
+        p = im.load()
+        for yy in range(y(25), y(38)):
+            for xx in range(cx - 15, cx + 16):
+                c = p[xx, yy]
+                if c[3] and c[:3] in (R, r, L, BELLY, (236, 170, 150), BRI):
+                    fila = yy - y(25)
+                    col = (196, 34, 46) if fila > 1 else VERDE
+                    if fila in (5, 9) and (xx + fila) % 3 == 0:
+                        col = BLANCO
+                    p[xx, yy] = col + (255,)
+    def pinza_cachete(d, x0, gy):
+        d.ellipse([x0 - 5, y(gy), x0 + 5, y(gy + 10)], fill=r)
+        d.ellipse([x0 - 5, y(gy), x0 + 5, y(gy + 8)], fill=R)
+        d.ellipse([x0 - 3, y(gy + 2), x0, y(gy + 4)], fill=L)
+        sx = -1 if x0 < cx else 1
+        d.polygon([(x0 + sx * 2, y(gy + 4)), (x0 + sx * 1, y(gy - 1)), (x0 + sx * 5, y(gy - 1)), (x0 + sx * 6, y(gy + 2))], fill=(0, 0, 0, 0))
+    def adel(d):
+        # chasquilla rubia peinada hacia el lado
+        d.polygon([(cx - 11, y(15)), (cx - 9, y(10)), (cx - 2, y(8)), (cx + 6, y(9)), (cx + 11, y(13)), (cx + 7, y(13)),
+                   (cx + 4, y(15)), (cx + 1, y(13)), (cx - 3, y(15)), (cx - 6, y(13))], fill=RUBIO)
+        # pinzas en los cachetes
+        pinza_cachete(d, cx - 13, 13); pinza_cachete(d, cx + 13, 13)
+    def det(d):
+        d.line([cx - 6, y(12), cx + 3, y(10)], fill=RUBIO_O)
+        for sx in (-1, 1):
+            d.line([cx + sx * 21, y(5), cx + sx * 24, y(3)], fill=(250, 200, 70))
+            d.line([cx + sx * 22, y(10), cx + sx * 26, y(10)], fill=(250, 200, 70))
+            d.line([cx + sx * 21, y(15), cx + sx * 24, y(17)], fill=(250, 200, 70))
+        d.ellipse([cx + 10, y(-3), cx + 12, y(0)], fill=(150, 200, 250))
+    return armar(None, adel, det, tenir=tenir, ojos='abiertos', boca=('bostezo', 5), gl=(11, 14), gr=(11, 14))
+
 CATEGORIAS = [
     ('Magia', [('Aprendiz de mago', aprendiz_mago), ('Sombrero que habla', sombrero_seleccionador),
                ('Buscador en escoba', buscador_escoba), ('Brujita de pociones', bruja_pociones)]),
@@ -1005,7 +1071,8 @@ CATEGORIAS = [
                ('Vaquero', vaquero), ('Rey', rey), ('Hada', hada), ('Abejita', abejita), ('Marinero', marinero),
                ('Guía de museo', guia_museo), ('Cartero', cartero)]),
     ('Navidad', [('Reno', reno), ('Viejito pascuero', pascuero), ('Duende ayudante', duende),
-                 ('Muñeco de nieve', muneco_nieve), ('Suéter navideño', sueter)]),
+                 ('Muñeco de nieve', muneco_nieve), ('Suéter navideño', sueter), ('Gruñón verde', grinch),
+                 ('Mi pobre angelito', angelito)]),
 ]
 
 def ident(nombre):

@@ -12,7 +12,7 @@
   if (!sec || !grid || !dlg || !cuerpo || typeof TALLER === 'undefined' || TALLER.length < 24) return;
   sec.hidden = false;
 
-  const R = 'assets/pixel/taller/', V = '?v=1';
+  const R = 'assets/pixel/taller/', V = '?v=2';
   const movimiento = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const abiertas = leerSet('dallanaTaller');
   const ganados = leerSet('dallanaTallerJuegos');
@@ -288,12 +288,13 @@
         if (primera && typeof lanzarCelebracion === 'function' && movimiento) lanzarCelebracion();
         pintar();
       } else {
-        anotar(`perdió el minijuego «${p.titulo}» del día ${n} (lo puede reintentar)`);
+        const fz = typeof JUEGOS_TALLER !== 'undefined' && JUEGOS_TALLER.faseGuardada ? JUEGOS_TALLER.faseGuardada(p.juego, p.dificil) : 0;
+        anotar(`perdió el minijuego «${p.titulo}» del día ${n} en la fase ${fz + 1} de 3 (lo puede reintentar)`);
         mostrar(cab + `${escenaTaller('envuelve')}<p class="tl-gano casi">¡Casi, mamá!</p>
           <p class="tl-texto">«No pasa nada, yo también me caí como diez veces practicando. ¡Inténtalo otra vez, tú puedes! 💪»</p>
           <div class="tl-botones"><button class="btn" type="button" data-ir="jugar">Intentar de nuevo 💪</button>
           <button class="btn secondary" type="button" data-ir="3">Seguir sin sticker</button></div>
-          <p class="tl-nota">Puedes volver a jugar cuando quieras desde la puertita ${n}.</p>`);
+          <p class="tl-nota">${fz ? `Tranquila: el próximo intento parte desde la fase ${fz + 1} 💪` : `Puedes volver a jugar cuando quieras desde la puertita ${n}.`}</p>`);
         cuerpo.querySelector('[data-ir="jugar"]').onclick = jugar;
       }
       cuerpo.querySelector('[data-ir="3"]').onclick = () => paso3(n, nueva);
@@ -316,7 +317,7 @@
     const ficha = completo ? '🎄 24 de 24 adornos · ¡completo!' : `🎄 ${a} de 24 adornos${faltan ? ` · faltan ${faltan} día${faltan === 1 ? '' : 's'}` : ''}`;
     const confeti = completo ? `<div class="tl-confeti" aria-hidden="true">${Array.from({ length: 30 }, (_, i) => `<i style="left:${(i * 37) % 100}%;--d:${(i % 7) * .35}s;background:${['#e2b04a', '#d6343f', '#7fd0a0', '#9ec3ff', '#fff'][i % 5]}"></i>`).join('')}</div>` : '';
     mostrar(`<span class="chapter-kicker">Diciembre ${new Date().getFullYear()}</span><h2 id="tallerTitulo">${completo ? '¡Tu árbol se encendió! ✨' : 'El árbol de Dallana'}</h2>
-      <div class="tl-arbol-fondo${completo ? ' noche' : ''}">${completo ? '<div class="tl-noche-copos" aria-hidden="true"></div>' : ''}${confeti}
+      <div class="tl-arbol-fondo${completo ? ' noche' : ''}">${completo ? '<div class="tl-noche-estrellas" aria-hidden="true"></div>' : ''}${confeti}
         <div class="tl-arbol-caja">${completo ? '<span class="estrella-brilla" aria-hidden="true"></span>' : ''}<img class="arbol" src="${R}${completo ? 'arbol-encendido' : 'arbol'}.png${V}" alt="Tu árbol de Navidad">${colgados}</div></div>
       <span class="tl-ficha" id="tallerArbolFicha">${ficha}</span>
       <p class="tl-nota" id="tallerArbolNota">${completo ? 'Los 24 adornos están colgados. Feliz Navidad, mi amor 💛' : 'Toca un adorno para recordar qué día lo ganaste. El 24 Alejandro trae la estrella para la punta… y si están todos, el árbol se enciende ✨'}</p>

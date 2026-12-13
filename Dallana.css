@@ -2052,9 +2052,9 @@ body.navidad .portada-alejandro-sprite{background-image:url(assets/pixel/disfrac
 
 /* El taller de Alejandro (js/taller.js): escena, progreso, puertitas con su adorno, árbol y álbum */
 #adviento .adv-sub{margin-bottom:12px}
-.tl-ad{display:inline-block;width:18px;aspect-ratio:1;vertical-align:middle;image-rendering:pixelated;background:url(assets/pixel/taller/adornos.png?v=1) calc(var(--i) * 100% / 23) 0/2400% 100% no-repeat}
+.tl-ad{display:inline-block;width:18px;aspect-ratio:1;vertical-align:middle;image-rendering:pixelated;background:url(assets/pixel/taller/adornos.png?v=2) calc(var(--i) * 100% / 23) 0/2400% 100% no-repeat}
 .tl-ad.grande{width:120px}
-.tl-st{display:inline-block;width:84px;aspect-ratio:84/96;vertical-align:middle;image-rendering:pixelated;background:url(assets/pixel/taller/stickers.png?v=1) calc(var(--i) * 100% / 11) 0/1200% 100% no-repeat;filter:drop-shadow(0 3px 3px rgba(0,0,0,.22))}
+.tl-st{display:inline-block;width:84px;aspect-ratio:84/96;vertical-align:middle;image-rendering:pixelated;background:url(assets/pixel/taller/stickers.png?v=2) calc(var(--i) * 100% / 11) 0/1200% 100% no-repeat;filter:drop-shadow(0 3px 3px rgba(0,0,0,.22))}
 .tl-st.grande{width:150px}
 .tl-escena{position:relative;margin:4px auto 0;max-width:380px;border-radius:14px;overflow:hidden;border:4px solid #6b3f24;box-shadow:0 0 0 2px #e2b04a,0 14px 28px -10px rgba(60,20,10,.55)}
 .tl-escena>img.fondo{display:block;width:100%;height:auto;image-rendering:pixelated}
@@ -2086,8 +2086,8 @@ body.navidad .portada-alejandro-sprite{background-image:url(assets/pixel/disfrac
 .tl-col:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
 .tl-col strong{font:700 21px/1 var(--firma);color:var(--vino)}
 .tl-col small{font:600 12px/1.2 var(--sans);color:var(--tinta-suave)}
-.tl-col .mini-arbol{position:relative;display:block;width:96px;aspect-ratio:120/156;image-rendering:pixelated;background:url(assets/pixel/taller/arbol.png?v=1) 0 0/100% 100% no-repeat}
-.tl-col .mini-arbol.encendido{background-image:url(assets/pixel/taller/arbol-encendido.png?v=1)}
+.tl-col .mini-arbol{position:relative;display:block;width:96px;aspect-ratio:120/156;image-rendering:pixelated;background:url(assets/pixel/taller/arbol.png?v=2) 0 0/100% 100% no-repeat}
+.tl-col .mini-arbol.encendido{background-image:url(assets/pixel/taller/arbol-encendido.png?v=2)}
 .tl-col .mini-arbol span{position:absolute;width:13%;translate:-50% -50%;line-height:0}
 .tl-col .mini-arbol .tl-ad{width:100%}
 .tl-col .mini-stickers{position:relative;display:block;width:130px;height:125px}
@@ -2161,7 +2161,7 @@ dialog.tl-dlg::backdrop{background:rgba(30,20,40,.6)}
 .tl-arbol-caja .vacio{position:absolute;width:8%;aspect-ratio:1;translate:-50% -50%;border:2px dashed rgba(255,255,255,.65);border-radius:50%;display:grid;place-items:center;color:rgba(255,255,255,.9);font:700 10px/1 var(--sans);background:rgba(20,50,35,.35)}
 .tl-arbol-caja .estrella-brilla{position:absolute;left:50%;top:0;width:34%;aspect-ratio:1;translate:-50% -40%;border-radius:50%;background:radial-gradient(circle,rgba(255,236,150,.9),rgba(255,236,150,0) 65%)}
 .tl-24 .tl-arbol-caja .ad{filter:drop-shadow(0 0 4px rgba(255,240,170,.8))}
-.tl-noche-copos{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#fff 0 1.2px,transparent 1.6px) 0 0/37px 41px,radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 1.4px) 11px 17px/29px 33px}
+.tl-noche-estrellas{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#fff 0 1.2px,transparent 1.6px) 0 0/37px 41px,radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 1.4px) 11px 17px/29px 33px}
 .tl-confeti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .tl-confeti i{position:absolute;top:-14px;width:7px;height:11px;border-radius:2px;animation:tl-confeti 3.4s linear var(--d,0s) infinite}
 @keyframes tl-confeti{to{transform:translateY(480px) rotate(540deg)}}
@@ -2178,9 +2178,10 @@ dialog.tl-dlg::backdrop{background:rgba(30,20,40,.6)}
 .tl-vale small{display:block;color:var(--tinta-suave);font:600 11px/1.3 var(--sans);letter-spacing:.04em;text-transform:uppercase}
 
 /* Minijuegos (js/taller-juegos.js) */
-.tl-juego{margin:4px 0 6px;user-select:none;-webkit-user-select:none}
+.tl-juego{position:relative;margin:4px 0 6px;user-select:none;-webkit-user-select:none}
 .tj-hud{display:flex;justify-content:space-between;gap:8px;margin:0 0 6px}
 .tj-hud b{padding:5px 10px;border-radius:99px;background:#fff3d4;color:#7a4a00;font:700 14px/1.1 var(--sans)}
+.tj-hud .tj-fz{padding:5px 8px;background:#e3f3e8;color:#2f6b4f;font-size:12px;white-space:nowrap}
 .tj-barra{height:8px;margin:0 0 8px;border-radius:99px;background:#f1e6d4;overflow:hidden}
 .tj-barra i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#7fd0a0,#e2b04a);transition:width .2s}
 .tj-lienzo{display:block;width:min(100%,330px,calc(58dvh * var(--ar,.8)));margin:0 auto;border:3px solid #2a2050;border-radius:12px;image-rendering:pixelated;touch-action:none;cursor:pointer}
@@ -2213,6 +2214,30 @@ dialog.tl-dlg::backdrop{background:rgba(30,20,40,.6)}
 .tj-pieza.elegida{outline:3px solid #f3d27a;outline-offset:-3px;filter:brightness(1.15)}
 .tj-modelo{display:flex;align-items:center;gap:8px;color:#9a8670;font:600 12px/1.2 var(--sans)}
 .tj-modelo img{width:46px;border-radius:4px;image-rendering:pixelated;box-shadow:0 0 0 2px #e6cf98}
+.tj-modelo img.ancha{width:76px}
+.tj-piezas.ancha{width:min(100%,330px)}
+/* minijuegos con fases: cartel que anuncia cada fase */
+.tj-fase{position:absolute;left:50%;top:44%;z-index:5;width:min(88%,290px);translate:-50% -50%;padding:14px 16px 15px;border-radius:18px;background:rgba(255,250,240,.97);box-shadow:0 12px 30px rgba(60,30,0,.28),0 0 0 3px #f3d27a;text-align:center;pointer-events:none;animation:tj-fase 2s ease both}
+.tj-fase small{display:block;margin-bottom:2px;color:#2f8c5a;font:700 14px/1.2 var(--sans)}
+.tj-fase b{display:block;color:#c8343f;font:400 30px/1.05 var(--firma)}
+.tj-fase span{display:block;margin-top:6px;color:#7a4a00;font:600 13.5px/1.35 var(--sans)}
+@keyframes tj-fase{0%{opacity:0;scale:.6}12%{opacity:1;scale:1.05}20%{scale:1}82%{opacity:1}100%{opacity:0;scale:.96}}
+/* regalos: 6 opciones y la cinta transportadora */
+.tj-opciones.seis{grid-template-columns:repeat(3,1fr);gap:8px}
+.tj-opciones.seis .tj-opcion{padding:8px 4px 10px}
+.tj-opciones.seis .tj-regalo{width:52px;height:44px}
+.tj-cinta{position:relative;overflow:hidden;padding:14px 0 18px;border-radius:14px;background:linear-gradient(#8a6a52,#6b4f3c);box-shadow:inset 0 -8px 0 #4a3426,inset 0 6px 0 rgba(255,255,255,.12)}
+.tj-cinta::after{content:"";position:absolute;inset:auto 0 4px;height:6px;background:repeating-linear-gradient(90deg,#3a281c 0 6px,transparent 6px 14px);animation:tj-rodillos .6s linear infinite}
+.tj-pista{display:flex;gap:12px;width:max-content;padding-left:12px;animation:tj-cinta var(--dur,12s) linear infinite}
+.tj-pista .tj-opcion{flex:none;width:84px;padding:6px 4px 10px}
+@keyframes tj-cinta{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes tj-rodillos{to{background-position:-14px 0}}
+/* memorice: 8 cartas en 4x2 y 16 en 4x4 */
+.tj-cartas.n8{max-width:300px}
+.tj-cartas.n16{max-width:264px;gap:6px}
+.tj-cartas.n16 .tj-dorso{font-size:18px}
+@media (prefers-reduced-motion:reduce){.tj-fase{animation:tj-fase-suave 2s linear both}.tj-cinta::after{animation:none}}
+@keyframes tj-fase-suave{0%,100%{opacity:0}10%,85%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.tl-ale,.tl-zzz,.tl-estrella-sube,.tl-brillo::before,.tl-brillo>i,.tl-chispa,.tl-arbol-caja .ad.nuevo,.tl-confeti i{animation:none}.tl-zzz{opacity:1}}
 /* Nieve de fondo: detrás de las secciones (z -1, sobre el cielo) y sobre el mantel de la portada */
 body.navidad .nav-nieve-fondo{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}

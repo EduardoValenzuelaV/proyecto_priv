@@ -1,5 +1,6 @@
 """Versiones navideñas de las escenas pixel del museo para el Taller de Alejandro:
-les agrega gorritos navideños, guirnaldas con luces que parpadean, un arbolito y nieve en las ventanas.
+les agrega gorritos navideños, guirnaldas con luces que parpadean y un arbolito, en versión de verano
+(en Chile la Navidad es en verano): estrellas y fuegos artificiales por la ventana, sol y mariposas.
 Uso: python propuesta/escenas_navidad.py assets/pixel/taller   (genera escena-*.gif)
 Las coordenadas están en la escala original de las escenas (256x144); los GIF del museo vienen al doble.
 """
@@ -12,83 +13,74 @@ W, H = 256, 144
 LUCES = [(255, 84, 84), (255, 214, 80), (100, 164, 255), (110, 224, 130), (255, 140, 210)]
 OUTL = (40, 26, 32)
 
-GORRO = [
-    "..........ww.",
-    "........RRww.",
-    "......RRRRr..",
-    "....RRRRRRr..",
-    "...RRRRRRRRr.",
-    "..RRRRRRRRRr.",
-    ".wwwwwwwwwwwww",
-    ".wwwwwwwwwwwww",
-]
-GPAL = {'R': (214, 44, 56), 'r': (160, 28, 40), 'w': (250, 250, 252)}
+import navidad_verano as NV
+gorro, guirnalda, arbolito = NV.gorro, NV.guirnalda, NV.arbolito
 
-def pegar(d, filas, x0, y0, pal, borde=True):
-    pts = set()
-    for y, fila in enumerate(filas):
-        for x, ch in enumerate(fila):
-            if ch in pal: pts.add((x, y))
-    if borde:
-        for (x, y) in pts:
-            for a, b in ((1, 0), (-1, 0), (0, -1), (0, 1)):
-                if (x + a, y + b) not in pts and y + b < len(filas) - 0:
-                    if not (b == 1 and y == len(filas) - 1): d.point((x0 + x + a, y0 + y + b), fill=OUTL)
-    for (x, y) in pts:
-        d.point((x0 + x, y0 + y), fill=pal[filas[y][x]])
-
-def gorro(d, cx, abajo, espejo=False):
-    filas = [f[::-1] for f in GORRO] if espejo else GORRO
-    pegar(d, filas, cx - 7, abajo - len(GORRO) + 1, GPAL)
-
-def guirnalda(d, x0, x1, y, caida, f, paso=9):
-    n = int(x1 - x0)
-    pts = [(x0 + i, y + caida * math.sin(math.pi * i / n)) for i in range(n + 1)]
-    for (x, yy) in pts: d.point((x, yy), fill=(36, 92, 58))
-    for k, i in enumerate(range(paso // 2, n, paso)):
-        x, yy = pts[i]
-        c = LUCES[(k + f // 3) % len(LUCES)] if (k + f // 4) % 3 else (90, 80, 70)
-        d.rectangle([x, yy + 1, x + 1, yy + 3], fill=c)
-        if c != (90, 80, 70): d.point((x - 1, yy + 2), fill=tuple(min(255, v // 2 + 120) for v in c))
-
-def arbolito(d, cx, base, alto, f):
-    d.rectangle([cx - 2, base - 5, cx + 2, base], fill=(110, 70, 42))
-    d.rectangle([cx - 7, base - 3, cx + 7, base], fill=(176, 40, 58)); d.line([cx - 7, base - 3, cx + 7, base - 3], fill=(230, 200, 120))
-    pisos = 3
-    for k in range(pisos):
-        ya = base - 5 - alto + k * alto // 4
-        yb = base - 5 - (pisos - 1 - k) * alto // 5
-        mw = 6 + k * 5
-        d.polygon([(cx, ya), (cx + mw, yb), (cx - mw, yb)], fill=(36, 92, 62) if k % 2 else (47, 112, 78))
-        d.polygon([(cx, ya), (cx + mw, yb), (cx + 2, yb)], fill=(30, 78, 52))
-        d.line([cx - mw + 1, yb, cx + mw - 1, yb], fill=(236, 244, 255))
-    top = base - 5 - alto
-    d.polygon([(cx, top - 4), (cx + 1, top - 1), (cx + 4, top - 1), (cx + 2, top + 1), (cx + 3, top + 4), (cx, top + 2), (cx - 3, top + 4), (cx - 2, top + 1), (cx - 4, top - 1), (cx - 1, top - 1)], fill=(250, 208, 80))
-    rnd = random.Random(cx)
-    for k in range(10):
-        t = rnd.random(); yy = top + 4 + t * (alto - 6); hw = 3 + t * (alto * .32)
-        x = cx + rnd.uniform(-hw, hw)
-        c = LUCES[(k + f // 3) % 5] if (k + f // 2) % 4 else (255, 250, 220)
-        d.point((x, yy), fill=c)
-    # regalitos
-    for (dx, w, h, c, cint) in ((-12, 6, 5, (61, 114, 196), (250, 214, 90)), (8, 7, 6, (214, 52, 63), (255, 255, 255))):
-        d.rectangle([cx + dx, base - h, cx + dx + w, base], fill=c); d.line([cx + dx + w // 2, base - h, cx + dx + w // 2, base], fill=cint)
-
-def nieve(d, rect, n, f, total, semilla, base=None):
+def ventana_noche(d, rect, f, sem, base):
+    """Noche de verano por la ventana: estrellitas que titilan y fuegos artificiales chiquitos (Nochebuena)."""
     x0, y0, x1, y1 = rect
-    rnd = random.Random(semilla)
-    alto = y1 - y0
-    for _ in range(n):
-        x, y, s = rnd.randint(x0, x1), rnd.randint(0, alto), rnd.choice((1, 1, 1, 2))
-        vel = 2 if s == 1 else 3
-        yy = y0 + (y + f * vel * alto // total) % alto
-        xx = x + int(1.5 * math.sin((yy + x) / 7))
-        if not x0 <= xx <= x1: continue
-        if base is not None:
-            c = base.getpixel((min(W - 1, max(0, xx)), yy))
-            if c[0] + c[1] + c[2] > 640: continue   # no pintar sobre el marco blanco
-        if s == 2: d.rectangle([xx, yy, xx + 1, yy + 1], fill=(255, 255, 255))
-        else: d.point((xx, yy), fill=(255, 255, 255))
+    oscuro = lambda x, y: sum(base.getpixel((x, y))) < 200
+    rnd = random.Random(sem)
+    for k in range(14):
+        x, y, fase = rnd.randint(x0, x1), rnd.randint(y0, y1), rnd.randint(0, 7)
+        if (f + fase) % 8 < 3 and oscuro(x, y): d.point((x, y), fill=(255, 250, 220))
+    cols = [(255, 110, 130), (255, 214, 80), (120, 220, 150)]
+    for k in range(2):
+        e = (f + k * 12) % 24
+        if e > 7: continue
+        cx, cy = rnd.randint(x0 + 6, x1 - 6), rnd.randint(y0 + 5, y0 + (y1 - y0) // 2)
+        r = min(5, 1 + e)
+        col = cols[(k + f // 24) % 3] if e < 6 else (120, 110, 130)
+        for j in range(8):
+            ang = j * math.pi / 4
+            x, y = int(cx + math.cos(ang) * r), int(cy + math.sin(ang) * r)
+            if x0 <= x <= x1 and y0 <= y <= y1 and oscuro(x, y): d.point((x, y), fill=col)
+        if e < 2 and oscuro(cx, cy): d.point((cx, cy), fill=(255, 255, 230))
+
+def ventana_sol(im, base, rects, f):
+    """Cambia la lluvia de las ventanas por un día de sol: cielo azul, edificios iluminados y un solcito."""
+    px = im.load()
+    gota = lambda c: c in ((240, 246, 252), (236, 244, 255)) or (205 <= c[0] <= 222 and 8 <= c[1] - c[0] <= 14 and c[2] > c[1])
+    for (x0, y0, x1, y1) in rects:
+        for y in range(y0, y1 + 1):
+            t = (y - y0) / max(1, y1 - y0)
+            cielo = (int(96 + 90 * t), int(170 + 50 * t), int(240 + 10 * t))
+            for x in range(x0, x1 + 1):
+                c = base.getpixel((x, y))
+                if gota(c):   # gota de lluvia: se toma el color de al lado
+                    for dx in (-1, -2, 1, 2, -3, 3):
+                        v = base.getpixel((x + dx, y))
+                        if not gota(v) and v != (232, 234, 236): c = v; break
+                    else: px[x, y] = cielo; continue   # zona clara grande: es cielo, no una gota
+                if c == (176, 186, 204): px[x, y] = (226, 206, 176)   # edificios con sol
+                elif 160 <= c[0] <= 205 and c[1] - c[0] >= 13 and c[2] > c[1]: px[x, y] = cielo
+                elif c != base.getpixel((x, y)): px[x, y] = c
+    # solcito en la ventana redonda, sobre los edificios (solo encima del cielo)
+    sx, sy = 39, 47
+    for x in range(sx - 7, sx + 8):
+        for y in range(sy - 7, sy + 8):
+            c = px[x, y]
+            if not (c[2] >= 240 and c[0] < 200): continue
+            dist = math.hypot(x - sx, y - sy)
+            ang = (math.degrees(math.atan2(y - sy, x - sx)) + f * 4) % 45
+            if dist <= 2.5: px[x, y] = (255, 244, 170)
+            elif dist <= 4: px[x, y] = (255, 218, 96)
+            elif dist <= 6.5 and ang < 12: px[x, y] = (255, 226, 130)
+
+def brillos_agua(d, base, f):
+    """Brillitos del sol sobre la laguna."""
+    rnd = random.Random(7)
+    for k in range(40):
+        x, y, fase = rnd.randint(0, W - 1), rnd.randint(54, 94), rnd.randint(0, 9)
+        c = base.getpixel((x, y))
+        if not (88 <= c[0] <= 125 and c[1] - c[0] > 38): continue
+        e = (f + fase) % 10
+        if e < 2: d.point((x, y), fill=(240, 255, 250))
+        elif e < 4: d.line([x - 1, y, x + 1, y], fill=(214, 240, 232))
+
+def mariposas(d, f, lista):
+    for k, (x0, y0, ax, ay, col) in enumerate(lista):
+        NV.mariposa(d, x0 + ax * math.sin(f / 9 + k * 2), y0 + ay * math.sin(f / 5 + k), f, col, k)
 
 def rebote_lluvia(f):
     pose, sub = (f // 3) % 4, f % 3
@@ -98,21 +90,22 @@ def rebote_lluvia(f):
 ESCENAS = {
     'estudio': dict(fuente='estudio', extra=lambda d, f, N, b: (
         guirnalda(d, 0, 256, 2, 7, f), arbolito(d, 38, 127, 40, f),
-        nieve(d, (19, 17, 54, 65), 26, f, N, 1, b),
+        ventana_noche(d, (19, 17, 54, 65), f, 1, b),
         gorro(d, 99, 49), gorro(d, 140, 46, True))),
     'laguna': dict(fuente='laguna', extra=lambda d, f, N, b: (
         guirnalda(d, 68, 200, 40, 5, f, 8),
-        nieve(d, (0, 0, 255, 143), 120, f, N, 2),
+        brillos_agua(d, b, f),
+        mariposas(d, f, ((40, 110, 14, 5, (255, 150, 200)), (210, 104, 16, 6, (255, 220, 90)), (176, 60, 12, 4, (150, 200, 255)))),
         gorro(d, 117, 89), gorro(d, 133, 91, True))),
     'lluvia': dict(fuente='lluvia', alargar=False, extra=lambda d, f, N, b: (
         gorro(d, 88 + 13, 74 - rebote_lluvia(f % 24) + 3), gorro(d, 116 + 11, 77 - rebote_lluvia(f % 24) + 3))),
     'dormir': dict(fuente='dormir', extra=lambda d, f, N, b: (
         guirnalda(d, 0, 256, 2, 7, f), arbolito(d, 38, 127, 40, f),
-        nieve(d, (19, 17, 54, 65), 26, f, N, 3, b))),
+        ventana_noche(d, (19, 17, 54, 65), f, 3, b))),
     'cena': dict(fuente='cena', extra=lambda d, f, N, b: (
         guirnalda(d, 0, 105, 14, 5, f), guirnalda(d, 150, 256, 14, 5, f),
         arbolito(d, 236, 117, 44, f),
-        nieve(d, (12, 26, 48, 74), 18, f, N, 4, b), nieve(d, (59, 30, 95, 74), 18, f, N, 5, b),
+        ventana_sol(d._image, b, ((12, 20, 48, 74), (59, 28, 95, 74)), f),
         gorro(d, 94, 65), gorro(d, 163, 64, True))),
 }
 
