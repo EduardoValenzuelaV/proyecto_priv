@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Taller de Alejandro en versión **Navidad de verano** (en Chile la Navidad es en verano): postales, dibujos y textos sin nieve, disfraces nuevos «gruñón verde» y «mi pobre angelito», y minijuegos con 3 fases. Segunda ronda: puertitas 7, 12 y 20 son cupones (`tipo:'vale'`), la 8 es el recuerdo pixel de los patitos de la UdeC y la 23 son fotos de Dallana (`tipo:'foto'`, `fotos:[…]`); Eduardo va a mandar una foto nueva; Talca = Eduardo, Arauco = Dallana en el taller. En la rama `claude/admiring-mendel-s98ynb`; falta que Eduardo vea las fotos y autorice unirlo a main. La nieve que caía en diciembre ahora es confeti y destellos dorados de verano. A futuro: cofre del día, cartas programadas, más recuerdos pixel, cumplemes automático.
+**Current focus**: Taller 3D implementado en la rama `claude/admiring-mendel-s98ynb` (regalo que se abre en cada puertita nueva, árbol 3D dentro del taller de Alejandro que se arma con los adornos ganados, postal holográfica, imprenta de cupones con billetera, fuegos sobre el mar el 24). Falta que Eduardo vea las fotos/GIF y autorice subirlo a main. Antes: Navidad de verano, cupones 7/12/20, fotos 16 y 23, Talca = Eduardo y Arauco = Dallana, confeti en vez de nieve en diciembre.
 
 **In progress**:
 

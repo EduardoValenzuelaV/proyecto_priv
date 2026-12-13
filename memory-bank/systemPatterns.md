@@ -48,3 +48,5 @@ _Link to key files or packages when it saves repetition._
 - Todas respetan `prefers-reduced-motion` (`animarMucho()`).
 - Nada que dependa solo de IntersectionObserver para mostrar contenido: siempre hay respaldo (scroll/tiempo).
 - Web Audio solo en PC con mouse; en teléfonos se usa la onda animada (bloquear la pantalla podría cortar la música).
+- Escenas 3D del taller: un solo `WebGLRenderer` (`base.js`) que se mueve entre escenas; cada escena se monta en un `.tl-3d` del diálogo y `mostrar()`/cerrar la detienen (`parar3D`, libera geometrías y texturas). Si falla la carga o no hay WebGL2, se quita el `.tl-3d` y queda la versión de siempre. Con «reducir movimiento» no se usa 3D.
+

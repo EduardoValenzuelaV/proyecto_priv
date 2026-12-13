@@ -4,13 +4,12 @@
    Se abre solo una vez por versión; después se puede tocar a Alejandro para volver a verlas.
    ============================================================ */
 const NOVEDADES = {
-  version: '2026-12-13b',
+  version: '2026-12-13c',
   mensajes: [
-    '¡Mamá! Mi taller de Navidad está arriba, en «El taller de Alejandro» 🎄 Cada día hay una puertita con una sorpresa (¡hasta cupones para canjear con papá! 🎟️) y un adorno para tu árbol.',
-    '☀️ Papá me recordó que en Chile la Navidad es en verano… ¡así que chao nieve! Las postales y los dibujos ahora tienen sol, mariposas y fuegos artificiales 🎆',
-    '💚 Estrené dos disfraces: ¡gruñón verde y mi pobre angelito! A ver si me pillas con alguno…',
-    '🎮 Los minijuegos ahora tienen 3 fases, con ají picante 🌶️, helados 🍦, gorritos que protegen y estrellas turbo ⭐ Si pierdes, el siguiente intento parte desde la fase a la que llegaste.',
-    '⭐ Junta los stickers en tu álbum y el 24 llega la estrella… si tienes los 24 adornos, tu árbol se enciende ✨ ¡Vamos, mamá! 🦀'
+    '🎁 ¡Mamá! Ahora cada puertita nueva de mi taller es un regalo de verdad… tócalo y mira quién salta de adentro 🦀',
+    '🎄 Tu árbol ahora vive en mi taller, al lado de la ventana y el ventilador. Cada adorno que ganas lo cuelgo yo mismo… ¡y lo puedes girar con el dedo!',
+    '✉️ Las postales brillan como holograma y se dan vuelta, y los cupones salen de mi imprenta directo a tu billetera 🎟️',
+    '🎆 Y el 24… mejor no te cuento. Solo te digo: mira el cielo ✨'
   ]
 };
 let alejandroPaso = 0;

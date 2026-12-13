@@ -8,6 +8,7 @@
 - Publicado en GitHub Pages: https://eduardovalenzuelav.github.io/proyecto_priv/Dallana.html
 - Sin backend propio: el backend Python (Render) y el panel de administración se eliminaron el 2026-12-01 (nunca se publicaron).
 - Pixel art: scripts Python + Pillow en `propuesta/`.
+- Taller 3D (`js/taller3d/*.js`, módulos ES): `taller.js` los importa con `import()` solo al abrir cada escena (subir `V3D` en taller.js y el `?v=` de los `import … from './base.js?v=1'` al cambiarlos). Usan `js/vendor/three-taller.js`: three.js r171 + EffectComposer, RenderPass, UnrealBloomPass, OutputPass, RoomEnvironment y RoundedBoxGeometry en un archivo (≈690 KB, 180 KB gzip). Para regenerarlo: `npm i three@0.171 esbuild`, un archivo de entrada con `export * from 'three'` y los `export { … } from 'three/addons/…'`, y `npx esbuild entrada.js --bundle --format=esm --minify --outfile=js/vendor/three-taller.js`. No van en el precache del service worker (se guardan al usarse). Prueba determinista: `window.__taller3dCap = true` antes de cargar y luego `window.__cuadro3d(t)`.
 
 **Servicios externos**
 

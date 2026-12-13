@@ -67,6 +67,36 @@
     </div>${globo ? `<p class="tl-globo" style="--cola:${e.ale}%">${esc(globo)}</p>` : ''}`;
   }
 
+  /* ---------- escenas 3D (js/taller3d/): regalo, árbol, postal, cupón y fuegos ----------
+     Se cargan solo al abrirlas. Sin WebGL o con «reducir movimiento» queda la versión de siempre. */
+  const V3D = '1';
+  const puede3D = movimiento && (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
+  let escena3D = null, turno3D = 0;
+  const parar3D = () => { turno3D++; if (escena3D) { try { escena3D.detener(); } catch {} escena3D = null; } };
+  const importar3D = nombre => import(new URL(`js/taller3d/${nombre}.js?v=${V3D}`, location.href).href);
+  // monta la escena en el .tl-3d del diálogo; si falla, la quita y se ve la versión de siempre
+  async function montar3D(nombre, datos, { sinWebGL = false, alFallar } = {}) {
+    const host = cuerpo.querySelector('.tl-3d');
+    if (!host) return null;
+    if (!(sinWebGL ? movimiento : puede3D)) { host.remove(); alFallar?.(); return null; }
+    const turno = ++turno3D;
+    cuerpo.classList.add('con-3d');
+    try {
+      const m = await importar3D(nombre);
+      if (turno !== turno3D || !host.isConnected) return null;
+      const ctl = await m.montar(host, datos);
+      if (turno !== turno3D || !host.isConnected) { ctl.detener(); return null; }
+      escena3D = ctl; host.classList.add('listo');
+      return ctl;
+    } catch (e) {
+      console.warn('taller 3D:', e);
+      if (turno === turno3D) { cuerpo.classList.remove('con-3d'); host.remove(); alFallar?.(); }
+      return null;
+    }
+  }
+  // deja el motor 3D descargado de antemano (sin bloquear nada) para que la primera escena abra rápido
+  if (puede3D) setTimeout(() => { const pre = () => importar3D('base').catch(() => {}); 'requestIdleCallback' in window ? requestIdleCallback(pre) : pre(); }, 5000);
+
   /* ---------- la sección ---------- */
   const arriba = $('tallerArriba'), colecciones = $('tallerColecciones'), pie = $('advientoPie');
   let pieTimer = 0;
@@ -156,8 +186,8 @@
       abiertas.add(String(n)); guardarSet('dallanaTaller', abiertas);
       marcarRespaldo();
       notificar(`abrió la puertita ${n} del taller de Alejandro 🎄 (${p.tipo}: ${p.titulo})`, 'christmas_tree');
-      paso1(n);
       pintar();
+      abrirRegalo(n);
     } else {
       anotar(`volvió a abrir la puertita ${n} del taller («${p.titulo}»)`);
       paso2(n, false);
@@ -174,10 +204,10 @@
   /* ---------- el diálogo ---------- */
   let detenerJuego = null;
   const pararJuego = () => { if (detenerJuego) { try { detenerJuego(); } catch {} detenerJuego = null; } };
-  dlg.addEventListener('close', () => { pararJuego(); dlg.classList.remove('tl-24'); });
+  dlg.addEventListener('close', () => { if (dlg.open) return; pararJuego(); parar3D(); dlg.classList.remove('tl-24'); });
 
   function mostrar(html, clase = '') {
-    pararJuego();
+    pararJuego(); parar3D(); cuerpo.classList.remove('con-3d');
     dlg.classList.toggle('tl-24', clase === 'tl-24');
     cuerpo.innerHTML = html;
     if (!dlg.open) dlg.showModal();
@@ -199,6 +229,21 @@
   }
   const kicker = (n, txt) => `<span class="chapter-kicker">Día ${n} · ${txt}</span>`;
   const brillo = (html, cls = '') => `<div class="tl-brillo ${cls}">${html}<span class="tl-chispa" style="left:14%;top:16%">✦</span><span class="tl-chispa" style="right:14%;top:26%">✧</span><span class="tl-chispa" style="left:24%;bottom:16%">✧</span></div>`;
+
+  // puertita nueva: primero un regalo 3D que se abre al tocarlo (y adentro está Alejandro)
+  function abrirRegalo(n) {
+    if (!puede3D) { paso1(n); return; }
+    mostrar(kicker(n, 'una sorpresa') + `<h2 id="tallerTitulo">¡Una puertita nueva!</h2>
+      <div class="tl-3d cuadrada" aria-hidden="true"></div>
+      <p class="tl-3d-pista">Toca el regalo para abrirlo 🎁</p>
+      <div class="tl-botones"><button class="btn" type="button" data-ir="abrir">Abrir el regalo 🎁</button></div>`);
+    let hecho = false;
+    const seguir = () => { if (hecho || !dlg.open) return; hecho = true; paso1(n); };
+    const b = cuerpo.querySelector('[data-ir="abrir"]');
+    b.onclick = seguir;   // mientras carga, el botón pasa directo
+    const abriendo = () => { b.disabled = true; b.textContent = '¡Abriendo! ✨'; };
+    montar3D('regalo', { dia: n, alAbrir: seguir, alEmpezar: abriendo }, { alFallar: seguir }).then(ctl => { if (ctl) b.onclick = () => ctl.abrir(); });
+  }
 
   function paso1(n, nueva = true) {
     const p = TALLER[n - 1];
@@ -225,10 +270,11 @@
       juego(n, nueva); return;
     } else if (p.tipo === 'postal') {
       html = kicker(n, 'postal') + `<h2 id="tallerTitulo">${esc(p.titulo)}</h2>
-        <div class="tl-postal"><img src="${R}postal-${p.postal}.png${V}" alt="Postal: ${esc(p.lugar)}" decoding="async"><span class="pie">${esc(p.lugar)}</span>
+        <div class="tl-3d cuadrada" aria-hidden="true"></div><p class="tl-3d-pista">Toca la postal para darla vuelta · pasa el dedo para ver el brillo ✨</p>
+        <div class="tl-postal tl-solo2d"><img src="${R}postal-${p.postal}.png${V}" alt="Postal: ${esc(p.lugar)}" decoding="async"><span class="pie">${esc(p.lugar)}</span>
           <div class="sello" aria-hidden="true"><div><em>🦀</em>CORREO<br>ALEJANDRO</div></div>
           <div class="matasello" aria-hidden="true">${esc(p.sello)}<br>${n} DIC<br>${new Date().getFullYear()}</div></div>
-        <div class="tl-reverso">${parrafos(p.texto)}${p.firma ? `<p class="f">${esc(p.firma)}</p>` : ''}</div>
+        <div class="tl-reverso tl-lector">${parrafos(p.texto)}${p.firma ? `<p class="f">${esc(p.firma)}</p>` : ''}</div>
         <div class="tl-botones">${seguir}</div>`;
     } else if (p.tipo === 'escena') {
       html = kicker(n, 'un dibujo de ustedes') + `<h2 id="tallerTitulo">${esc(p.titulo)}</h2>
@@ -237,7 +283,8 @@
     } else if (p.tipo === 'vale') {
       const num = TALLER.slice(0, n).filter(x => x.tipo === 'vale').length;
       html = kicker(n, 'un cupón') + `<h2 id="tallerTitulo">${esc(p.titulo)}</h2>
-        <div class="tl-cupon">
+        <div class="tl-3d" aria-hidden="true"></div><p class="tl-3d-pista">Alejandro te lo imprimió en su taller 🖨️ · al seguir, se guarda en tu billetera</p>
+        <div class="tl-cupon tl-lector">
           <div class="tl-cupon-talon" aria-hidden="true"><b>CUPÓN</b><span>N.º ${num}</span><em>🦀</em></div>
           <div class="tl-cupon-cuerpo"><small>Cupón para</small><strong>${esc(p.vale)}</strong><p>${esc(p.texto)}</p>
             <i>Canjeable con Eduardo cuando tú quieras · Correo Alejandro</i></div>
@@ -256,12 +303,20 @@
     } else {   // carta
       const st = p.sticker != null ? STICKERS_TALLER[p.sticker] : null;
       html = kicker(n, n === 24 ? 'Nochebuena' : 'una carta') + `<h2 id="tallerTitulo">${esc(p.titulo)}</h2>
+        ${n === 24 ? '<div class="tl-3d tl-3d-fuegos" aria-hidden="true"></div><p class="tl-3d-pista">Toca el cielo para lanzar un corazón 💖</p>' : ''}
         <div class="tl-carta">${parrafos(p.texto)}${p.firma ? `<p class="f">${esc(p.firma)}</p>` : ''}</div>
         ${st ? `<p class="tl-nota">Y Alejandro te dejó un sticker especial:</p>${brillo(sticker(p.sticker, 'grande'), 'chico')}<span class="tl-ficha">⭐ ${esc(st.nombre)}</span>` : ''}
         <div class="tl-botones">${seguir}</div>`;
     }
     mostrar(cab + html, n === 24 ? 'tl-24' : '');
-    cuerpo.querySelector('[data-ir="3"]').onclick = () => paso3(n, nueva);
+    const ir3 = cuerpo.querySelector('[data-ir="3"]');
+    ir3.onclick = () => paso3(n, nueva);
+    if (p.tipo === 'postal') montar3D('postal', { postal: p.postal, lugar: p.lugar, sello: p.sello, texto: p.texto, firma: p.firma, dia: n });
+    else if (p.tipo === 'vale') {
+      montar3D('cupon', { num: TALLER.slice(0, n).filter(x => x.tipo === 'vale').length, vale: p.vale, texto: p.texto }).then(ctl => {
+        if (ctl) ir3.onclick = async () => { ir3.disabled = true; await Promise.race([ctl.guardar(), new Promise(ok => setTimeout(ok, 3500))]); if (dlg.open) paso3(n, nueva); };
+      });
+    } else if (n === 24) montar3D('fuegos', {}, { sinWebGL: true });
     const marco = cuerpo.querySelector('button.tl-foto-marco');
     if (marco) {   // varias fotos: cada toque muestra la siguiente
       const imgs = marco.querySelectorAll('img'), puntos = cuerpo.querySelectorAll('.tl-foto-puntos i');
@@ -346,21 +401,29 @@
     const ficha = completo ? '🎄 24 de 24 adornos · ¡completo!' : `🎄 ${a} de 24 adornos${faltan ? ` · faltan ${faltan} día${faltan === 1 ? '' : 's'}` : ''}`;
     const confeti = completo ? `<div class="tl-confeti" aria-hidden="true">${Array.from({ length: 30 }, (_, i) => `<i style="left:${(i * 37) % 100}%;--d:${(i % 7) * .35}s;background:${['#e2b04a', '#d6343f', '#7fd0a0', '#9ec3ff', '#fff'][i % 5]}"></i>`).join('')}</div>` : '';
     mostrar(`<span class="chapter-kicker">Diciembre ${new Date().getFullYear()}</span><h2 id="tallerTitulo">${completo ? '¡Tu árbol se encendió! ✨' : 'El árbol de Dallana'}</h2>
-      <div class="tl-arbol-fondo${completo ? ' noche' : ''}">${completo ? '<div class="tl-noche-estrellas" aria-hidden="true"></div>' : ''}${confeti}
+      <div class="tl-3d tl-3d-arbol" aria-hidden="true"></div><p class="tl-3d-pista">Gíralo con el dedo y toca un adorno para recordar qué día lo ganaste 🎄</p>
+      <div class="tl-arbol-fondo tl-solo2d${completo ? ' noche' : ''}">${completo ? '<div class="tl-noche-estrellas" aria-hidden="true"></div>' : ''}${confeti}
         <div class="tl-arbol-caja">${completo ? '<span class="estrella-brilla" aria-hidden="true"></span>' : ''}<img class="arbol" src="${R}${completo ? 'arbol-encendido' : 'arbol'}.png${V}" alt="Tu árbol de Navidad">${colgados}</div></div>
       <span class="tl-ficha" id="tallerArbolFicha">${ficha}</span>
       <p class="tl-nota" id="tallerArbolNota">${completo ? 'Los 24 adornos están colgados. Feliz Navidad, mi amor 💛' : 'Toca un adorno para recordar qué día lo ganaste. El 24 Alejandro trae la estrella para la punta… y si están todos, el árbol se enciende ✨'}</p>
       <div class="tl-botones"><button class="btn secondary" type="button" data-ir="album">Ver mi álbum ⭐</button></div>`, completo ? 'tl-24' : '');
-    cuerpo.querySelectorAll('.tl-arbol-caja .ad').forEach(b => b.onclick = () => {
-      const k = +b.dataset.n;
+    const contar = k => {
       $('tallerArbolFicha').textContent = `Día ${k} · ${ADORNOS_TALLER[k - 1]}`;
       $('tallerArbolNota').textContent = `«${TALLER[k - 1].adornoFrase}»`;
+    };
+    cuerpo.querySelectorAll('.tl-arbol-caja .ad').forEach(b => b.onclick = () => {
+      contar(+b.dataset.n);
       cuerpo.querySelectorAll('.tl-arbol-caja .ad.elegido').forEach(x => x.classList.remove('elegido'));
       b.classList.add('elegido');
     });
     cuerpo.querySelector('[data-ir="album"]').onclick = () => verAlbum();
+    const celebrar = () => { if (typeof lanzarCelebracion === 'function') lanzarCelebracion(); };
+    const con3D = puede3D;
+    montar3D('arbol', { abiertos: [...abiertas].map(Number), nuevo, completo, alTocar: contar,
+      alColgar: k => { $('tallerArbolFicha').textContent = `✨ ¡Nuevo! Día ${k} · ${ADORNOS_TALLER[k - 1]}`; },
+      alEncender: () => { if (nuevo === 24) celebrar(); } });
     if (completo && nuevo === 24) {
-      if (typeof lanzarCelebracion === 'function') lanzarCelebracion();
+      if (!con3D) celebrar();
       try {
         if (localStorage.getItem('dallanaTallerEncendido') !== '1') {
           localStorage.setItem('dallanaTallerEncendido', '1');

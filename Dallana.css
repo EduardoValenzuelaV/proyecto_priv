@@ -2098,6 +2098,16 @@ body.navidad .portada-alejandro-sprite{background-image:url(assets/pixel/disfrac
 /* Ventanita de cada puertita: 3 pasos (taller → regalo → adorno) */
 dialog.tl-dlg{width:min(420px,calc(100% - 20px));max-height:96dvh;padding:16px 14px;text-align:center;background:var(--copos) 0 0/64px 64px,var(--tarjeta)}
 dialog.tl-dlg::backdrop{background:rgba(30,20,40,.6)}
+/* escenas 3D del taller (js/taller3d/) */
+.tl-3d{position:relative;width:100%;aspect-ratio:4/5;margin:6px auto 4px;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#3a2530,#120a10 75%);box-shadow:0 0 0 2px #e2b04a,0 14px 28px -12px rgba(60,20,10,.6);touch-action:pan-y;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.tl-3d.cuadrada{aspect-ratio:1}
+.tl-3d .tl-3d-lienzo{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.tl-3d:not(.listo)::after{content:'Alejandro está preparando todo… ✨';position:absolute;inset:auto 0 46%;color:#f6e3c0;font:600 20px/1.2 var(--firma);text-align:center;animation:tl-3d-carga 1.4s ease-in-out infinite alternate}
+@keyframes tl-3d-carga{from{opacity:.35}to{opacity:1}}
+.tl-3d-pista{display:none;margin:0 0 12px;color:#9a8670;font:600 12px/1.35 var(--sans)}
+.con-3d .tl-3d-pista{display:block}
+.con-3d .tl-solo2d{display:none}
+.con-3d .tl-lector{position:absolute!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .tl-dlg .chapter-kicker{color:var(--pino)}
 .tl-dlg h2{margin:6px 30px 8px;color:var(--vino);font:700 28px/1.1 var(--firma)}
 .tl-pasos{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:0 38px 10px}
