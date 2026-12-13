@@ -582,8 +582,9 @@ main>header.cover{background:radial-gradient(circle,rgba(209,52,63,.08) 0 1px,tr
 @keyframes chispa{0%{transform:translate(0,0) scale(.3);opacity:0}20%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.1) rotate(-15deg);opacity:0}}
 /* Brillo que recorre el botón principal */
 #random{position:relative;overflow:hidden;isolation:isolate}
-#random::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%) -150% 0/60% 100% no-repeat;animation:brillo 4.5s ease-in-out infinite}
-@keyframes brillo{0%,55%{background-position:-150% 0}100%{background-position:250% 0}}
+/* (el brillo se desliza con transform: lo mueve la tarjeta de video, no el procesador) */
+#random::after{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-100%);animation:brillo 4.5s ease-in-out infinite}
+@keyframes brillo{0%,55%{transform:translateX(-100%)}100%{transform:translateX(166.667%)}}
 @media (prefers-reduced-motion:reduce){.paper .resalte,.paper.new .paper-sello,#random::after{animation:none}}
 .paper.new{animation:paper-in .6s cubic-bezier(.3,1.4,.5,1)}
 @keyframes paper-in{from{transform:rotate(2deg) translateY(12px) scale(.96);opacity:.3}}
@@ -785,8 +786,8 @@ main>header.cover{background:radial-gradient(circle,rgba(209,52,63,.08) 0 1px,tr
 /* La obra del día: cinta y brillo holográfico de cromo */
 .obra-cinta{position:absolute;z-index:2;bottom:-9px;left:50%;translate:-50% 0;padding:3px 10px;white-space:nowrap;background:var(--vino);color:#fff;font:700 10px var(--sans);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 2px 4px rgba(0,0,0,.2)}
 .obra[data-del-dia] .obra-lienzo{position:relative;overflow:hidden}
-.obra[data-del-dia] .obra-lienzo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.65) 42%,rgba(255,200,240,.35) 48%,rgba(170,230,255,.35) 54%,transparent 66%) -100% 0/250% 100% no-repeat;mix-blend-mode:screen;animation:obra-holo 3.6s ease-in-out infinite;pointer-events:none}
-@keyframes obra-holo{0%,35%{background-position:120% 0}100%{background-position:-120% 0}}
+.obra[data-del-dia] .obra-lienzo::after{content:"";position:absolute;top:0;bottom:0;left:0;width:250%;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.65) 42%,rgba(255,200,240,.35) 48%,rgba(170,230,255,.35) 54%,transparent 66%);mix-blend-mode:screen;transform:translateX(-72%);animation:obra-holo 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes obra-holo{0%,35%{transform:translateX(-72%)}100%{transform:translateX(72%)}}
 
 /* Reverso: el dorso del cromo con miniatura, descripción, firma y timbre de colección */
 .obra-mini{align-self:center;flex:none;width:34px;height:34px;background:url("assets/pixel/obras.png?v=1") calc(var(--n) * 10%) 0/1100% 100% no-repeat;image-rendering:pixelated}
@@ -826,7 +827,7 @@ main>header.cover{background:radial-gradient(circle,rgba(209,52,63,.08) 0 1px,tr
   .obra-titulo{font-size:15px}
   .obra-tecnica{font-size:11px}
 }
-@media (prefers-reduced-motion:reduce){.obra,.obra-carta{transition:none}.obra.timbrando .obra-timbre,.obra .obra-adorno{animation:none!important}.obra[data-del-dia] .obra-lienzo::after{animation:none;background-position:50% 0}}
+@media (prefers-reduced-motion:reduce){.obra,.obra-carta{transition:none}.obra.timbrando .obra-timbre,.obra .obra-adorno{animation:none!important}.obra[data-del-dia] .obra-lienzo::after{animation:none;transform:translateX(-30%)}}
 
 /* ============ 07 · LA CARTA ============
    El cierre del regalo: la única sección rojo cereza, con la carta atada con cordel y sellada.

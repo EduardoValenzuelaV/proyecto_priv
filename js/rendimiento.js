@@ -21,4 +21,8 @@
     conVentana = v; secciones.forEach(aplicar); fondos().forEach(aplicar);
   };
   new MutationObserver(revisar).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
+  // el sobre de la portada, una vez abierto, queda escondido: sus animaciones (destellos, polaroid, sello…) se congelan
+  const sobre = document.getElementById('welcome');
+  if (sobre) { const cerrado = () => sobre.classList.toggle('fuera-de-vista', sobre.classList.contains('closed') && !sobre.classList.contains('opening'));
+    cerrado(); new MutationObserver(cerrado).observe(sobre, { attributes: true, attributeFilter: ['class'] }); }
 })();
