@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Ronda 8 (en la rama): Eduardo pidió que todo el sitio vaya más fluido. Hecho: DOM 5.400→1.300 (portadas y nubes como imagen), sprites animados por GPU (`hoja-12`), menos partículas navideñas en el teléfono, `js/rendimiento.js` congela lo que no se ve. Rondas 6 y 7 (taller 3D) ya en main.
+**Current focus**: Ronda 8 (en la rama): Eduardo pidió que todo el sitio vaya más fluido. Hecho: DOM 5.400→1.300 (portadas y nubes como imagen), sprites animados por GPU (`hoja-12`), menos partículas navideñas en el teléfono, `js/rendimiento.js` congela lo que no se ve. Ronda 8 en main (fad4fae); ronda 8b (brillos y sobre) solo en la rama. Pendiente: Eduardo aprueba la propuesta de estantería de madera para los libritos. Rondas 6 y 7 (taller 3D) ya en main.
 
 **In progress**:
 
