@@ -69,7 +69,7 @@
 
   /* ---------- escenas 3D (js/taller3d/): regalo, árbol, postal, cupón y fuegos ----------
      Se cargan solo al abrirlas. Sin WebGL o con «reducir movimiento» queda la versión de siempre. */
-  const V3D = '1';
+  const V3D = '2';
   const puede3D = movimiento && (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
   let escena3D = null, turno3D = 0;
   const parar3D = () => { turno3D++; if (escena3D) { try { escena3D.detener(); } catch {} escena3D = null; } };
@@ -94,8 +94,15 @@
       return null;
     }
   }
-  // deja el motor 3D descargado de antemano (sin bloquear nada) para que la primera escena abra rápido
-  if (puede3D) setTimeout(() => { const pre = () => importar3D('base').catch(() => {}); 'requestIdleCallback' in window ? requestIdleCallback(pre) : pre(); }, 5000);
+  // deja el motor 3D descargado de antemano (sin bloquear nada) para que la primera escena abra rápido;
+  // cuando el taller se acerca a la pantalla, prepara también el renderizador y las escenas más usadas
+  if (puede3D) {
+    const libre = f => 'requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 200);
+    setTimeout(() => libre(() => importar3D('base').catch(() => {})), 4000);
+    const io = new IntersectionObserver(e => { if (!e.some(x => x.isIntersecting)) return; io.disconnect();
+      libre(() => importar3D('base').then(m => { m.precalentar?.(); ['regalo', 'arbol'].forEach(n => importar3D(n).catch(() => {})); }).catch(() => {})); }, { rootMargin: '600px 0px' });
+    io.observe(sec);
+  }
 
   /* ---------- la sección ---------- */
   const arriba = $('tallerArriba'), colecciones = $('tallerColecciones'), pie = $('advientoPie');

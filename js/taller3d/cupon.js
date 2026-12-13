@@ -1,7 +1,7 @@
 /* TALLER 3D · La imprenta de cupones de Alejandro: el papel sube línea por línea, se corta con borde dentado,
    da una vuelta en el aire y queda frente a ella para leerlo; al seguir, se guarda en una billetera de cuero. */
 import { THREE, RoundedBoxGeometry, crearMotor, azar, suave, salida, tramo, madera, confeti, chispas, bokeh, degradado,
-  cargarImagen, texturaCanvas, texturaPixel, grano, manchaSombra, partir, sinEmoji, fuentes, FIRMA, SANS } from './base.js?v=1';
+  cargarImagen, texturaCanvas, texturaPixel, grano, manchaSombra, partir, sinEmoji, fuentes, FIRMA, SANS } from './base.js?v=2';
 
 // datos: { num, vale, texto } → { detener(), guardar(): Promise }
 export async function montar(host, { num = 1, vale = '', texto = '' } = {}) {
@@ -40,26 +40,33 @@ export async function montar(host, { num = 1, vale = '', texto = '' } = {}) {
   /* ---------- el cupón ---------- */
   const CW = 1.42, CL = CW * 735 / 1050;
   const VALE = sinEmoji(vale), TEXTO = sinEmoji(texto);
-  const texCupon = texturaCanvas(1050, 735, (g, w, h) => {
-    g.fillStyle = '#fff6e6'; g.fillRect(0, 0, w, h); grano(g, w, h, 8, azar(2));
-    g.save(); g.beginPath(); g.rect(0, 0, 250, h); g.clip(); g.fillStyle = '#b81f2e'; g.fillRect(0, 0, 250, h); for (let i = -h; i < w; i += 36) { g.fillStyle = '#d33a4b'; g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 18, 0); g.lineTo(i + 18 + h, h); g.lineTo(i + h, h); g.fill(); } g.restore();
-    g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `700 34px ${SANS}`; g.fillText('C U P Ó N', 125, 250); g.font = `600 96px ${FIRMA}`; g.fillText(`N.º ${num}`, 125, 350);
-    g.imageSmoothingEnabled = false; g.drawImage(stickers, 0, 0, 84, 96, 75, 395, 100, 114);
-    g.strokeStyle = '#c42736'; g.lineWidth = 5; g.setLineDash([16, 12]); g.beginPath(); g.moveTo(262, 20); g.lineTo(262, h - 20); g.stroke(); g.setLineDash([]);
-    g.textAlign = 'left'; g.fillStyle = '#b8811c'; g.font = `700 32px ${SANS}`; g.fillText('C U P Ó N   P A R A', 300, 92);
-    // lo que regala, grande (hasta 2 líneas), y el detalle debajo
-    let tam = 104, lin; do { g.font = `600 ${tam}px ${FIRMA}`; lin = partir(g, VALE, 710); tam -= 4; } while ((lin.length > 2 || lin.some(l => g.measureText(l).width > 720)) && tam > 50);
-    g.fillStyle = '#c0323f'; lin.forEach((l, i) => g.fillText(l, 296, 180 + i * tam * .95));
-    const yT = 180 + lin.length * tam * .95 + 20;
-    let t2 = 58, lt; do { g.font = `500 ${t2}px ${FIRMA}`; lt = partir(g, TEXTO, 700); t2 -= 2; } while (yT + lt.length * t2 * 1.05 > 580 && t2 > 30);
-    g.fillStyle = '#3a2a20'; lt.forEach((l, i) => g.fillText(l, 300, yT + t2 * .9 + i * t2 * 1.05));
-    g.fillStyle = '#8a7a6a'; g.font = `700 24px ${SANS}`; g.fillText('CANJEABLE CON EDUARDO CUANDO TÚ QUIERAS', 300, 628);
+  // se dibuja a 1400 px (más nítido) con las medidas de siempre (1050 x 735)
+  const texCupon = texturaCanvas(1400, 980, (g, W, H) => {
+    g.fillStyle = '#fff8ec'; g.fillRect(0, 0, W, H); grano(g, W, H, 6, azar(2)); g.scale(W / 1050, H / 735); const w = 1050, h = 735;
+    g.save(); g.beginPath(); g.rect(0, 0, 200, h); g.clip(); g.fillStyle = '#b81f2e'; g.fillRect(0, 0, 200, h); for (let i = -h; i < w; i += 36) { g.fillStyle = '#d33a4b'; g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 18, 0); g.lineTo(i + 18 + h, h); g.lineTo(i + h, h); g.fill(); } g.restore();
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `700 30px ${SANS}`; g.fillText('C U P Ó N', 100, 240); g.font = `600 74px ${FIRMA}`; g.fillText(`N.º ${num}`, 100, 326);
+    g.imageSmoothingEnabled = false; g.drawImage(stickers, 0, 0, 84, 96, 50, 380, 100, 114);
+    g.strokeStyle = '#c42736'; g.lineWidth = 5; g.setLineDash([16, 12]); g.beginPath(); g.moveTo(212, 20); g.lineTo(212, h - 20); g.stroke(); g.setLineDash([]);
+    g.textAlign = 'left'; g.fillStyle = '#a8700f'; g.font = `700 30px ${SANS}`; g.fillText('C U P Ó N   P A R A', 246, 86);
+    // lo que regala (grande, hasta 2 líneas) y el detalle en letra clara: busca los tamaños más grandes que quepan
+    const X = 246, ANCHO = 770, ARRIBA = 112, ABAJO = 640;
+    let lay = null;
+    for (let tv = 108; tv >= 60 && !lay; tv -= 6) { g.font = `600 ${tv}px ${FIRMA}`; const lv = partir(g, VALE, ANCHO); if (lv.length > 2) continue;
+      for (let td = 46; td >= 33 && !lay; td--) { g.font = `500 ${td}px ${SANS}`; const ld = partir(g, TEXTO, ANCHO);
+        if (lv.length * tv * .95 + 16 + ld.length * td * 1.3 <= ABAJO - ARRIBA) lay = { tv, lv, td, ld }; } }
+    if (!lay) { let td = 33, ld; g.font = `600 60px ${FIRMA}`; const lv = partir(g, VALE, ANCHO);
+      do { g.font = `500 ${td}px ${SANS}`; ld = partir(g, TEXTO, ANCHO); td--; } while (lv.length * 57 + 16 + ld.length * td * 1.3 > ABAJO - ARRIBA && td > 22); lay = { tv: 60, lv, td, ld }; }
+    g.font = `600 ${lay.tv}px ${FIRMA}`; g.fillStyle = '#b01c2c'; lay.lv.forEach((l, i) => g.fillText(l, X - 4, ARRIBA + lay.tv * .82 + i * lay.tv * .95));
+    const yT = ARRIBA + lay.lv.length * lay.tv * .95 + 16;
+    g.font = `500 ${lay.td}px ${SANS}`; g.fillStyle = '#21170f'; lay.ld.forEach((l, i) => g.fillText(l, X, yT + lay.td * .95 + i * lay.td * 1.3));
+    g.fillStyle = '#6e5a4a'; g.font = `700 25px ${SANS}`; g.fillText('CANJEABLE CON EDUARDO CUANDO TÚ QUIERAS', X, 678);
     g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= w; x += 21) g.lineTo(x, h - (x / 21 % 2 ? 16 : 2)); g.lineTo(w, h); g.closePath(); g.fill();
   });
   const FIL = 60, geoCupon = new THREE.PlaneGeometry(CW, CL, 1, FIL);
   const cuponG = new THREE.Group(); scene.add(cuponG);
-  const caraA = new THREE.Mesh(geoCupon, new THREE.MeshStandardMaterial({ map: texCupon, color: '#ece6dc', alphaTest: .5, roughness: .85, side: THREE.FrontSide }));
-  const texAlfa = texturaCanvas(1050, 735, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= w; x += 21) g.lineTo(x, h - (x / 21 % 2 ? 16 : 2)); g.lineTo(w, h); g.closePath(); g.fill(); });
+  // sin luces encima: se ve tal cual se dibujó (nítido y claro); se aclara al llegar al frente
+  const caraA = new THREE.Mesh(geoCupon, new THREE.MeshBasicMaterial({ map: texCupon, color: '#e8e2d8', alphaTest: .5, side: THREE.FrontSide }));
+  const texAlfa = texturaCanvas(700, 490, (g, W, H) => { g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.scale(W / 1050, H / 735); const w = 1050, h = 735; g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= w; x += 21) g.lineTo(x, h - (x / 21 % 2 ? 16 : 2)); g.lineTo(w, h); g.closePath(); g.fill(); });
   texAlfa.colorSpace = THREE.NoColorSpace;
   const caraB = new THREE.Mesh(geoCupon, new THREE.MeshStandardMaterial({ color: '#d9d0c2', roughness: .9, side: THREE.BackSide, alphaMap: texAlfa, alphaTest: .5 }));
   caraA.castShadow = true; cuponG.add(caraA, caraB);
@@ -83,7 +90,7 @@ export async function montar(host, { num = 1, vale = '', texto = '' } = {}) {
   const conf = confeti(M, 300, azar(6)), ch = chispas(M, 900);
   const mira = new THREE.Vector3(0, 1.3, 0);
   const T_IMP = [.7, 3.2], T_CORTE = 3.55, T_VUELA = [3.75, 5.0];
-  const FINAL = new THREE.Vector3(0, 1.72, 3.0);
+  const FINAL = new THREE.Vector3(0, 1.62, 3.6);
   const BOLSILLO = new THREE.Vector3(0, .55, 1.75);
   let estallo = false, guardo = false, tGuarda = Infinity, listo = null;
   const guardar = () => new Promise(ok => {
@@ -92,7 +99,7 @@ export async function montar(host, { num = 1, vale = '', texto = '' } = {}) {
     tGuarda = Math.max(M.t, T_VUELA[1]) + .65; listo = ok;
   });
 
-  M.iniciar({
+  await M.iniciar({
     paso(dt, t) {
       if (t >= T_VUELA[1] - .25 && !estallo) { estallo = true; conf.estallido(new THREE.Vector3(0, 1.1, 1.8), { cantidad: 220, fuerza: 4, cono: 1.2, arriba: .8 }); }
       if (t >= tGuarda + .7 && !guardo) { guardo = true; navigator.vibrate?.(12);
@@ -115,14 +122,17 @@ export async function montar(host, { num = 1, vale = '', texto = '' } = {}) {
         const p = base.clone().lerp(FINAL, v); p.y += Math.sin(v * Math.PI) * .45 + (v >= 1 ? Math.sin((t - T_VUELA[1]) * 2) * .03 : 0);
         if (g > 0) p.lerp(BOLSILLO, suave(g));
         cuponG.position.copy(p);
-        cuponG.rotation.set(-.15 * Math.sin(v * Math.PI) - .18 * v - .55 * suave(g) + (v >= 1 ? Math.sin(t * 1.3) * .03 : 0), Math.PI * 2 * suave(tramo(t, T_VUELA[0], T_VUELA[1] + .1)) + (v >= 1 ? Math.sin(t * .9) * .06 : 0), Math.sin(v * Math.PI) * .12);
-        caraA.material.color.setRGB(.925 - .25 * g, .9 - .25 * g, .862 - .25 * g); cuponG.scale.setScalar((1 - .85 * suave(g)) * (1 + .05 * Math.sin(v * Math.PI))); cuponG.visible = g < .98;
+        cuponG.rotation.set(-.15 * Math.sin(v * Math.PI) - .2 * v - .55 * suave(g) + (v >= 1 ? Math.sin(t * 1.3) * .012 : 0), Math.PI * 2 * suave(tramo(t, T_VUELA[0], T_VUELA[1] + .1)) + (v >= 1 ? Math.sin(t * .9) * .015 : 0), Math.sin(v * Math.PI) * .12);
+        const brillo = (.9 + 1.25 * v) * (1 - .72 * g); caraA.material.color.setRGB(brillo, brillo * .985, brillo * .96); cuponG.scale.setScalar((1 - .85 * suave(g)) * (1 + .1 * v + .05 * Math.sin(v * Math.PI)));
+        M.bloomPass.threshold = .93 + 2 * v; cuponG.visible = g < .98;
       }
       // la billetera sube desde abajo cuando se va a guardar
       const w = salida(tramo(t, tGuarda - .65, tGuarda)); billetera.visible = t > tGuarda - .65;
       billetera.position.set(0, BOLSILLO.y - .35 - (1 - w) * 2.2, BOLSILLO.z); billetera.rotation.set(.75, .05, 0);
       billetera.scale.setScalar(1 + .1 * Math.sin(Math.PI * tramo(t, tGuarda + .7, tGuarda + 1.05)));
-      camera.position.set(Math.sin(t * .3) * .15, 2.3, 7.0); camera.lookAt(mira);
+      // al leer, la cámara se queda quieta y mira el cupón
+      const vC = salida(tramo(t, ...T_VUELA)) * (1 - suave(tramo(t, tGuarda - .65, tGuarda)));
+      camera.position.set(Math.sin(t * .3) * .15 * (1 - vC), 2.3, 7.0); mira.set(0, 1.3 + .2 * vC, 1.5 * vC); camera.lookAt(mira);
       fondoLuces.dibujar(t); ch.dibujar(t);
     }
   });

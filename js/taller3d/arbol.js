@@ -3,11 +3,18 @@
    guirnalda, cinta y lucecitas; Alejandro trae el adorno nuevo y lo cuelga. El 24 llega la estrella volando y,
    con los 24 adornos, el árbol se enciende de colores. Se gira con el dedo y cada adorno se puede tocar. */
 import { THREE, RoundedBoxGeometry, crearMotor, azar, lim, suave, salida, rebote, tramo, madera, papelRegalo, materialRaso, regaloCerrado, moño,
-  chispas, confeti, manchaSombra, cargarImagen, texturaPixel, hojaPixel, texturaCanvas, grano } from './base.js?v=1';
+  chispas, confeti, manchaSombra, cargarImagen, texturaPixel, hojaPixel, texturaCanvas, grano } from './base.js?v=2';
 
 const ALTO = 3.5, BASE = .46, RMAX = 1.3;
 const radio = h => RMAX * Math.pow(lim(1 - (h - BASE) / ALTO), .92) + .05;
-const sobre = (h, fi, k = 1) => new THREE.Vector3(Math.cos(fi) * radio(h) * k, h, Math.sin(fi) * radio(h) * k);
+// el pino son 8 pisos de ramas (cada uno un faldón con puntas caídas); PISOS guarda [abajo, arriba, radio abajo, radio arriba]
+const PISOS = Array.from({ length: 7 }, (_, i) => { const yb = BASE + .12 + (ALTO - .6) * Math.pow(i / 7, 1.08), yt = yb + 1.08 - i * .06, rb = radio(yb) * 1.04 + .04;
+  return [yb, Math.min(BASE + ALTO, yt), rb, Math.max(.05, rb * .3)]; });
+const enPiso = ([yb, yt, rb, rt], h) => h < yb - .02 || h > yt ? 0 : rt + (rb - rt) * Math.pow(lim((yt - h) / (yt - yb)), .8);
+const radioReal = h => Math.max(.05, ...PISOS.map(p => enPiso(p, h)));
+// radio suavizado (para que la guirnalda y las luces no salten entre pisos)
+const radioSuave = h => { let s = 0; for (let k = -4; k <= 4; k++) s += radioReal(h + k * .03); return s / 9; };
+const sobre = (h, fi, k = 1, r = radioSuave) => new THREE.Vector3(Math.cos(fi) * r(h) * k, h, Math.sin(fi) * r(h) * k);
 // lugar de cada adorno en el árbol (día 1 a 23): repartidos en espiral, de abajo hacia arriba alternando lados
 const LUGAR = Array.from({ length: 23 }, (_, i) => { const u = (i + .5) / 23; return { h: BASE + .38 + Math.pow(u, .9) * (ALTO - .95), fi: i * 2.4 + .6 }; });
 
@@ -147,37 +154,33 @@ export async function montar(host, { abiertos = [], nuevo = 0, completo = false,
     alf.rotation.x = -Math.PI / 2; alf.scale.set(2.3, 1.55, 1); alf.position.set(0, .006, .25); alf.receiveShadow = true; scene.add(alf); }
 
   /* ---------- luces de la escena ---------- */
-  scene.add(new THREE.HemisphereLight('#ffe0bc', '#2a160e', .38));
+  scene.add(new THREE.HemisphereLight('#ffe0bc', '#3a2216', .62));
   const clave = new THREE.DirectionalLight('#ffd2a0', 1.25); clave.position.set(3.5, 7, 6); clave.castShadow = true;
   clave.shadow.mapSize.set(1024, 1024); Object.assign(clave.shadow.camera, { left: -5, right: 5, top: 7, bottom: -1, near: 1, far: 20 }); clave.shadow.radius = 6; clave.shadow.bias = -.0005; scene.add(clave);
   const ventanaLuz = new THREE.DirectionalLight('#ffb98a', .6); ventanaLuz.position.set(-5, 4, -1); scene.add(ventanaLuz);
-  const calidas = [0, 1, 2].map(i => { const l = new THREE.PointLight('#ffb766', 0, 5, 1.5); l.position.set(Math.cos(i * 2.1) * .7, .9 + i * .9, Math.sin(i * 2.1) * .7 + .4); scene.add(l); return l; });
 
-  /* ---------- el pino ---------- */
+  /* ---------- el pino: una sola malla de pisos con puntas caídas, agujas pintadas y luz más clara en las puntas ---------- */
   const arbol = new THREE.Group(); scene.add(arbol);
-  const texRama = texturaCanvas(256, 128, (g, w, h) => {
-    const r = azar(5);
-    g.strokeStyle = '#4a3420'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
-    for (let i = 0; i < 340; i++) { const x = r() * w, lado = r() < .5 ? -1 : 1, largo = (16 + r() * 26) * (1 - x / w * .45), ang = .5 + r() * .7;
-      const v = 58 + r() * 74, punta = x > w * .7 ? 1 : 0; g.strokeStyle = `rgb(${18 + v * .12 + punta * 22},${v + punta * 30},${30 + v * .25 + punta * 6})`; g.lineWidth = 1.4 + r() * 1.3; g.beginPath(); g.moveTo(x, h / 2);
-      g.lineTo(x + Math.cos(ang) * largo, h / 2 + lado * Math.sin(ang) * largo); g.stroke(); }
-    for (let i = 0; i < 70; i++) { const x = w * .75 + r() * w * .25, y = h / 2 + (r() - .5) * 40; g.strokeStyle = 'rgba(160,210,125,.75)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 8, y + (r() - .5) * 6); g.stroke(); }
-  });
-  const matRama = new THREE.MeshStandardMaterial({ map: texRama, alphaTest: .45, side: THREE.DoubleSide, roughness: .85 });
-  const geoRama = new THREE.PlaneGeometry(1, .5); geoRama.translate(.5, 0, 0);
-  const ramas = [];
-  for (let k = 0; k < 34; k++) {
-    const h = BASE + .1 + k / 34 * (ALTO - .2), R = radio(h), n = Math.max(5, Math.round(9 + 32 * R));
-    for (let i = 0; i < n; i++) { const fi = (i + rnd() * .5) / n * Math.PI * 2 + k * .7, largo = R * (.85 + rnd() * .3), caida = .26 + rnd() * .24;
-      for (const giro of [.7, -.7]) ramas.push({ h, fi, largo, caida, giro, tono: .72 + rnd() * .38 }); }
-  }
-  const mallaRamas = new THREE.InstancedMesh(geoRama, matRama, ramas.length); mallaRamas.castShadow = true; mallaRamas.receiveShadow = true;
-  { const o = new THREE.Object3D(), col = new THREE.Color();
-    ramas.forEach((r, i) => { o.position.set(0, r.h, 0); o.rotation.set(0, 0, 0); o.rotateY(-r.fi); o.rotateZ(-r.caida); o.rotateX(r.giro); o.scale.set(r.largo, r.largo * 1.1, 1); o.updateMatrix(); mallaRamas.setMatrixAt(i, o.matrix);
-      col.setRGB(r.tono * .78, r.tono * .9, r.tono * .82); mallaRamas.setColorAt(i, col); }); }
-  arbol.add(mallaRamas);
-  const relleno = new THREE.Mesh(new THREE.ConeGeometry(RMAX * .72, ALTO * .96, 24, 1, true), new THREE.MeshStandardMaterial({ color: '#0d2a17', roughness: 1 }));
-  relleno.position.y = BASE + ALTO * .48; arbol.add(relleno);
+  const texAgujas = texturaCanvas(256, 256, (g, w, h) => { g.fillStyle = '#c4cfc0'; g.fillRect(0, 0, w, h); const r = azar(5);
+    for (let i = 0; i < 1500; i++) { const x = r() * w, y = r() * h, l = 7 + r() * 14, v = 120 + r() * 135; g.strokeStyle = `rgb(${v * .88},${v},${v * .86})`;
+      g.lineWidth = 1 + r() * 1.6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - .5) * 6, y + l); g.stroke(); } }, { repetir: true, clave: 'agujas' });
+  texAgujas.repeat.set(9, 1);
+  const geoPino = (() => { const pos = [], col = [], uv = [], idx = [], S = 96, OSCURO = new THREE.Color('#0d3a1e'), CLARO = new THREE.Color('#72c26c'), c = new THREE.Color();
+    PISOS.forEach(([yb, yt, rb, rt], k) => {
+      const lob = Math.round(6 + rb * 7), fase = k * 1.7, P = 12, base0 = pos.length / 3;
+      for (let j = 0; j <= S; j++) { const a = j / S * Math.PI * 2, nl = Math.round(((a * lob + fase) / 6.2832) % lob), amp = .7 + .6 * ((Math.sin(nl * 12.99 + k * 78.2) * 43758.5) % 1 + 1) % 1, punta = amp * Math.pow(.5 + .5 * Math.cos(a * lob + fase), 1.5);
+        for (let i = 0; i <= P; i++) {
+          let s = i / P, r, y;
+          if (s <= .82) { const u = s / .82; r = rt + (rb - rt) * Math.pow(u, .8) * (1 + .12 * punta * u * u); y = yt - u * (yt - yb) - .17 * punta * u * u * u; }
+          else { const u = (s - .82) / .18; r = rb * (1 + .12 * punta) * (1 - .35 * u); y = yb - .17 * punta + u * (.18 + .12 * punta); }
+          pos.push(Math.cos(a) * r, y, Math.sin(a) * r); uv.push(j / S * (lob / 8), s);
+          const luz = s <= .82 ? .12 + .88 * Math.pow(s / .82, 1.3) * (.6 + .4 * Math.min(1, punta)) : .32; c.copy(OSCURO).lerp(CLARO, luz * .85 + k * .012); col.push(c.r, c.g, c.b); } }
+      for (let j = 0; j < S; j++) for (let i = 0; i < P; i++) { const a0 = base0 + j * (P + 1) + i, b0 = a0 + P + 1; idx.push(a0, a0 + 1, b0, b0, a0 + 1, b0 + 1); } });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g; })();
+  const pino = new THREE.Mesh(geoPino, new THREE.MeshStandardMaterial({ map: texAgujas, vertexColors: true, roughness: .82, side: THREE.DoubleSide }));
+  pino.castShadow = true; pino.receiveShadow = true; arbol.add(pino);
+  const punta = new THREE.Mesh(new THREE.ConeGeometry(.09, .4, 12), new THREE.MeshStandardMaterial({ color: '#4f9a4a', roughness: .8 })); punta.position.y = BASE + ALTO - .05; arbol.add(punta);
   const tronco = new THREE.Mesh(new THREE.CylinderGeometry(.1, .14, .6, 16), new THREE.MeshStandardMaterial({ color: '#4b3020', roughness: .9 })); tronco.position.y = .3; arbol.add(tronco);
   // macetero de mimbre
   { const tex = texturaCanvas(256, 128, (g, w, h) => { g.fillStyle = '#b98a4e'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 8) { g.fillStyle = y % 16 ? '#a87a40' : '#c99a5c'; g.fillRect(0, y, w, 5); } for (let x = 0; x < w; x += 16) { g.fillStyle = 'rgba(90,55,25,.35)'; g.fillRect(x, 0, 3, h); } grano(g, w, h, 18, azar(4)); }, { repetir: true });
@@ -192,27 +195,25 @@ export async function montar(host, { abiertos = [], nuevo = 0, completo = false,
   const aparecer = (obj, esc, t0, dur = .4) => { obj.scale.setScalar(0); obj.visible = false; pop.push({ obj, esc, t0, dur }); };
 
   // esferas de vidrio
+  const CERO0 = new THREE.Matrix4().makeScale(0, 0, 0);
   const COLS = ['#c8102e', '#e0a92c', '#2f6fd6', '#f2f2f2', '#c8102e', '#7a2fd0', '#1f8a52'];
-  const NE = 40, esferas = [];
-  for (let i = 0; i < NE; i++) {
-    const h = BASE + .32 + ((i * 7) % NE / NE) * (ALTO - .7), fi = i * 2.399 + 1.9, r = .07 + rnd() * .032;
-    const g = new THREE.Group(); g.position.copy(sobre(h, fi, .95)); g.position.y -= .03;
-    const bola = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), new THREE.MeshPhysicalMaterial({ color: COLS[i % COLS.length], metalness: .9, roughness: .12, clearcoat: 1, clearcoatRoughness: .05 }));
-    bola.castShadow = true; g.add(bola);
-    const tapita = new THREE.Mesh(new THREE.CylinderGeometry(r * .28, r * .28, r * .3, 10), new THREE.MeshStandardMaterial({ color: '#d8b35a', metalness: 1, roughness: .3 })); tapita.position.y = r; g.add(tapita);
-    arbol.add(g); esferas.push(g); g.visible = false;
-  }
+  const NE = 38, datosEsf = [], m4 = new THREE.Matrix4(), q0 = new THREE.Quaternion(), v1 = new THREE.Vector3();
+  const bolas = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshStandardMaterial({ metalness: .65, roughness: .16, envMapIntensity: 1.6 }), NE);
+  const tapitas = new THREE.InstancedMesh(new THREE.CylinderGeometry(.28, .28, .3, 8), new THREE.MeshStandardMaterial({ color: '#d8b35a', metalness: 1, roughness: .3 }), NE);
+  for (let i = 0; i < NE; i++) { const h = BASE + .3 + ((i * 7) % NE / NE) * (ALTO - .75), fi = i * 2.399 + 1.9, r = .07 + rnd() * .03;
+    datosEsf.push({ p: sobre(h, fi, 1.0, radioReal).add(new THREE.Vector3(0, -.05, 0)), r }); bolas.setColorAt(i, new THREE.Color(COLS[i % COLS.length])); bolas.setMatrixAt(i, CERO0); tapitas.setMatrixAt(i, CERO0); }
+  arbol.add(bolas, tapitas);
   // guirnalda dorada de cuentas y cinta de raso (de arriba hacia abajo, crecen con los adornos)
   const curvaGuirnalda = (vueltas, fase, k, caida) => { const pts = []; for (let i = 0; i <= 240; i++) { const u = i / 240, h = BASE + ALTO - .45 - u * (ALTO - .75), fi = u * Math.PI * 2 * vueltas + fase;
       pts.push(sobre(h, fi, k).add(new THREE.Vector3(0, -caida * Math.abs(Math.sin(u * vueltas * 7)), 0))); } return new THREE.CatmullRomCurve3(pts); };
   const geoG = new THREE.TubeGeometry(curvaGuirnalda(4.2, .5, 1.0, .06), 700, .016, 6);
   const guirnalda = new THREE.Mesh(geoG, new THREE.MeshStandardMaterial({ color: '#f0c860', metalness: 1, roughness: .22, emissive: '#3a2400' })); arbol.add(guirnalda);
-  const totalG = geoG.index.count; geoG.setDrawRange(0, 0);
+  const totalG = geoG.index.count; geoG.setDrawRange(0, 0); guirnalda.frustumCulled = false;
   const curvaC = curvaGuirnalda(3.1, 2.6, 1.02, .0), geoC = (() => { const N = 400, pos = [], idx = [], ancho = .07;
     for (let i = 0; i <= N; i++) { const p = curvaC.getPointAt(i / N); pos.push(p.x, p.y - ancho / 2, p.z, p.x, p.y + ancho / 2, p.z); if (i < N) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g; })();
   const cintaArbol = new THREE.Mesh(geoC, materialRaso('#b3142b')); cintaArbol.castShadow = true; arbol.add(cintaArbol);
-  const totalC = geoC.index.count; geoC.setDrawRange(0, 0);
+  const totalC = geoC.index.count; geoC.setDrawRange(0, 0); cintaArbol.frustumCulled = false;
   // lucecitas
   const NL = 180, focos = new THREE.InstancedMesh(new THREE.SphereGeometry(.026, 10, 8), new THREE.MeshBasicMaterial({ toneMapped: false }), NL);
   const datosLuz = [];
@@ -226,11 +227,11 @@ export async function montar(host, { abiertos = [], nuevo = 0, completo = false,
   for (let d = 1; d <= 23; d++) {
     if (!tiene.has(d)) continue;
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: texturaPixel(imgAdornos, (d - 1) * 18, 0, 18, 18), alphaTest: .5, color: '#e2e2e2' }));
-    sp.center.set(.5, .82); const L = LUGAR[d - 1]; sp.position.copy(sobre(L.h, L.fi, 1.1)); sp.userData.dia = d; sp.visible = false; sp.scale.setScalar(0);
+    sp.center.set(.5, .82); const L = LUGAR[d - 1]; sp.position.copy(sobre(L.h, L.fi, 1.13, radioReal)); sp.userData.dia = d; sp.visible = false; sp.scale.setScalar(0);
     arbol.add(sp); dijes.set(d, sp);
   }
   // regalos bajo el árbol (aparecen a medida que avanza)
-  const regalosArbol = [[{ p: 0 }, .5, [1.02, .62], .5, 3], [{ p: 1 }, .42, [-1.05, .7], -.4, 7], [{ p: 2 }, .36, [.25, 1.22], .2, 11], [{ p: 3 }, .3, [-.45, 1.18], .7, 15], [{ p: 4 }, .28, [1.45, 1.05], -.3, 19], [{ p: 5 }, .38, [-1.55, .1], .2, 22]]
+  const regalosArbol = [[{ p: 0 }, .5, [1.02, .62], .5, 0], [{ p: 1 }, .42, [-1.05, .7], -.4, 0], [{ p: 2 }, .36, [.25, 1.22], .2, 4], [{ p: 3 }, .3, [-.45, 1.18], .7, 9], [{ p: 4 }, .28, [1.45, 1.05], -.3, 14], [{ p: 5 }, .38, [-1.55, .1], .2, 19]]
     .map(([{ p }, a, [x, z], ry, desde]) => { const r = regaloCerrado({ ancho: a, alto: a * .78, papel: PAPELES[p], raso: p === 2 ? rasoBlanco : raso }); r.position.set(x, 0, z); r.rotation.y = ry; r.visible = false; scene.add(r); return { r, desde }; });
 
   // estrella de la punta
@@ -238,7 +239,6 @@ export async function montar(host, { abiertos = [], nuevo = 0, completo = false,
   const geoEst = new THREE.ExtrudeGeometry(forma, { depth: .06, bevelEnabled: true, bevelThickness: .035, bevelSize: .03, bevelSegments: 4 }); geoEst.center();
   const matEst = new THREE.MeshPhysicalMaterial({ color: '#ffcf4a', metalness: 1, roughness: .18, emissive: '#ffb020', emissiveIntensity: .25, clearcoat: 1 });
   const estrella = new THREE.Mesh(geoEst, matEst); estrella.visible = false; estrella.userData.dia = 24; scene.add(estrella);
-  const luzEstrella = new THREE.PointLight('#ffd27a', 0, 4, 1.4); estrella.add(luzEstrella);
   const CIMA = new THREE.Vector3(0, BASE + ALTO + .16, 0);
 
   // Alejandro duende, al lado del árbol
@@ -250,7 +250,7 @@ export async function montar(host, { abiertos = [], nuevo = 0, completo = false,
   const ch = chispas(M, 2400), conf = confeti(M, 320, azar(8), { suelo: .01 });
 
   /* ---------- guion ---------- */
-  const T0 = .45, PASO = orden.length ? Math.min(.16, 2.4 / orden.length) : 0;
+  const T0 = 1.25, PASO = orden.length ? Math.min(.11, 1.6 / orden.length) : 0;
   const tFinOrden = T0 + orden.length * PASO;
   const tNuevo = nuevoAdorno ? tFinOrden + .55 : Infinity, DUR_VUELO = 1.25;
   const tEstrella = llegaEstrella ? (nuevoAdorno ? tNuevo + DUR_VUELO + .5 : tFinOrden + .5) : Infinity, DUR_EST = 2.6;
@@ -261,7 +261,7 @@ export async function montar(host, { abiertos = [], nuevo = 0, completo = false,
     if (t >= tNuevo + DUR_VUELO) k += 1;
     return total ? k / 23 : 0;
   };
-  const TD = .4;
+  const TD = .46;
   orden.forEach((d, k) => aparecer(dijes.get(d), TD, T0 + k * PASO + .05, .45));
   if (nuevoAdorno) dijes.get(nuevoAdorno).scale.setScalar(TD);
   // la dirección en que mira el árbol: el adorno nuevo queda de frente (un poquito hacia Alejandro)
@@ -287,7 +287,7 @@ export async function montar(host, { abiertos = [], nuevo = 0, completo = false,
   const posVueloEstrella = t => { const u = tramo(t, tEstrella, tEstrella + DUR_EST), e = 1 - Math.pow(1 - u, 2.2), R = 2.6 * (1 - e), fi = -1.2 + e * Math.PI * 3.2;
     return new THREE.Vector3(Math.cos(fi) * R, ALE.y + .3 + e * (CIMA.y - ALE.y - .3) + Math.sin(e * Math.PI) * .5, Math.sin(fi) * R + .9 * (1 - e)); };
 
-  M.iniciar({
+  await M.iniciar({
     paso(dt, t) {
       // pops con chispitas
       for (const p of pop) if (!p.hecho && t >= p.t0) { p.hecho = true; p.obj.visible = true; brote(p.obj.getWorldPosition(tmp), 14, [1, .85, .5], .8); }
@@ -310,10 +310,13 @@ export async function montar(host, { abiertos = [], nuevo = 0, completo = false,
       arbol.rotation.y = giro;
       const k = progreso(t);
       // guirnalda, cinta, esferas, luces y regalos según el avance
-      geoG.setDrawRange(0, Math.floor(totalG * lim(k * 1.05) / 3) * 3);
-      geoC.setDrawRange(0, Math.floor(totalC * lim(k * 1.1 - .08) / 3) * 3);
-      const nE = Math.round(NE * lim(k)); esferas.forEach((e, i) => { const vis = i < nE; if (vis && !e.visible) brote(e.getWorldPosition(tmp), 6, [1, .9, .7], .5); e.visible = vis; });
-      const lucesOn = encendido ? NL : Math.round(NL * lim(k));
+      // la decoración de base se pone completa al principio (guirnalda de arriba abajo, cinta, esferas y luces)
+      geoG.setDrawRange(0, Math.floor(totalG * suave(tramo(t, .1, 1.2)) / 3) * 3);
+      geoC.setDrawRange(0, Math.floor(totalC * suave(tramo(t, .3, 1.35)) / 3) * 3);
+      datosEsf.forEach((d, i) => { const e = rebote(tramo(t, .25 + i * .022, .55 + i * .022)); if (e <= 0) return;
+        v1.setScalar(d.r * e); m4.compose(d.p, q0, v1); bolas.setMatrixAt(i, m4); v1.setScalar(d.r * e); tmp.copy(d.p); tmp.y += d.r * e; m4.compose(tmp, q0, v1); tapitas.setMatrixAt(i, m4); });
+      bolas.instanceMatrix.needsUpdate = tapitas.instanceMatrix.needsUpdate = true;
+      const lucesOn = encendido ? NL : Math.round(NL * suave(tramo(t, .4, 1.3)));
       datosLuz.forEach((d, i) => {
         if (i >= lucesOn) { focos.setMatrixAt(i, CERO); return; }
         focos.setMatrixAt(i, d.m);
@@ -321,8 +324,7 @@ export async function montar(host, { abiertos = [], nuevo = 0, completo = false,
         else col.copy(CALIDA).multiplyScalar(1 + .45 * Math.sin(t * 2.2 + d.f));
         focos.setColorAt(i, col); });
       focos.instanceMatrix.needsUpdate = true; focos.instanceColor.needsUpdate = true;
-      calidas.forEach((l, i) => l.intensity = (encendido ? 2.4 : 1.4) * lim(k * 1.3 - i * .15));
-      regalosArbol.forEach(({ r, desde }) => { const vis = k * 23 >= desde - .01; if (vis && !r.visible) { r.visible = true; r.userData.t0 = t; brote(r.getWorldPosition(tmp).add(new THREE.Vector3(0, .3, 0)), 16, [1, .85, .5], 1); }
+      regalosArbol.forEach(({ r, desde }, i) => { const vis = t > .9 + i * .1 && k * 23 >= desde - .01; if (vis && !r.visible) { r.visible = true; r.userData.t0 = t; brote(r.getWorldPosition(tmp).add(new THREE.Vector3(0, .3, 0)), 16, [1, .85, .5], 1); }
         r.visible = vis; if (vis) r.scale.setScalar(rebote(tramo(t, r.userData.t0, r.userData.t0 + .45))); });
       // pops de los adornos
       for (const p of pop) if (p.obj.visible) p.obj.scale.setScalar(p.esc * rebote(tramo(t, p.t0, p.t0 + p.dur)));
@@ -332,7 +334,7 @@ export async function montar(host, { abiertos = [], nuevo = 0, completo = false,
         if (t < tNuevo) { s.visible = false; }
         else {
           s.visible = true; arbol.updateMatrixWorld();
-          const destino = sobre(L.h, L.fi, 1.1), u = tramo(t, tNuevo, tNuevo + DUR_VUELO), e = suave(u);
+          const destino = sobre(L.h, L.fi, 1.13, radioReal), u = tramo(t, tNuevo, tNuevo + DUR_VUELO), e = suave(u);
           if (u < 1) { const ini = arbol.worldToLocal(new THREE.Vector3(ALE.x - .25, ALE.y + .35, ALE.z + .1));
             s.position.lerpVectors(ini, destino, e); s.position.y += Math.sin(u * Math.PI) * .9; s.scale.setScalar(TD + Math.sin(u * Math.PI) * .25); s.material.rotation = Math.sin(u * 12) * .3 * (1 - u); }
           else { s.position.copy(destino); const b = tramo(t, tNuevo + DUR_VUELO, tNuevo + DUR_VUELO + .5); s.scale.setScalar(TD * (1 + Math.sin(b * Math.PI) * .45)); s.material.rotation = Math.sin((t - tNuevo) * 5) * .25 * Math.exp(-(t - tNuevo - DUR_VUELO) * 1.2); }
@@ -350,7 +352,7 @@ export async function montar(host, { abiertos = [], nuevo = 0, completo = false,
           estrella.position.copy(CIMA); estrella.rotation.set(0, Math.sin(t * .8) * .35 + (1 - b) * 6.283 + tq * 6.283, 0); estrella.scale.setScalar(rebote(b) * (1 + Math.sin(tq * Math.PI) * .25)); }
       }
       const on = encendido ? tramo(t, tEncender, tEncender + .3) : 0;
-      matEst.emissiveIntensity = .25 + .6 * on + (encendido ? 1.4 * Math.exp(-(t - tEncender) * 3) : 0); luzEstrella.intensity = estrella.visible ? .8 + 2.4 * on : 0;
+      matEst.emissiveIntensity = .25 + .6 * on + (encendido ? 1.4 * Math.exp(-(t - tEncender) * 3) : 0);
       M.bloomPass.strength = .55 + .25 * on + (encendido ? .45 * Math.exp(-(t - tEncender) * 2.5) : 0);
       // Alejandro: saluda, y cuando cuelga el adorno o se enciende el árbol pone ojitos de corazón
       const feliz = (nuevoAdorno && colgado && t < tNuevo + DUR_VUELO + 3) || (encendido && t < tEncender + 4);

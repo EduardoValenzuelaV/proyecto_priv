@@ -1,6 +1,6 @@
 /* TALLER 3D · Postal de verdad: papel satinado sobre el escritorio con brillo holográfico que se mueve al pasar
    el dedo, sello dentado de Alejandro y matasellos; al tocarla se da vuelta y atrás está el mensaje escrito a mano. */
-import { THREE, crearMotor, azar, suave, tramo, madera, chispas, bokeh, degradado, cargarImagen, texturaCanvas, grano, partir, sinEmoji, fuentes, FIRMA, SANS } from './base.js?v=1';
+import { THREE, crearMotor, azar, suave, tramo, madera, chispas, bokeh, degradado, cargarImagen, texturaCanvas, grano, partir, sinEmoji, fuentes, FIRMA, SANS } from './base.js?v=2';
 
 // datos: { postal, lugar, sello, texto, firma, dia, alVoltear(lado) } → { detener(), voltear() }
 export async function montar(host, { postal = 'talca', lugar = '', sello = '', texto = '', firma = '', dia = 1, alVoltear } = {}) {
@@ -122,7 +122,7 @@ export async function montar(host, { postal = 'talca', lugar = '', sello = '', t
   const mover = e => { const b = host.getBoundingClientRect(); tiltObj.set(((e.clientX - b.left) / b.width - .5) * .7, ((e.clientY - b.top) / b.height - .5) * .5); };
   host.addEventListener('pointermove', mover);
 
-  M.iniciar({
+  await M.iniciar({
     paso(dt, t) {
       vueltas.forEach((a, i) => { if (t >= a + DUR * .45 && !vueltas['h' + i]) { vueltas['h' + i] = true; lado = 1 - lado; alVoltear?.(lado);
         for (let k = 0; k < 90; k++) { const v = new THREE.Vector3(rnd() - .5, rnd() - .2, rnd() - .5).normalize().multiplyScalar(.8 + rnd() * 1.6);

@@ -378,7 +378,7 @@ function pedir(label = 'Un mensaje para ti') {
   const item = bolsa[Math.floor(Math.random() * bolsa.length)] || RESPALDO[0];
   ronda.add(item.id); guardarSet('dallanaRondaSonrisas', ronda);
   mostrar(item, label);
-  if (foot) foot.textContent = `${seen.size} ${seen.size === 1 ? 'recuerdo descubierto' : 'recuerdos descubiertos'} · ${favorites.size} favoritos ♥`;
+  if (foot) foot.textContent = `${Math.min(seen.size, RESPALDO.length)} de ${RESPALDO.length} tarjetitas descubiertas · ${favorites.size} ♥`;
 }
 
 /* ============================================================

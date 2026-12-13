@@ -21,19 +21,27 @@ export const fuentes = () => Promise.race([
   Promise.all(['600 40px Caveat', '500 40px Caveat', '700 20px "DM Sans"', '500 20px "DM Sans"'].map(f => document.fonts.load(f).catch(() => {}))),
   new Promise(ok => setTimeout(ok, 2500))]);
 
-/* ---------- el renderizador (uno solo, compartido) ---------- */
+/* ---------- el renderizador (uno solo, compartido) ----------
+   Calidad: 2 alta (PC), 1 media (celular), 0 baja (sin bloom, sin sombras, resolución 1x). Si una escena va lenta,
+   baja sola de nivel y lo recuerda para las próximas (localStorage «taller3dCalidad»). */
+const MOVIL = matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+let calidad = (() => { const g = parseInt(localStorage.getItem('taller3dCalidad') ?? '', 10); return g >= 0 && g <= 2 ? g : MOVIL ? 1 : 2; })();
+if (window.__taller3dCap) calidad = 2;
+const PR = () => Math.min(calidad >= 2 ? 2 : calidad === 1 ? 1.5 : 1, devicePixelRatio || 1);
 let R = null, ambienteTex = null;
 function renderizador() {
   if (R && !R.getContext().isContextLost()) return R;
-  R = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  R.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+  R = new THREE.WebGLRenderer({ antialias: calidad < 2, powerPreference: 'high-performance', stencil: false });
+  R.setPixelRatio(PR());
   R.toneMapping = THREE.ACESFilmicToneMapping;
-  R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.shadowMap.type = calidad >= 2 ? THREE.PCFSoftShadowMap : THREE.PCFShadowMap;
   R.domElement.className = 'tl-3d-lienzo';
   const pmrem = new THREE.PMREMGenerator(R);
   ambienteTex = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture; pmrem.dispose();
   return R;
 }
+// deja listo el renderizador (contexto WebGL + luz ambiente) en un momento libre, antes de que ella toque nada
+export function precalentar() { try { renderizador(); } catch {} }
 export const hay3D = () => { try { const c = document.createElement('canvas'); return !!(window.WebGL2RenderingContext && c.getContext('webgl2')); } catch { return false; } };
 
 function liberar(scene) {
@@ -53,36 +61,54 @@ function liberar(scene) {
 // crea una escena dentro de «host» (un div con tamaño por CSS). Devuelve el motor con iniciar() y detener().
 export function crearMotor(host, { fondo = '#000', bloom = [0.7, 0.55, 0.85], exposicion = 1, fov = 35, sombras = true, ambiente = 0.5 } = {}) {
   const r = renderizador();
-  r.toneMappingExposure = exposicion; r.shadowMap.enabled = sombras; r.shadowMap.needsUpdate = true;
+  r.setPixelRatio(PR());
+  r.toneMappingExposure = exposicion; r.shadowMap.enabled = sombras && calidad > 0; r.shadowMap.needsUpdate = true;
   host.append(r.domElement);
   const scene = new THREE.Scene();
   scene.background = typeof fondo === 'string' ? new THREE.Color(fondo) : fondo;
   scene.environment = ambienteTex; scene.environmentIntensity = ambiente;
   const camera = new THREE.PerspectiveCamera(fov, 1, 0.05, 120);
-  const composer = new THREE.EffectComposer(r);
+  // con bloom: escena → bloom (a media resolución) → salida; en calidad baja se dibuja directo
+  const composer = new THREE.EffectComposer(r, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: calidad >= 2 ? 4 : 0 }));
   composer.addPass(new THREE.RenderPass(scene, camera));
   const bloomPass = new THREE.UnrealBloomPass(new THREE.Vector2(256, 256), ...bloom);
   composer.addPass(bloomPass); composer.addPass(new THREE.OutputPass());
-  let w = 0, h = 0;
+  let w = 0, h = 0, pr = 0;
   const medir = () => {
-    const W = host.clientWidth, H = host.clientHeight;
-    if (!W || !H || (W === w && H === h)) return;
-    w = W; h = H; r.setSize(W, H, false); composer.setSize(W, H); camera.aspect = W / H; camera.updateProjectionMatrix();
+    const W = host.clientWidth, H = host.clientHeight, P = PR();
+    if (!W || !H || (W === w && H === h && P === pr)) return;
+    w = W; h = H; pr = P; r.setPixelRatio(P); r.setSize(W, H, false);
+    composer.setPixelRatio(P); composer.setSize(W, H); bloomPass.setSize(Math.round(W * P / 2), Math.round(H * P / 2));
+    camera.aspect = W / H; camera.updateProjectionMatrix();
   };
   medir();
+  const pintar = () => { if (calidad > 0) composer.render(); else r.render(scene, camera); };
   let visible = true, raf = 0, vivo = true;
   const io = new IntersectionObserver(e => { visible = e[e.length - 1].isIntersecting; }); io.observe(host);
   const quitar = [];
+  // si va lenta (menos de ~35 cuadros por segundo), baja la calidad
+  let muestras = 0, suma = 0;
+  const vigilar = ms => {
+    if (calidad === 0 || ++muestras < 12) return;
+    suma += ms; if (muestras < 42) return;
+    const prom = suma / 30; muestras = 0; suma = 0;
+    if (prom > 29) { calidad--; try { localStorage.setItem('taller3dCalidad', String(calidad)); } catch {} medir(); }
+  };
   const M = {
     THREE, renderer: r, scene, camera, composer, bloomPass, host, t: 0,
     get ancho() { return w; }, get alto() { return h; },
+    get calidad() { return calidad; },
     // escala de los puntos (chispas) según el alto real del lienzo
     get escalaPuntos() { return h * r.getPixelRatio() * .5; },
-    iniciar(act) {
+    // compila los shaders y sube las texturas antes de empezar, para que la animación no se pegue al partir
+    async iniciar(act) {
       const PASO = 1 / 60;
-      const cuadro = dt => { M.t += dt; act.paso?.(dt, M.t); act.dibujar?.(M.t); composer.render(); };
+      try { if (r.extensions.has('KHR_parallel_shader_compile')) await r.compileAsync(scene, camera); else r.compile(scene, camera); } catch {}
+      if (!vivo) return;
+      act.paso?.(0, 0); act.dibujar?.(0); medir(); pintar();
+      const cuadro = dt => { M.t += dt; act.paso?.(dt, M.t); act.dibujar?.(M.t); pintar(); };
       if (window.__taller3dCap) {   // solo para pruebas: avanza a pedido con paso fijo
-        let tSim = 0; window.__cuadro3d = t => { medir(); while (tSim + PASO <= t) { tSim += PASO; M.t = tSim; act.paso?.(PASO, tSim); } act.dibujar?.(t); composer.render(); return true; };
+        let tSim = 0; window.__cuadro3d = t => { medir(); while (tSim + PASO <= t) { tSim += PASO; M.t = tSim; act.paso?.(PASO, tSim); } act.dibujar?.(t); pintar(); return true; };
         return;
       }
       let ultimo = 0;
@@ -91,8 +117,9 @@ export function crearMotor(host, { fondo = '#000', bloom = [0.7, 0.55, 0.85], ex
         raf = requestAnimationFrame(ciclo);
         if (!visible || document.hidden) { ultimo = 0; return; }
         medir();
-        const dt = ultimo ? Math.min(.05, (now - ultimo) / 1000) : 1 / 60; ultimo = now;
-        cuadro(dt);
+        const ms = ultimo ? now - ultimo : 16.7; ultimo = now;
+        vigilar(ms);
+        cuadro(Math.min(.1, ms / 1000));
       };
       raf = requestAnimationFrame(ciclo);
     },
@@ -128,8 +155,11 @@ if (!CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prot
   r = Math.min(typeof r === 'number' ? r : r[0] ?? 0, w / 2, h / 2);
   this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath();
 };
-export function texturaCanvas(w, h, dibujar, { repetir = false } = {}) {
-  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); dibujar(g, w, h);
+// clave: guarda el dibujo para no volver a pintarlo la próxima vez que se abra una escena (madera, papeles…)
+const lienzos = new Map();
+export function texturaCanvas(w, h, dibujar, { repetir = false, clave = '' } = {}) {
+  let c = clave && lienzos.get(clave);
+  if (!c) { c = document.createElement('canvas'); c.width = w; c.height = h; dibujar(c.getContext('2d'), w, h); if (clave) lienzos.set(clave, c); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   if (repetir) t.wrapS = t.wrapT = THREE.RepeatWrapping;
   return t;
@@ -156,6 +186,7 @@ export function grano(g, w, h, fuerza = 10, rnd = Math.random) {
 }
 export function madera(w = 1024, h = 1024, base = [120, 72, 40], { tablas = 6, semilla = 7, juntas = .55 } = {}) {
   const rnd = azar(semilla);
+  if (calidad < 2) { w /= 2; h /= 2; }
   return texturaCanvas(w, h, (g) => {
     const ancho = w / tablas;
     for (let k = 0; k < tablas; k++) {
@@ -166,7 +197,7 @@ export function madera(w = 1024, h = 1024, base = [120, 72, 40], { tablas = 6, s
       g.fillStyle = `rgba(30,14,6,${juntas})`; g.fillRect(k * ancho, 0, 3, h);
     }
     grano(g, w, h, 14, rnd);
-  }, { repetir: true });
+  }, { repetir: true, clave: `madera${[w, h, base, tablas, semilla, juntas]}` });
 }
 export function texturaBrillo(tipo = 'suave') {
   return texturaCanvas(128, 128, (g) => {
@@ -292,6 +323,7 @@ export function moño(matRaso, escala = 1) {
 }
 export function papelRegalo({ base = ['#d42a3a', '#a3141f'], motivo = 'estrellas', semilla = 5, tam = 1024 } = {}) {
   const rnd = azar(semilla);
+  if (calidad < 2) tam = Math.min(tam, 512);
   return texturaCanvas(tam, tam, (g, w, h) => {
     const l = g.createLinearGradient(0, 0, w, h); l.addColorStop(0, base[0]); l.addColorStop(1, base[1]); g.fillStyle = l; g.fillRect(0, 0, w, h);
     const k = w / 1024;
@@ -304,7 +336,7 @@ export function papelRegalo({ base = ['#d42a3a', '#a3141f'], motivo = 'estrellas
       else { g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 14 * k; g.beginPath(); g.moveTo(cx - 70 * k, cy - 70 * k); g.lineTo(cx + 70 * k, cy + 70 * k); g.stroke(); }
     }
     grano(g, w, h, 10, rnd);
-  });
+  }, { clave: `papel${[base, motivo, semilla, tam]}` });
 }
 // regalo con tapa: { grupo, cuerpo, tapa, alto } — el cuerpo es abierto por arriba
 export function regalo({ ancho = 1.6, alto = 1.3, papel, raso, conMoño = true, cartulina = '#e8dcc6', alturaTapa = .32, sombras = true } = {}) {

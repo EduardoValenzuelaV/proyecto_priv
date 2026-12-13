@@ -1,7 +1,7 @@
 /* TALLER 3D · La puertita es un regalo de verdad: espera meciéndose sobre la mesa; al tocarlo se sacude,
    la tapa sale volando, sale luz dorada, explota confeti y Alejandro salta desde adentro. */
 import { THREE, crearMotor, azar, tramo, suave, salida, rebote, madera, papelRegalo, materialRaso, regalo, confeti, chispas, bokeh,
-  degradado, manchaSombra, cargarImagen, hojaPixel, texturaCanvas, fuentes, FIRMA } from './base.js?v=1';
+  degradado, manchaSombra, cargarImagen, hojaPixel, texturaCanvas, fuentes, FIRMA } from './base.js?v=2';
 
 const PAPELES = [
   { base: ['#dc2b3d', '#9e1220'], motivo: 'estrellas', raso: '#f0bd48' },
@@ -63,7 +63,7 @@ export async function montar(host, { dia = 1, alAbrir, alEmpezar } = {}) {
   const abrir = () => { if (tToque === Infinity) { tToque = M.t; navigator.vibrate?.([20, 60, 30]); alEmpezar?.(); } };
   M.puntero({ alTocar: abrir });
 
-  M.iniciar({
+  await M.iniciar({
     paso(dt, t) {
       const tA = tToque + DUR_SACUDE;
       if (t >= tA && !soltado) {

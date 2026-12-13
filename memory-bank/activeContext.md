@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Taller 3D publicado en main (9d83832). Ahora: propuestas para mejorar «Regálame una sonrisa» (sección 03 · Para hoy, `#random` → `pedir()` en `js/base.js`). Prototipos 3D sin publicar en `js/taller3d/proto-*.js` (excluidos en `.git/info/exclude`): A frasco de estrellitas que se vacía, B botella en la playa de Arauco, C máquina de cápsulas por tipo de sonrisa. Esperando que Eduardo elija.
+**Current focus**: Ronda 6 (en la rama, sin publicar): Eduardo vio el taller 3D en su celular: lento, carga lenta, árbol raro y no se decoraba entero, cupón ilegible; y rechazó las propuestas 3D de «Regálame una sonrisa». Hecho: motor 3D con calidad automática (`calidad` 2/1/0 en `js/taller3d/base.js`, se recuerda en `localStorage.taller3dCalidad`), shaders compilados antes de animar, `precalentar()` cuando el taller se acerca, texturas en caché; árbol nuevo (pisos con puntas caídas, una malla; decoración base completa al abrir); cupón con letra DM Sans grande y papel sin luces. Propuesta nueva para «03 · Un recuerdo para ti»: mazo de tarjetitas 2D (`js/tarjetitas.js`). Falta que Eduardo apruebe para subir a main.
 
 **In progress**:
 
