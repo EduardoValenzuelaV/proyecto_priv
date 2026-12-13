@@ -1,6 +1,6 @@
 /* ============================================================
    NAVIDAD (todo diciembre, ver esDiciembre en base.js)
-   Nieve, guirnaldas con luces, lazos y acebo en las secciones y pino en la portada.
+   Confeti y destellos de verano, guirnaldas con luces, lazos y acebo en las secciones y pino en la portada.
    El calendario de adviento («El taller de Alejandro») va aparte, en js/taller.js.
    Los disfraces navideños de Alejandro van aparte, en alejandro.js (hasta el 14 de enero).
    ============================================================ */
@@ -10,17 +10,18 @@
   const movimiento = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 
-  /* ---------- nieve que cae ---------- */
+  /* ---------- confeti de verano que cae (en Chile la Navidad es en verano: nada de nieve) ---------- */
   if (movimiento) {
+    const TONOS = ['#e8505a', '#e2b04a', '#3d72c4', '#4f9a4a', '#ff9db0'];
     const nieve = el('div', 'nav-nieve'); nieve.setAttribute('aria-hidden', 'true');
     for (let i = 0; i < 26; i++) {
       const c = el('i');
-      c.style.cssText = `--x:${Math.random() * 100}%;--t:${2.5 + Math.random() * 3.5}px;--d:${7 + Math.random() * 9}s;--r:${-Math.random() * 16}s;--v:${(Math.random() - .5) * 80}px`;
+      c.style.cssText = `--x:${Math.random() * 100}%;--t:${2.5 + Math.random() * 3.5}px;--d:${7 + Math.random() * 9}s;--r:${-Math.random() * 16}s;--v:${(Math.random() - .5) * 80}px;--c:${TONOS[i % 5]};--g:${Math.round(Math.random() * 360)}deg`;
       nieve.append(c);
     }
     document.body.append(nieve);
 
-    // nieve de fondo: copos grandes y chicos (algunos con forma de cristal) que caen detrás de las secciones
+    // destellos dorados de fondo, grandes y chicos (algunos con forma de estrella), que caen detrás de las secciones
     // y también sobre el mantel de la portada; se mecen de lado a lado mientras bajan
     const fondo = (n, cls) => {
       const capa = el('div', cls); capa.setAttribute('aria-hidden', 'true');
