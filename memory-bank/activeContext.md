@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Ronda 10 (en la rama): limpieza de código muerto hecha; siguiente paso, propuestas de mejora de diseño para cada sección (como fotos, Eduardo aprueba antes de implementar). Rondas 8, 8b (fluidez) y 9 (estantería de madera de los libritos) en main. Rondas 6 y 7 (taller 3D) ya en main.
+**Current focus**: Ronda 10 (en la rama): limpieza de código muerto hecha; propuestas de diseño por sección enviadas como fotos (pendiente que Eduardo elija): portada interior con contador tipo reloj de paletas; taller con cajoncitos de madera; canción como tocadiscos (la foto es la etiqueta del vinilo); corazones en un frasco de mermelada + recuerdos como láminas de álbum; tarjetitas en una cajita de madera; buzón pixel grande con cartas volando y botones-sobre; geóloga como libreta de campo cuadriculada con «Muestra N.º»; museo con sala de pared ciruela y focos; la carta sobre un escritorio con vela y pluma. Maquetas (CSS/JS inyectado) en el scratchpad de la sesión: `prop/*.css`. Rondas 8, 8b (fluidez) y 9 (estantería de madera de los libritos) en main. Rondas 6 y 7 (taller 3D) ya en main.
 
 **In progress**:
 
