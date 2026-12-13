@@ -418,13 +418,6 @@ contorno(im).save(f'{OUT}/prop-duerme.png')
 def cuadro(gif, k=0):
     g = Image.open(gif); g.seek(k); im = g.convert('RGB')
     return im.resize((im.width // 2, im.height // 2), Image.NEAREST)
-im = cuadro(f'{RAIZ}/assets/pixel/pasarela.gif'); d = ImageDraw.Draw(im)
-NV.sol(d, 238, 13, 8)
-NV.guirnalda(d, 0, 128, 1, 8, 0, 8); NV.guirnalda(d, 128, 256, 1, 8, 2, 8)
-NV.arbolito(d, 218, 136, 26, 0)
-NV.gorro(d, 116, 95); NV.gorro(d, 142, 86, True)
-for k, (x, y_) in enumerate(((60, 100), (196, 92), (30, 126))): NV.mariposa(d, x, y_, k, [(255, 150, 200), (255, 220, 90), (150, 200, 255)][k])
-im.save(f'{OUT}/postal-pasarela.png')
 im = cuadro(f'{RAIZ}/assets/pixel/udec.gif'); d = ImageDraw.Draw(im); pu = im.load()
 # el pino grande de la U vestido de árbol de Navidad
 rnd = random.Random(8)
@@ -546,7 +539,7 @@ NV.arbolito(d, 116, 115, 16, 0, regalos=False)
 for k in range(7): d.point([(72 + k * 9, 116 - (k % 2) * 2), (74 + k * 9, 116 - (k % 2) * 2)], fill=(200, 168, 110))
 im.save(f'{OUT}/postal-arauco.png')
 
-# ---------------- postal mapa: de Arauco a Talca (se dibuja al doble para los nombres) ----------------
+# ---------------- postal mapa: de Talca (Eduardo) a Arauco (Dallana) (se dibuja al doble para los nombres) ----------------
 from PIL import ImageFont
 MW, MH = 400, 240
 im = Image.new('RGB', (MW, MH), (246, 236, 214)); d = ImageDraw.Draw(im)
@@ -571,7 +564,7 @@ f10 = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 12)
 TALCA, CONCE, ARAUCO = (262, 46), (140, 120), (122, 164)
 def punto(xy, col):
     x, y = xy; d.ellipse([x - 7, y - 7, x + 7, y + 7], fill=BL); d.ellipse([x - 5, y - 5, x + 5, y + 5], fill=col)
-# camino de corazón punteado de Arauco a Talca
+# camino de corazón punteado entre Talca y Arauco
 camino = []
 for i in range(41):
     t = i / 40
@@ -582,9 +575,9 @@ for i, (x, y) in enumerate(camino):
     if i % 2 == 0: d.ellipse([x - 2, y - 2, x + 2, y + 2], fill=(214, 52, 63))
 punto(TALCA, (214, 52, 63)); punto(ARAUCO, (61, 114, 196)); punto(CONCE, (150, 140, 130))
 d.text((TALCA[0] + 12, TALCA[1] - 10), 'Talca', font=f12, fill=(140, 30, 50))
-d.text((TALCA[0] + 12, TALCA[1] + 6), 'Dallana', font=f10, fill=(140, 30, 50))
-d.text((ARAUCO[0] + 12, ARAUCO[1] - 4), 'Arauco', font=f12, fill=(40, 70, 140))
-d.text((ARAUCO[0] + 12, ARAUCO[1] + 12), 'Eduardo', font=f10, fill=(40, 70, 140))
+d.text((TALCA[0] + 12, TALCA[1] + 6), 'Eduardo', font=f10, fill=(140, 30, 50))
+d.text((ARAUCO[0] + 8, ARAUCO[1] + 9), 'Arauco', font=f12, fill=(40, 70, 140))
+d.text((ARAUCO[0] + 8, ARAUCO[1] + 26), 'Dallana', font=f10, fill=(40, 70, 140))
 d.text((CONCE[0] + 12, CONCE[1] - 6), 'Concepción', font=f10, fill=(110, 96, 86))
 d.text((236, 186), 'río Biobío', font=f10, fill=(70, 120, 180))
 # corazón grande en la mitad del camino

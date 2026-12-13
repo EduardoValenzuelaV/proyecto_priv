@@ -88,25 +88,11 @@ def rebote_lluvia(f):
     return reb if sub != 1 else reb // 2 + (1 if reb == 0 else 0)
 
 ESCENAS = {
-    'estudio': dict(fuente='estudio', extra=lambda d, f, N, b: (
-        guirnalda(d, 0, 256, 2, 7, f), arbolito(d, 38, 127, 40, f),
-        ventana_noche(d, (19, 17, 54, 65), f, 1, b),
-        gorro(d, 99, 49), gorro(d, 140, 46, True))),
-    'laguna': dict(fuente='laguna', extra=lambda d, f, N, b: (
-        guirnalda(d, 68, 200, 40, 5, f, 8),
-        brillos_agua(d, b, f),
-        mariposas(d, f, ((40, 110, 14, 5, (255, 150, 200)), (210, 104, 16, 6, (255, 220, 90)), (176, 60, 12, 4, (150, 200, 255)))),
-        gorro(d, 117, 89), gorro(d, 133, 91, True))),
     'lluvia': dict(fuente='lluvia', alargar=False, extra=lambda d, f, N, b: (
         gorro(d, 88 + 13, 74 - rebote_lluvia(f % 24) + 3), gorro(d, 116 + 11, 77 - rebote_lluvia(f % 24) + 3))),
     'dormir': dict(fuente='dormir', extra=lambda d, f, N, b: (
         guirnalda(d, 0, 256, 2, 7, f), arbolito(d, 38, 127, 40, f),
         ventana_noche(d, (19, 17, 54, 65), f, 3, b))),
-    'cena': dict(fuente='cena', extra=lambda d, f, N, b: (
-        guirnalda(d, 0, 105, 14, 5, f), guirnalda(d, 150, 256, 14, 5, f),
-        arbolito(d, 236, 117, 44, f),
-        ventana_sol(d._image, b, ((12, 20, 48, 74), (59, 28, 95, 74)), f),
-        gorro(d, 94, 65), gorro(d, 163, 64, True))),
 }
 
 os.makedirs(OUT, exist_ok=True)

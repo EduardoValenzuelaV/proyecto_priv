@@ -22,8 +22,8 @@
   const parrafos = t => String(t || '').trim().split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('');
 
   const COLORES = ['#c8343f', '#2f6b4f', '#3d72c4', '#b8862f', '#8c3b6e', '#2f8c5a'];
-  const ICONO = { sticker: '⭐', juego: '🎮', postal: '✉️', escena: '🖼️', carta: '💌' };
-  const MANANA = { sticker: '¡un sticker nuevo! ⭐', juego: '¡un minijuego! 🎮', postal: '¡una postal! ✉️', escena: '¡un dibujo de ustedes! 🖼️', carta: '¡una carta de papá! 💌' };
+  const ICONO = { sticker: '⭐', juego: '🎮', postal: '✉️', escena: '🖼️', carta: '💌', vale: '🎟️', foto: '📷' };
+  const MANANA = { sticker: '¡un sticker nuevo! ⭐', juego: '¡un minijuego! 🎮', postal: '¡una postal! ✉️', escena: '¡un dibujo de ustedes! 🖼️', carta: '¡una carta de papá! 💌', vale: '¡un cupón para canjear! 🎟️', foto: '¡algo muy especial! 📷' };
   const TITULO_TALLER = { pinta: 'Alejandro está pintando…', envuelve: 'Alejandro está envolviendo algo…', hornea: 'Alejandro está horneando…', duerme: 'Alejandro se quedó dormido…', estrella: '¡Llegó la Nochebuena!' };
   const GLOBO = {
     pinta: '¡Hola, mamá! Hoy estoy pintando algo para ti… ¡no mires! 🎨',
@@ -233,7 +233,22 @@
     } else if (p.tipo === 'escena') {
       html = kicker(n, 'un dibujo de ustedes') + `<h2 id="tallerTitulo">${esc(p.titulo)}</h2>
         <div class="tl-marco"><img src="${esc(p.escena)}${p.escena.includes('?') ? '' : V}" alt="${esc(p.titulo)}" decoding="async"></div>
-        <p class="tl-texto">${esc(p.texto)}</p>${firma}<div class="tl-botones">${seguir}</div>`;
+        ${p.texto ? `<p class="tl-texto">${esc(p.texto)}</p>` : ''}${firma}<div class="tl-botones">${seguir}</div>`;
+    } else if (p.tipo === 'vale') {
+      const num = TALLER.slice(0, n).filter(x => x.tipo === 'vale').length;
+      html = kicker(n, 'un cupón') + `<h2 id="tallerTitulo">${esc(p.titulo)}</h2>
+        <div class="tl-cupon">
+          <div class="tl-cupon-talon" aria-hidden="true"><b>CUPÓN</b><span>N.º ${num}</span><em>🦀</em></div>
+          <div class="tl-cupon-cuerpo"><small>Vale por</small><strong>${esc(p.vale)}</strong><p>${esc(p.texto)}</p>
+            <i>Canjeable con Eduardo cuando tú quieras · Correo Alejandro</i></div>
+        </div>
+        <div class="tl-botones">${seguir}</div>`;
+    } else if (p.tipo === 'foto') {
+      html = kicker(n, 'una foto') + `<h2 id="tallerTitulo">${esc(p.titulo)}</h2>
+        <figure class="tl-foto"><img src="${esc(p.foto)}" alt="${esc(p.pie || p.titulo)}" decoding="async">
+          ${p.pie ? `<figcaption>${esc(p.pie)}</figcaption>` : ''}
+          <span class="tl-foto-cor" style="left:-6px;top:18%" aria-hidden="true">💛</span><span class="tl-foto-cor" style="right:-8px;top:46%" aria-hidden="true">💖</span></figure>
+        ${p.texto ? `<p class="tl-texto">${esc(p.texto)}</p>` : ''}${firma}<div class="tl-botones">${seguir}</div>`;
     } else {   // carta
       const st = p.sticker != null ? STICKERS_TALLER[p.sticker] : null;
       html = kicker(n, n === 24 ? 'Nochebuena' : 'una carta') + `<h2 id="tallerTitulo">${esc(p.titulo)}</h2>

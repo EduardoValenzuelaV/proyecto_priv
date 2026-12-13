@@ -6,7 +6,7 @@
 const NOVEDADES = {
   version: '2026-12-13b',
   mensajes: [
-    '¡Mamá! Mi taller de Navidad está arriba, en «El taller de Alejandro» 🎄 Cada día hay una puertita con una sorpresa y un adorno para tu árbol.',
+    '¡Mamá! Mi taller de Navidad está arriba, en «El taller de Alejandro» 🎄 Cada día hay una puertita con una sorpresa (¡hasta cupones para canjear con papá! 🎟️) y un adorno para tu árbol.',
     '☀️ Papá me recordó que en Chile la Navidad es en verano… ¡así que chao nieve! Las postales y los dibujos ahora tienen sol, mariposas y fuegos artificiales 🎆',
     '💚 Estrené dos disfraces: ¡gruñón verde y mi pobre angelito! A ver si me pillas con alguno…',
     '🎮 Los minijuegos ahora tienen 3 fases, con ají picante 🌶️, helados 🍦, gorritos que protegen y estrellas turbo ⭐ Si pierdes, el siguiente intento parte desde la fase a la que llegaste.',
