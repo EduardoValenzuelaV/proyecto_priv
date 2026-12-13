@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Taller 3D implementado en la rama `claude/admiring-mendel-s98ynb` (regalo que se abre en cada puertita nueva, árbol 3D dentro del taller de Alejandro que se arma con los adornos ganados, postal holográfica, imprenta de cupones con billetera, fuegos sobre el mar el 24). Falta que Eduardo vea las fotos/GIF y autorice subirlo a main. Antes: Navidad de verano, cupones 7/12/20, fotos 16 y 23, Talca = Eduardo y Arauco = Dallana, confeti en vez de nieve en diciembre.
+**Current focus**: Taller 3D publicado en main (9d83832). Ahora: propuestas para mejorar «Regálame una sonrisa» (sección 03 · Para hoy, `#random` → `pedir()` en `js/base.js`). Prototipos 3D sin publicar en `js/taller3d/proto-*.js` (excluidos en `.git/info/exclude`): A frasco de estrellitas que se vacía, B botella en la playa de Arauco, C máquina de cápsulas por tipo de sonrisa. Esperando que Eduardo elija.
 
 **In progress**:
 
