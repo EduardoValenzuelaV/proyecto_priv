@@ -1042,4 +1042,6 @@ function renderCartas() {
     b.onclick = () => abrirLibro(c, i, b);
     host.append(b);
   });
+  // rincón de la última repisa (el CSS lo muestra solo si queda un hueco): Alejandro durmiendo sobre unos libros
+  host.insertAdjacentHTML('beforeend', '<div class="estante-adorno" aria-hidden="true"><span class="ale-dormido"><span class="ale-hoja"></span></span></div>');
 }
