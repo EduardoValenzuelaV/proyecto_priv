@@ -246,7 +246,7 @@
     } else if (p.tipo === 'foto') {
       const fotos = p.fotos || [p.foto], varias = fotos.length > 1;
       html = kicker(n, varias ? 'unas fotos' : 'una foto') + `<h2 id="tallerTitulo">${esc(p.titulo)}</h2>
-        <figure class="tl-foto${varias ? ' varias' : ''}">
+        <figure class="tl-foto${varias ? ' varias' : ''}${p.ancha ? ' ancha' : ''}">
           <${varias ? 'button type="button" aria-label="Ver la otra foto"' : 'div'} class="tl-foto-marco">${fotos.map((f, k) =>
             `<img src="${esc(f)}" alt="${esc(p.pie || p.titulo)}" decoding="async"${k ? ' hidden' : ''}>`).join('')}</${varias ? 'button' : 'div'}>
           ${p.pie ? `<figcaption>${esc(p.pie)}</figcaption>` : ''}

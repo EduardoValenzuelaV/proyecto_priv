@@ -1,5 +1,5 @@
 """Piezas pixel para la Navidad chilena (en verano): gorritos, guirnaldas con luces, arbolito con regalos,
-sol, mariposas y destellos. Las usan propuesta/taller.py y propuesta/escenas_navidad.py.
+sol, mariposas y destellos. Las usa propuesta/taller.py.
 """
 import math, random
 

@@ -143,10 +143,11 @@ const CONTENIDO_LOCAL = {
        'postal'  → postal: assets/pixel/taller/postal-<postal>.png; lugar: el pie; sello: el matasellos
        'escena'  → escena: ruta del GIF (texto y firma son opcionales)
        'vale'    → cupón para canjear con Eduardo; vale: lo que dice después de «Cupón para…»; texto: la letra chica
-       'foto'    → foto: ruta de la foto, o fotos: [varias rutas] (se cambian al tocarla); pie: lo que va escrito abajo (estilo polaroid)
+       'foto'    → foto: ruta de la foto, o fotos: [varias rutas] (se cambian al tocarla); pie: lo que va escrito abajo (estilo polaroid);
+                   ancha: true si la foto es horizontal (4:3)
        'carta'   → texto largo (párrafos separados por una línea en blanco), y puede traer sticker
    - frase: lo que dice Alejandro · titulo y texto: el regalo · firma · adornoFrase: al recibir el adorno
-   Los dibujos salen de propuesta/taller.py, propuesta/escenas_navidad.py y propuesta/escena_udec.py.
+   Los dibujos salen de propuesta/taller.py, propuesta/recuerdo_patitos.py y propuesta/escena_udec.py.
    ============================================================ */
 /* Calendario en pausa: mientras sea true, ninguna puertita se abre y al tocarla sale este mensaje. */
 const ADVIENTO_EN_PAUSA = false;
@@ -228,10 +229,9 @@ const TALLER = [
     frase:'¡Llegó una postal de Talca! Papá sonrió cuando la vio… dice que él es tu Talca 💛',
     titulo:'Saludos desde Talca', texto:'Mi Arauco: solo te digo que siempre estoy pensando en ti, mi vida. Te extraño mucho 💛',
     firma:'Tu Talca', adornoFrase:'Un turrón, como los que nos gusta comer juntos 🍬'},
-  {actividad:'pinta', tipo:'escena', escena:'assets/pixel/taller/escena-lluvia.gif',
-    frase:'Pinté el día de su primer cumplemes… ¡y les puse gorritos! 🎅',
-    titulo:'Bajo la lluvia (con gorritos)', texto:'Nuestro primer cumplemes, corriendo de la mano bajo la lluvia. Volvería a mojarme mil veces si es contigo.',
-    firma:'Eduardo', adornoFrase:'Verde como los pinos de Navidad 🌲'},
+  {actividad:'envuelve', tipo:'foto', foto:'assets/fotos/pesebre.jpg', ancha:true, pie:'Amo que me acompañes en mis locuras',
+    frase:'¡Encontré esta foto en el taller! Salen con una ovejita del pesebre… ¡qué risa! 🐑',
+    titulo:'Mis locuras contigo', texto:'', firma:'Eduardo', adornoFrase:'Verde como los pinos de Navidad 🌲'},
   {actividad:'pinta', tipo:'carta', sticker:8,
     frase:'¡Hoy es su cumplemes! Pinté un corazón gigante y papá te escribió una carta 💌',
     titulo:'Feliz cumplemes, mi amor',
