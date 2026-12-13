@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Ronda 11 (en main): diseño navideño de todas las secciones. El taller de Alejandro es ahora una casita de madera de adviento (techo blanco con «Feliz Navidad», chimenea de ladrillo, 24 cajoncitos rojo/crema/gris con íconos nórdicos y perilla, desordenados: 5 por lado y 2 filas de 7) con el taller pixel iluminado al medio dentro de un diorama de pinos recortados. Mapa de cajones `CAJONES` en `js/taller.js` (fila, columna, cara, ícono). Arte SVG en `assets/navidad/` generado por `propuesta/navidad_svg.py`. Rondas 8–10 también en main.
+**Current focus**: Ronda 12 (en la rama, esperando que Eduardo apruebe las fotos para subir a main): la ventana de la casita de adviento ahora es el taller entero (sin casita adentro: `pared-arriba.png` continúa la pared pixel con letrero, lámparas, tulipanes y cuadrito); travesuras de Alejandro en la ventana (`travesuras()` en `js/taller.js`: gruñón verde que roba un regalo y se arrepiente; ladrones espantados con canicas y un tarro de pintura; cada 22 s o al tocar la ventana; nada con «reducir movimiento»); regalo 3D con la pared del taller de fondo; tulipanes morados SVG en `assets/tulipanes/` (separadores de sección, doodle de la portada, ramo sobre la postal, tulipán sobre la carta, florero en la estantería). Arte: `propuesta/taller_travesuras.py` y `propuesta/tulipanes_svg.py`. Ronda 11 (Navidad en todas las secciones) ya en main.
 
 **In progress**:
 

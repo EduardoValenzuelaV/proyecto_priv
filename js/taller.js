@@ -69,7 +69,7 @@
 
   /* ---------- escenas 3D (js/taller3d/): regalo, árbol, postal, cupón y fuegos ----------
      Se cargan solo al abrirlas. Sin WebGL o con «reducir movimiento» queda la versión de siempre. */
-  const V3D = '3';
+  const V3D = '4';
   const puede3D = movimiento && (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
   let escena3D = null, turno3D = 0;
   const parar3D = () => { turno3D++; if (escena3D) { try { escena3D.detener(); } catch {} escena3D = null; } };
@@ -122,6 +122,93 @@
   };
   const pendiente = () => { const d = Math.min(24, hoy()); for (let n = 1; n <= d; n++) if (!abiertas.has(String(n))) return n; return 0; };
 
+  /* ---------- la ventana de la casita: el taller entero, con travesuras de Alejandro ----------
+     Cada tanto (o al tocar la ventana) Alejandro hace una travesura: se disfraza de gruñón verde y se roba
+     un regalo (pero se arrepiente), o llegan dos ladrones y los espanta con canicas y un tarro de pintura. */
+  let ventana = null, ventanaAct = '', tv = null;
+  function ventanaTaller(act) {
+    if (!ventana) {
+      ventana = el('div', 'adv-ventana');
+      ventana.setAttribute('aria-hidden', 'true');
+      ventana.innerHTML = '<span class="adv-pared"></span><div class="adv-tallercito"></div>';
+      if (movimiento) travesuras(ventana);
+    }
+    if (act !== ventanaAct) {
+      ventanaAct = act;
+      const caja = ventana.querySelector('.adv-tallercito');
+      caja.querySelector('.tl-escena')?.remove();
+      caja.insertAdjacentHTML('afterbegin', escenaTaller(act));
+    }
+    return ventana;
+  }
+
+  function travesuras(v) {
+    const T = 'assets/pixel/disfraces/', caja = v.querySelector('.adv-tallercito');
+    const capa = el('div', 'tv');
+    capa.innerHTML = `<span class="tv-ale"><i class="ale-hoja"></i></span><span class="tv-ladron a"></span><span class="tv-ladron b"></span>
+      <span class="tv-cosa regalo"></span><span class="tv-cosa tarro"></span><span class="tv-cosa canica"></span><span class="tv-cosa canica"></span><span class="tv-cosa canica"></span>
+      <span class="tv-cosa estrellas"></span><span class="tv-cosa estrellas"></span><span class="tv-cosa corazon"></span><p class="tv-globo"></p>`;
+    caja.append(capa);
+    const q = s => capa.querySelector(s), [ale, la, lb, regalo, tarro, globo] = ['.tv-ale', '.a', '.b', '.regalo', '.tarro', '.tv-globo'].map(q);
+    const canicas = [...capa.querySelectorAll('.canica')], estrellas = [...capa.querySelectorAll('.estrellas')], corazon = q('.corazon');
+    const espera = ms => new Promise(r => setTimeout(r, ms));
+    // pone a un actor en x (% del ancho de la escena) e y (alto sobre el piso, también en % del ancho), en «s» segundos
+    const ir = (e, x, s = 0, y) => { e.style.transitionDuration = `${s}s, .35s, 1.2s`; e.style.setProperty('--x', x); if (y != null) e.style.setProperty('--y', y); };
+    const ver = (e, si = true) => e.classList.toggle('on', si);
+    const pose = (fila, vel = 1.1) => { ale.style.setProperty('--fila', fila); ale.style.setProperty('--vel', `${vel}s`); };
+    const ladron = (e, col) => { e.classList.toggle('camina', col === 'camina'); if (col !== 'camina') e.style.setProperty('--col', col); };
+    const decir = (txt, x = 50) => { globo.textContent = txt; globo.style.setProperty('--x', Math.max(30, Math.min(70, x))); ver(globo, !!txt); };
+
+    async function grunon() {
+      ale.style.setProperty('--hoja', `url(${T}grunon-verde.png?v=2)`);
+      pose(5, .9); ir(ale, -12); ir(regalo, 82, 0, 0); ver(regalo);
+      await espera(60); ver(ale); ir(ale, 30, 2.2); decir('Shhh… nadie me está viendo 🤫', 34);
+      await espera(2300); ir(ale, 72, 1.8); decir('');
+      await espera(1900); pose(9); ir(regalo, 72, .4, 17); decir('¡Este regalo es mío! 😈', 60);
+      await espera(1700); pose(5, .55); ir(ale, 28, 1.5); ir(regalo, 28, 1.5); decir('');
+      await espera(1600); pose(8); ir(corazon, 42, 0, 16); ver(corazon); corazon.classList.add('crece'); decir('…mejor se lo dejo a mamá 💚', 34);
+      await espera(2600); ver(corazon, false); corazon.classList.remove('crece'); pose(5, .9); ir(ale, 74, 1.8); ir(regalo, 74, 1.8); decir('');
+      await espera(1900); ir(regalo, 82, .4, 0); pose(2); decir('¡Feliz Navidad, mamá! 🎄', 60);
+      await espera(2300);
+    }
+
+    async function ladrones() {
+      ale.style.setProperty('--hoja', `url(${T}mi-pobre-angelito.png?v=2)`);
+      pose(6); ir(ale, 64); ir(la, -14); ir(lb, -32); ladron(la, 'camina'); ladron(lb, 'camina');
+      await espera(60); ver(ale); ver(la); ver(lb); ir(la, 24, 2.4); ir(lb, 8, 2.4);
+      await espera(1200); pose(0); decir('¡Ladrones en el taller! 😱', 64);
+      await espera(1300); ladron(la, 4); ladron(lb, 4); pose(9); decir('¡Nadie toca los regalos de mamá! 😤', 60);
+      await espera(1700); pose(1); decir('');
+      canicas.forEach((c, i) => { ir(c, 60, 0, 0); ver(c); });
+      await espera(60); canicas.forEach((c, i) => ir(c, 30 + i * 4, 1));
+      await espera(500); ladron(la, 'camina'); ir(la, 32, .6);
+      await espera(600); ladron(la, 6); ir(estrellas[0], 26, 0, 8); ver(estrellas[0]);
+      await espera(700); ladron(lb, 'camina'); ir(lb, 22, .9); ir(tarro, 24, 0, 74); ver(tarro);
+      await espera(900); ladron(lb, 4); ir(tarro, 24, .3, 27);
+      await espera(320); ladron(lb, 7); ir(tarro, 24, .5, 74); ir(estrellas[1], 22, 0, 24); ver(estrellas[1]); pose(2);
+      await espera(1300); [la, lb].forEach(e => ladron(e, 5)); estrellas.forEach(e => ver(e, false)); canicas.forEach(c => ver(c, false)); ver(tarro, false); decir('¡Fuera de aquí! 💪', 64);
+      await espera(500); ir(la, -20, 1.1); ir(lb, -26, 1.2);
+      await espera(1300); ver(la, false); ver(lb, false); decir('¡Taller a salvo, mamá! 🎄', 60);
+      await espera(2300);
+    }
+
+    const obras = [grunon, ladrones];
+    let turno = 0, corriendo = false, visible = false, reloj = 0;
+    async function jugar() {
+      if (corriendo || document.hidden) return;
+      corriendo = true; clearTimeout(reloj); v.classList.add('jugando');
+      try { await obras[turno++ % obras.length](); } catch {}
+      decir(''); capa.querySelectorAll('.on').forEach(e => ver(e, false));
+      await espera(400); v.classList.remove('jugando'); corriendo = false;
+      if (visible) reloj = setTimeout(jugar, 22000);
+    }
+    v.addEventListener('click', jugar);
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting; clearTimeout(reloj);
+      if (visible && !corriendo) reloj = setTimeout(jugar, 4000);
+    }, { threshold: .6 }).observe(v);
+  }
+
   // Casita de madera: 5 cajones por lado, 2 filas de 7 abajo y la ventana con el taller al medio (fila, columna, cara r/b/g, ícono).
   const CAJONES = [[1,1,'r','copo'],[5,7,'r','arbol'],[2,1,'b','copo'],[2,7,'b','flor'],[6,1,'g','corazon'],[3,7,'g','rama'],[4,1,'b','estrella'],[4,7,'b','flor'],[5,1,'r','regalo'],[1,7,'r','copo'],[7,4,'b','flor'],[6,2,'g','rama'],[7,7,'r','copo'],[6,4,'b','corazon'],[6,5,'r','copo'],[6,6,'g','flor'],[6,7,'b','rama'],[7,1,'r','arbol'],[7,2,'b','corona'],[7,3,'g','campana'],[3,1,'r','regalo'],[7,5,'g','esfera'],[7,6,'b','estrella'],[6,3,'r','estrella']];
 
@@ -145,7 +232,7 @@
       }
       arriba.append(b);
     }
-    grid.innerHTML = `<div class="adv-ventana" aria-hidden="true"><span class="adv-diorama"></span><div class="adv-tallercito"><span class="adv-techito"></span>${escenaTaller(act)}</div></div>`;
+    grid.replaceChildren(ventanaTaller(act));
     TALLER.slice(0, 24).forEach((p, i) => {
       const n = i + 1, b = el('button', 'adv-dia'), [fila, col, cara, ico] = CAJONES[i];
       b.type = 'button';

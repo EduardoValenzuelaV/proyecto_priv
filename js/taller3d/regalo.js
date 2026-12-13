@@ -13,10 +13,16 @@ const PAPELES = [
 
 // datos: { dia, alAbrir(), alEmpezar() } → devuelve { detener(), abrir() }
 export async function montar(host, { dia = 1, alAbrir, alEmpezar } = {}) {
-  const [hoja] = await Promise.all([cargarImagen('assets/pixel/disfraces/duende-ayudante.png?v=2'), fuentes()]);
-  const M = crearMotor(host, { fondo: degradado('#2a1530', '#0d0710', '#1a0d1c'), bloom: [0.55, 0.5, 0.92], exposicion: 1.05, ambiente: .45, fov: 34 });
+  const [hoja, tallerImg, paredImg] = await Promise.all([cargarImagen('assets/pixel/disfraces/duende-ayudante.png?v=2'),
+    cargarImagen('assets/pixel/taller/taller.gif?v=2'), cargarImagen('assets/pixel/taller/pared-arriba.png?v=1'), fuentes()]);
+  const M = crearMotor(host, { fondo: '#3a2416', bloom: [0.55, 0.5, 0.92], exposicion: 1.05, ambiente: .45, fov: 34 });
   const { scene, camera } = M;
-  scene.fog = new THREE.Fog('#140a17', 9, 20);
+  scene.fog = new THREE.Fog('#3a2416', 12, 30);
+  // de fondo, la pared del taller de Alejandro (el mismo dibujo pixel de la ventanita del calendario)
+  const paredTex = texturaCanvas(200, 181, g => { g.imageSmoothingEnabled = false; g.drawImage(paredImg, 0, 0); g.drawImage(tallerImg, 0, 0, 200, 93, 0, 88, 200, 93); });
+  paredTex.magFilter = THREE.NearestFilter; paredTex.minFilter = THREE.LinearFilter; paredTex.generateMipmaps = false;
+  const pared = new THREE.Mesh(new THREE.PlaneGeometry(14, 14 * 181 / 200), new THREE.MeshBasicMaterial({ map: paredTex, color: '#c9b6a6' }));
+  pared.position.set(0, 14 * 181 / 200 / 2, -5); scene.add(pared);
   const rnd = azar(9 + dia);
 
   const piso = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ map: madera(1024, 1024, [118, 68, 38]), roughness: .5 }));
@@ -28,7 +34,7 @@ export async function montar(host, { dia = 1, alAbrir, alEmpezar } = {}) {
   const contra = new THREE.DirectionalLight('#9db4ff', 1.6); contra.position.set(3, 3, -5); scene.add(contra);
   scene.add(new THREE.AmbientLight('#3a2440', .5));
   const luzAdentro = new THREE.PointLight('#ffc45c', 0, 4.5, 1.6); luzAdentro.position.set(0, 1.6, -.5); scene.add(luzAdentro);
-  const fondoLuces = bokeh(M, { n: 46, caja: [[-7, 7], [-.5, 6.5], [-14, -7]], brillo: .55 });
+  const fondoLuces = bokeh(M, { n: 18, caja: [[-5, 5], [2.5, 5.5], [-4.6, -3]], brillo: .3 });
 
   const P = PAPELES[dia % PAPELES.length];
   const raso = materialRaso(P.raso);
