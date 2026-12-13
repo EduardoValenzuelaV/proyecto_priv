@@ -65,7 +65,7 @@ export async function montar(host, { num = 1, vale = '', texto = '' } = {}) {
   const FIL = 60, geoCupon = new THREE.PlaneGeometry(CW, CL, 1, FIL);
   const cuponG = new THREE.Group(); scene.add(cuponG);
   // sin luces encima: se ve tal cual se dibujó (nítido y claro); se aclara al llegar al frente
-  const caraA = new THREE.Mesh(geoCupon, new THREE.MeshBasicMaterial({ map: texCupon, color: '#e8e2d8', alphaTest: .5, side: THREE.FrontSide }));
+  const caraA = new THREE.Mesh(geoCupon, new THREE.MeshBasicMaterial({ map: texCupon, color: '#ffffff', alphaTest: .5, side: THREE.FrontSide, toneMapped: false }));
   const texAlfa = texturaCanvas(700, 490, (g, W, H) => { g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.scale(W / 1050, H / 735); const w = 1050, h = 735; g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= w; x += 21) g.lineTo(x, h - (x / 21 % 2 ? 16 : 2)); g.lineTo(w, h); g.closePath(); g.fill(); });
   texAlfa.colorSpace = THREE.NoColorSpace;
   const caraB = new THREE.Mesh(geoCupon, new THREE.MeshStandardMaterial({ color: '#d9d0c2', roughness: .9, side: THREE.BackSide, alphaMap: texAlfa, alphaTest: .5 }));
@@ -123,7 +123,7 @@ export async function montar(host, { num = 1, vale = '', texto = '' } = {}) {
         if (g > 0) p.lerp(BOLSILLO, suave(g));
         cuponG.position.copy(p);
         cuponG.rotation.set(-.15 * Math.sin(v * Math.PI) - .2 * v - .55 * suave(g) + (v >= 1 ? Math.sin(t * 1.3) * .012 : 0), Math.PI * 2 * suave(tramo(t, T_VUELA[0], T_VUELA[1] + .1)) + (v >= 1 ? Math.sin(t * .9) * .015 : 0), Math.sin(v * Math.PI) * .12);
-        const brillo = (.9 + 1.25 * v) * (1 - .72 * g); caraA.material.color.setRGB(brillo, brillo * .985, brillo * .96); cuponG.scale.setScalar((1 - .85 * suave(g)) * (1 + .1 * v + .05 * Math.sin(v * Math.PI)));
+        const brillo = (.68 + .32 * v) * (1 - .72 * g); caraA.material.color.setRGB(brillo, brillo * .985, brillo * .96); cuponG.scale.setScalar((1 - .85 * suave(g)) * (1 + .1 * v + .05 * Math.sin(v * Math.PI)));
         M.bloomPass.threshold = .93 + 2 * v; cuponG.visible = g < .98;
       }
       // la billetera sube desde abajo cuando se va a guardar
