@@ -1,13 +1,9 @@
 # System patterns
 
-Document **architecture** and **recurring patterns** so Copilot stays aligned.
-
-- **High-level layout** (modules, services, boundaries):
-- **Data flow**:
-- **Patterns to follow** (naming, error handling, testing style):
-- **Patterns to avoid**:
-
-_Link to key files or packages when it saves repetition._
+- **Estructura**: una sola página (`Dallana.html`) con secciones en `main` y diálogos `<dialog>`; estilos en `Dallana.css`; lógica en `js/` (scripts clásicos, ámbito global compartido) y el taller 3D en `js/taller3d/` (módulos ES con three.js).
+- **Datos**: el contenido vive en `js/config.js` (cartas, libritos, frases, `TALLER`); lo que llega de Eduardo viene por ntfy; el progreso de Dallana queda en `localStorage` (respaldo por ntfy).
+- **Rendimiento**: animar solo `transform`/`translate`/`opacity` (nunca `background-position` ni colores en bucles); sprites con la regla común `hoja-12` (`::before` o `.ale-hoja`); arte pesado como `<img>` SVG (data URI) en vez de SVG en línea; `js/rendimiento.js` congela lo que no se ve (`.fuera-de-vista`).
+- **Evitar**: reglas o `@keyframes` repetidos con el mismo nombre (gana el último y el primero queda muerto); dejar clases o archivos de propuestas viejas en el repo.
 
 ## Estilos (v3)
 
@@ -23,8 +19,8 @@ _Link to key files or packages when it saves repetition._
 ## Pixel art
 
 - Todo el pixel art se genera con Python + PIL en `propuesta/` (sprites como formas o grillas, contorno con `contorno()`, escalado NEAREST). No editar los PNG a mano.
-- Alejandro: `propuesta/alejandro2.py` → `assets/pixel/alejandro.png` (6 filas: salta, aplaude, baila, duerme, bosteza, camina; celdas 72×86). Disfraces: `propuesta/disfraces2.py --hojas assets/pixel/disfraces`.
-- En CSS el sprite se escala ×1,75 (escritorio) o ×1 (teléfono, 72×86) con `steps(12)` e `image-rendering:pixelated`.
+- Alejandro: `propuesta/alejandro2.py` → `assets/pixel/alejandro.png` (11 filas, celdas 72×86; ver mapa de estados abajo). Disfraces: `propuesta/disfraces2.py --hojas assets/pixel/disfraces`.
+- En CSS la hoja va en `--hoja` y la fila en `--fila`; se anima con `hoja-12` (`steps(12)`, `translate`) e `image-rendering:pixelated`.
 
 ## Alejandro (js/alejandro.js)
 

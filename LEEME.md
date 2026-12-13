@@ -8,7 +8,7 @@ Página estática publicada con GitHub Pages:
 
 - `Dallana.html`, `Dallana.css` y `sw.js` (modo sin conexión).
 - `js/`: la lógica, separada por partes y cargada en orden desde `Dallana.html`
-  (ver `js/LEEME.md`). Todas comparten el mismo ámbito global, así que el orden importa.
+  (orden y detalles en `memory-bank/techContext.md`). Todas comparten el mismo ámbito global, así que el orden importa.
 - `assets/`: fotos, música, sprites de Alejandro, stickers y GIF de recuerdos.
 - `rincon-servidor/`: servidor opcional en Cloudflare (respaldo con PIN, cartas que no se pierden,
   estadísticas guardadas). Ver `rincon-servidor/GUIA.md`. Mientras `URL_RINCON` esté vacío la

@@ -42,7 +42,6 @@ function renderizador() {
 }
 // deja listo el renderizador (contexto WebGL + luz ambiente) en un momento libre, antes de que ella toque nada
 export function precalentar() { try { renderizador(); } catch {} }
-export const hay3D = () => { try { const c = document.createElement('canvas'); return !!(window.WebGL2RenderingContext && c.getContext('webgl2')); } catch { return false; } };
 
 function liberar(scene) {
   const vistos = new Set();

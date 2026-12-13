@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Ronda 8 (en la rama): Eduardo pidió que todo el sitio vaya más fluido. Hecho: DOM 5.400→1.300 (portadas y nubes como imagen), sprites animados por GPU (`hoja-12`), menos partículas navideñas en el teléfono, `js/rendimiento.js` congela lo que no se ve. Rondas 8, 8b (brillos y sobre) y 9 (estantería de madera de los libritos) en main. Rondas 6 y 7 (taller 3D) ya en main.
+**Current focus**: Ronda 10 (en la rama): limpieza de código muerto hecha; siguiente paso, propuestas de mejora de diseño para cada sección (como fotos, Eduardo aprueba antes de implementar). Rondas 8, 8b (fluidez) y 9 (estantería de madera de los libritos) en main. Rondas 6 y 7 (taller 3D) ya en main.
 
 **In progress**:
 

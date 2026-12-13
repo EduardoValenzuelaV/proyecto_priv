@@ -2,7 +2,7 @@
 
 **Stack**
 
-- Sitio estático: `Dallana.html`, `Dallana.css`, `sw.js` (service worker red primero), `manifest.json` y la lógica en `js/` (scripts clásicos con `defer`, mismo ámbito global, se cargan en este orden): config (datos, FECHA_INICIO, URL_RINCON, NTFY_*, USO_CATEGORIAS) → base → libritos → secciones → uso → avisos → alejandro → animaciones → juego → respaldo → menu → inicio. Ojo: código que corre al cargar no puede llamar funciones de un archivo posterior (por eso `marcarRespaldo` está en base y `registrarUso` en uso, antes de avisos).
+- Sitio estático: `Dallana.html`, `Dallana.css`, `sw.js` (service worker red primero), `manifest.json` y la lógica en `js/` (scripts clásicos con `defer`, mismo ámbito global, se cargan en este orden): config (datos, FECHA_INICIO, URL_RINCON, NTFY_*, USO_CATEGORIAS) → base → libritos → secciones → uso → avisos → alejandro → animaciones → tarjetitas → juego → respaldo → navidad → rendimiento → taller-juegos → taller → menu → inicio. Ojo: código que corre al cargar no puede llamar funciones de un archivo posterior (por eso `marcarRespaldo` está en base y `registrarUso` en uso, antes de avisos).
 - Versiones: todos los `js/*.js` llevan el mismo `?v=`; `Dallana.html` guarda además un comentario `<!-- Dallana.js?v=X -->` para que las páginas viejas detecten la actualización. Script para subir versiones: el de la sesión (`versiones.py <js> <css> <cache>`), o a mano en Dallana.html + sw.js.
 - `estadisticas.html`: panel privado (noindex) para Eduardo; lee `#respaldo=CÓDIGO` (el enlace del resumen diario por ntfy) no muestra nada sin ese enlace (nunca con PIN: el PIN lo sabe Dallana); usa `js/config.js`.
 - Publicado en GitHub Pages: https://eduardovalenzuelav.github.io/proyecto_priv/Dallana.html
@@ -19,11 +19,13 @@
 
 **Build & test**
 
+- Sesiones en la nube: Playwright (celular 390×844, `Dallana.html?de=prueba`, ntfy bloqueado con `ctx.route`). Para comprobar que una limpieza de CSS no cambia nada: comparar estilos computados de todos los elementos contra `origin/main` (azar fijo, movimiento reducido).
+
 - Sin build. Pruebas: Edge headless (`msedge --headless --dump-dom/--screenshot`) con un script de prueba inyectado; `fetch` simulado para no enviar avisos reales. Edge headless no baja de ~496 px de ancho y las capturas ignoran el scroll.
 
 **Constraints**
 
-- En este equipo no hay Node. ffmpeg está instalado con winget (`Gyan.FFmpeg`, en `%LOCALAPPDATA%\Microsoft\WinGet\Packages`). Servidor local de prueba: `.claude/launch.json` (`python -m http.server 8765`, sin soporte de Range).
+- En el PC de Eduardo no hay Node (las sesiones en la nube de Claude sí tienen Node + Playwright con Chromium: ahí se miden rendimiento y se sacan las capturas). ffmpeg está instalado con winget (`Gyan.FFmpeg`, en `%LOCALAPPDATA%\Microsoft\WinGet\Packages`). Servidor local de prueba: `.claude/launch.json` (`python -m http.server 8765`, sin soporte de Range).
 - Cada cambio de CSS/JS sube versiones en `Dallana.html` y `sw.js`.
 - `sw.js`: no precachear `./` (GitHub Pages responde 404 en la carpeta, no hay index.html); la instalación usa `Promise.allSettled` para que un archivo que falle no la tumbe.
 - **Pruebas en la página:** visitarla siempre con el enlace de prueba `Dallana.html?de=prueba` (los avisos de ntfy dicen «Prueba», no «Dallana»). Las pruebas locales (localhost) no envían avisos.

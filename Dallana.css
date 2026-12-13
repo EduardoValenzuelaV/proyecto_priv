@@ -660,14 +660,6 @@ main>header.cover{background:radial-gradient(circle,rgba(209,52,63,.08) 0 1px,tr
 /* ============ 04 · ÁBREME CUANDO… ============ */
 .letter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
 @media (min-width:900px){.letter-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 16px}}
-/* Cada carta es un sobre de papel: solapa, carta que asoma, sello de lacre
-   y el momento escrito a mano. Los tonos se alternan para que el mazo se vea vivo. */
-
-/* Frente del sobre (bolsillo): tapa la carta hasta que se abre */
-
-/* Carta escondida dentro del sobre: asoma al abrir la solapa */
-
-/* Cordel de yute amarrado al sobre, ramito de flores bajo el lacre */
 
 /* ============ 05 · MI GEÓLOGA FAVORITA ============ */
 .photo-section{background:var(--corazones),linear-gradient(165deg,var(--tarjeta) 0%,var(--tinte) 100%)}
@@ -948,12 +940,6 @@ dialog#letterDialog[open]{animation:letter-dialog-in .6s cubic-bezier(.18,.8,.25
 @keyframes letter-dialog-in{from{opacity:0;transform:translateY(30px) scale(.96)}}
 @keyframes letter-unfold{from{opacity:0;clip-path:inset(0 0 85% 0)}60%{clip-path:inset(0)}to{opacity:1;clip-path:inset(0)}}
 
-/* Ábreme cuando: sobre animado */
-
-/* El título ya va escrito en la carta: el del diálogo queda solo para lectores de pantalla */
-
-.envelope-seal{position:absolute;z-index:4;top:88px;left:calc(50% - 20px);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--vino);color:#fff;font-size:18px;box-shadow:0 3px 8px rgba(60,45,40,.3)}
-
 /* Garabatos dibujados a mano alrededor del texto */
 
 .nota-sticker{position:absolute;z-index:2;top:-4px;right:-2px;width:84px;height:auto;transform:rotate(9deg);filter:drop-shadow(0 4px 6px rgba(60,45,40,.25));pointer-events:none}
@@ -969,27 +955,8 @@ dialog#letterDialog[open]{animation:letter-dialog-in .6s cubic-bezier(.18,.8,.25
 .resalte--v{--marcador:rgba(150,215,130,.45)}
 .resalte--m{--marcador:rgba(250,215,90,.55)}
 @media (max-width:599px){
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
   .nota-sticker{top:6px;right:42px;width:50px}
-  
-  
-  
 }
-
-/* Viñetas (sobres): marco cosido y ramitas de flores en las esquinas */
-/* Marco cosido solo en el frente del sobre, sin cruzar la solapa */
-
-@keyframes open-when-flap{to{transform:rotateX(180deg)}}
-@media (max-width:599px){.envelope-seal{top:72px}}
 
 /* Favoritos */
 .favorites-list{display:flex;flex-direction:column;gap:10px}
@@ -1000,10 +967,7 @@ dialog#letterDialog[open]{animation:letter-dialog-in .6s cubic-bezier(.18,.8,.25
 .favorite-empty{padding:24px 8px;text-align:center}
 
 /* Panel privado */
-.field{display:block;margin:12px 0;color:var(--tinta-suave);font-size:14px}
-.field input,.field textarea,.field select{display:block;width:100%;min-height:44px;margin-top:6px;padding:10px 12px;border:1px solid var(--linea);border-radius:10px;background:#fff;color:var(--tinta)}
-.field textarea{min-height:90px;resize:vertical}
-.preview-box{padding:12px;border-radius:10px;background:#fff;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+
 .hidden{display:none!important}
 
 /* ============ CORAZONES Y CELEBRACIÓN ============ */
@@ -1182,13 +1146,6 @@ dialog#letterDialog[open]{animation:letter-dialog-in .6s cubic-bezier(.18,.8,.25
 @keyframes revelar{0%{filter:brightness(2.6) saturate(0) contrast(.6) blur(3px)}35%{filter:brightness(1.8) saturate(.2) contrast(.8) blur(1.5px)}100%{filter:none}}
 @keyframes brillo-foto{to{transform:translateX(120%)}}
 
-/* 5. Sello de cera que se rompe al abrir una carta «Ábreme cuando» */
-
-.sello-trozo{position:absolute;z-index:6;width:var(--w,14px);height:var(--h,12px);background:var(--vino);box-shadow:inset -2px -2px 0 rgba(0,0,0,.18);pointer-events:none;animation:sello-cae .9s cubic-bezier(.3,.1,.6,1) forwards}
-@keyframes sello-cae{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot))}}
-.sello-destello{position:absolute;z-index:5;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,200,.95),rgba(255,240,200,0) 70%);pointer-events:none;animation:sello-destello .45s ease-out forwards}
-@keyframes sello-destello{from{opacity:1;transform:scale(.4)}to{opacity:0;transform:scale(1.8)}}
-
 /* 6. La carta de papá se escribe sola, con plumita */
 .carta-papa-texto .pluma{display:inline-block;width:18px;height:18px;margin-left:2px;vertical-align:-2px;animation:pluma-escribe .35s ease-in-out infinite alternate}
 .carta-papa-texto .pluma svg{width:100%;height:100%}
@@ -1208,12 +1165,12 @@ dialog#letterDialog[open]{animation:letter-dialog-in .6s cubic-bezier(.18,.8,.25
 .estrella::before,.estrella::after{content:"";position:absolute;background:inherit}
 .estrella::before{left:calc(var(--t,4px) * -1);top:0;width:calc(var(--t,4px) * 3);height:var(--t,4px);opacity:.45}
 .estrella::after{top:calc(var(--t,4px) * -1);left:0;height:calc(var(--t,4px) * 3);width:var(--t,4px);opacity:.45}
-@keyframes titila{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+
 .fugaz{position:absolute;width:90px;height:2px;background:linear-gradient(90deg,rgba(242,193,78,0),#f2c14e);transform:rotate(-24deg);animation:fugaz 1.3s ease-out forwards}
 @keyframes fugaz{0%{opacity:0;translate:0 0}15%{opacity:1}100%{opacity:0;translate:-260px 115px}}
 .nube{position:absolute;left:-240px;top:var(--y,10%);width:var(--w,120px);height:calc(var(--w,120px) * var(--h,.36));image-rendering:pixelated;opacity:.85;animation:nube-pasa var(--d,110s) linear var(--r,0s) infinite}
 .nube svg,.nube img{display:block;width:100%;height:100%}
-@keyframes nube-pasa{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 480px))}}
+
 .nube--lejos{opacity:.5}
 .nube--medio{opacity:.72}
 .nube--cerca{opacity:.9;filter:drop-shadow(0 6px 0 rgba(160,180,220,.18))}
@@ -1263,7 +1220,7 @@ main>.pegada>.cinta-album{animation:cinta-pega .45s .35s ease-out forwards}
 @media (prefers-reduced-motion:reduce){
   .alejandro-sprite.sale-sobre,.nota-musica,.ph-chispa,.corazon-gigante,.pixel-marco.revelando .pixel-img,.pixel-marco.revelando::after,
   .dragon{display:none}
-  .sello-trozo,.sello-destello,.carta-papa-texto .pluma,.estrella,.fugaz,.nube,main>.pegada,main>.pegada>.cinta-album,.toque-corazon{animation:none!important}
+  .carta-papa-texto .pluma,.estrella,.fugaz,.nube,main>.pegada,main>.pegada>.cinta-album,.toque-corazon{animation:none!important}
   main>section.por-pegar,main>header.por-pegar{opacity:1;transform:none}
   .photo-card{rotate:0deg}
 }
@@ -1382,8 +1339,6 @@ dialog.clave-dialog{width:min(380px,calc(100% - 24px));text-align:center}
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.08),inset -2px 0 0 rgba(255,255,255,.2),0 14px 22px -12px rgba(80,35,25,.6),0 2px 4px rgba(80,35,25,.2)}
 /* lomo con nervios */
 .ml-lomo{position:absolute;left:3px;top:0;bottom:0;width:9%;background:linear-gradient(180deg,rgba(0,0,0,0) 14%,rgba(255,255,255,.28) 14% 15.5%,rgba(0,0,0,0) 15.5% 84.5%,rgba(255,255,255,.28) 84.5% 86%,rgba(0,0,0,0) 86%)}
-/* filete dorado estampado */
-
 /* cartela ovalada con el título */
 .ml-etiqueta{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;padding:14px 10px 13px;
   border-radius:46%/34%;background:radial-gradient(ellipse at 50% 30%,#fffdf6,#fbf1e2);text-align:center;
@@ -1440,8 +1395,7 @@ dialog.libro-dialog::backdrop{background:radial-gradient(circle at 50% 40%,rgba(
 .libro-hoja.llega{z-index:3;animation:hoja-llega .64s cubic-bezier(.45,.05,.55,.95) both}
 .lh-sombra{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(0,0,0,0) 30%,rgba(70,35,20,.25))}
 .se-va .lh-sombra,.llega .lh-sombra{animation:hoja-sombra .64s ease forwards}
-@keyframes hoja-se-va{0%{transform:rotateY(0)}85%{opacity:1}100%{transform:rotateY(-108deg);opacity:0}}
-@keyframes hoja-llega{0%{transform:rotateY(-108deg);opacity:0}15%{opacity:1}100%{transform:rotateY(0)}}
+
 @keyframes hoja-sombra{0%,100%{opacity:0}50%{opacity:1}}
 @keyframes libro-llega{from{opacity:0;transform:translateY(22px) scale(.92)}to{opacity:1;transform:none}}
 
@@ -1567,7 +1521,7 @@ dialog.libro-dialog::backdrop{background:radial-gradient(circle at 50% 40%,rgba(
 .lh-dentro{padding-top:56px}
 @media (max-width:599px){
   .libro-hoja::after,.libro-hoja.par::after{width:70px;height:70px}
-  
+
   .lh-dentro{padding-top:48px}
 }
 
@@ -1830,11 +1784,10 @@ dialog.libro-dialog::backdrop{background:radial-gradient(circle at 50% 40%,rgba(
 
 /* ---------- el número 7 haciendo el «Siuuu» ---------- */
 
-@keyframes siu-salto{0%{transform:translateY(0) scaleY(.92)}12%{transform:translateY(0) scaleY(1)}35%{transform:translateY(-46px) scaleX(-1)}52%{transform:translateY(-30px) scaleX(1)}62%{transform:translateY(0) scaleY(.9)}70%,100%{transform:translateY(0) scaleY(1)}}
 .lh-siu-ale{width:72px;height:86px;background-size:864px 946px;background-position:0 -172px;animation:siu-baila-chico .9s steps(12) infinite,siu-salta .9s ease-in-out infinite}
-@keyframes siu-baila-chico{from{background-position-x:0}to{background-position-x:-864px}}
+
 @media (max-width:599px){.lh-siu-ale{width:60px;height:72px;background-size:720px 788px;background-position:0 -143px}
-  @keyframes siu-baila-chico{from{background-position-x:0}to{background-position-x:-720px}}}
+  }
 @media (prefers-reduced-motion:reduce){.lh-dragon,.libro-hoja .lh-dentro::after{animation:none}}
 /* hojas que se deslizan: el dragón de abajo se esconde y el texto se desvanece al llegar a las esquinas */
 .libro-hoja.con-scroll .lh-dragon--b{display:none}
@@ -2053,7 +2006,6 @@ body.navidad .cover-navidad b{font:700 20px/1 var(--firma);color:#ffe3a3}
 body.navidad .nav-nieve-postal{position:absolute;z-index:3;top:-9px;left:-6px;right:-6px;height:22px;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22' preserveAspectRatio='none'%3E%3Cpath d='M0 12 Q10 0 24 8 T52 6 T84 9 T114 5 T146 9 T176 5 T200 10 V22 H0Z' fill='%23fff'/%3E%3Cpath d='M30 16 q3 6 6 0 M120 16 q3 7 6 0 M170 15 q2 5 5 0' fill='%23fff'/%3E%3C/svg%3E") top/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(80,100,140,.25))}
 
-
 /* Calendario de adviento (sección nueva) */
 #adviento{--tinte:var(--pino-claro);text-align:center}
 #adviento h2{margin:4px 0 2px;font:600 clamp(28px,7vw,40px)/1.1 var(--serif);color:var(--tinta)}
@@ -2076,8 +2028,6 @@ body.navidad .nav-nieve-postal{position:absolute;z-index:3;top:-9px;left:-6px;ri
 
 /* La carta (08): lazo dorado y nieve cremita */
 body.navidad .letter-feature{--corazones-crema:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg stroke='%23fff3d4' stroke-opacity='.16' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M28 18v20M18 28h20M21 21l14 14M35 21L21 35'/%3E%3C/g%3E%3C/svg%3E")}
-
-
 
 .adv-dia:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
 .adv-dia.cerrada{filter:saturate(.85)}
