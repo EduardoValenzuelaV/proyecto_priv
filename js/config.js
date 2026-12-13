@@ -142,8 +142,8 @@ const CONTENIDO_LOCAL = {
        'juego'   → juego: 'cerezas' | 'regalos' | 'trineo' | 'memorice' | 'arbol' (todos con 3 fases); al ganarlo se lleva el sticker
        'postal'  → postal: assets/pixel/taller/postal-<postal>.png; lugar: el pie; sello: el matasellos
        'escena'  → escena: ruta del GIF (texto y firma son opcionales)
-       'vale'    → cupón para canjear con Eduardo; vale: lo que dice después de «Vale por…»; texto: la letra chica
-       'foto'    → foto: ruta de la foto; pie: lo que va escrito abajo de la foto (estilo polaroid)
+       'vale'    → cupón para canjear con Eduardo; vale: lo que dice después de «Cupón para…»; texto: la letra chica
+       'foto'    → foto: ruta de la foto, o fotos: [varias rutas] (se cambian al tocarla); pie: lo que va escrito abajo (estilo polaroid)
        'carta'   → texto largo (párrafos separados por una línea en blanco), y puede traer sticker
    - frase: lo que dice Alejandro · titulo y texto: el regalo · firma · adornoFrase: al recibir el adorno
    Los dibujos salen de propuesta/taller.py, propuesta/escenas_navidad.py y propuesta/escena_udec.py.
@@ -192,7 +192,7 @@ const TALLER = [
     frase:'Tengo un montón de regalos que envolver y me enredo con la cinta… ¿me echas una mano? 🎀',
     titulo:'Envuelve los regalos', texto:'Toca el regalo envuelto igualito al pedido de Alejandro: mismo papel, mismo diseño y misma cinta. Son 3 fases… ¡y en la última los regalos pasan por la cinta del taller!',
     adornoFrase:'Para que tu árbol también ande con gorrito 🎅'},
-  {actividad:'hornea', tipo:'vale', vale:'un helado juntos 🍦',
+  {actividad:'hornea', tipo:'vale', vale:'ir por un helado 🍦',
     frase:'¡Papá me dejó imprimir cupones en el taller! Te hice el primero… ¡no lo pierdas! 🎟️',
     titulo:'¡Tu primer cupón!', texto:'Una tarde de verano, dos helados (el tuyo con todos los toppings que quieras) y nosotros de la mano. Invita papá.',
     adornoFrase:'Para que suene cada vez que te extraño 🔔'},
@@ -212,9 +212,9 @@ const TALLER = [
     frase:'Llegó otra postal… ¡es la U en pleno verano, con arbolito y todo! ☀️',
     titulo:'Saludos desde la U', texto:'Mi amor: la U en diciembre, con sol, pasto verde, lucecitas y el Campanil mirándonos. Una Navidad de manga corta, caminando contigo de la mano, es mi panorama favorito.',
     firma:'Con amor, Eduardo', adornoFrase:'Para que te dejen dulces en Navidad 🧦'},
-  {actividad:'duerme', tipo:'vale', vale:'un abrazo de 10 minutos 🤗',
-    frase:'Ups, me dormí… pero antes alcancé a imprimir otro cupón para ti 🎟️',
-    titulo:'¡Otro cupón!', texto:'Un abrazo apretado, sin apuro y sin soltarte. Para cuando lo necesites o cuando se te antoje.',
+  {actividad:'hornea', tipo:'vale', vale:'que Eduardo te cocine algo rico 🍝',
+    frase:'De tanto hornear me dio hambre… ¡y se me ocurrió este cupón para ti! Papá se pone el delantal 🎟️',
+    titulo:'¡Otro cupón!', texto:'Tú eliges el menú: tu comida favorita, algo dulce o una once rica. Papá cocina con todo su amor (y después lava la loza).',
     adornoFrase:'Azul como el cielo de verano 💙'},
   {actividad:'pinta', tipo:'sticker', sticker:6,
     frase:'¡Hoy me disfracé de gruñón verde! Pero tranquila, mamá: no vengo a robarme la Navidad… solo tus abrazos 💚',
@@ -251,10 +251,9 @@ Te amo mucho.`,
     frase:'Llegó una postal de Arauco… ¡huele a mar! Papá dice que tú eres su Arauco 💙',
     titulo:'Saludos desde Arauco', texto:'Mi amor: una postal de tu mar, con un montón de ganas de verte. Este Talca siempre está extrañando a su Arauco.',
     firma:'Tu Talca', adornoFrase:'Un dragoncito rosa, para que haga pareja con el azul 🐉'},
-  {actividad:'duerme', tipo:'escena', escena:'assets/pixel/taller/escena-dormir.gif',
-    frase:'Shhh… me dormí junto al arbolito, igual que ustedes en este dibujo 😴',
-    titulo:'Dormiditos junto al árbol', texto:'Dormir abrazados con el arbolito encendido. Si pudiera elegir dónde pasar la Navidad, sería ahí: contigo.',
-    firma:'Eduardo', adornoFrase:'Un regalito chiquito, de los muchos que te mereces 🎁'},
+  {actividad:'envuelve', tipo:'vale', vale:'una cita navideña 🎄',
+    frase:'¡Ya casi es Navidad! Envolví el último cupón con mi mejor cinta… ábrelo 🎟️',
+    titulo:'¡Un cupón navideño!', texto:'Una cita con espíritu navideño: lucecitas, algo rico para comer, quizás un regalito… y nosotros de la mano. Tú eliges el día.', adornoFrase:'Un regalito chiquito, de los muchos que te mereces 🎁'},
   {actividad:'hornea', tipo:'postal', postal:'mapa', lugar:'De Talca a Arauco 🗺️', sello:'CON AMOR',
     frase:'Hoy hice un mapa… ¡es el camino de Talca a Arauco! Papá dice que se lo sabe de memoria 🗺️',
     titulo:'Tú eres mi Arauco y yo soy tu Talca', texto:'No importa cuántos kilómetros haya en el mapa: el camino de Talca a Arauco siempre termina en ti.',
@@ -263,8 +262,8 @@ Te amo mucho.`,
     frase:'¡Se me desarmó el arbolito del taller! ¿Me ayudas a armarlo de nuevo? 🎄',
     titulo:'Arma el árbol', texto:'Toca dos piezas para cambiarlas de lugar. Primero 4 piezas, después 9… y al final, ¡una sorpresa!',
     adornoFrase:'Una piña del bosque, de los pinos de la U 🌲'},
-  {actividad:'envuelve', tipo:'foto', foto:'assets/fotos/Dallana1.jpg', pie:'Esta es la chica más hermosa de este mundo',
-    frase:'Papá me pidió que envolviera su foto favorita de todo el mundo… ¿adivinas quién sale? 📷',
+  {actividad:'envuelve', tipo:'foto', fotos:['assets/fotos/Dallana1.jpg', 'assets/fotos/migeo.jpg'], pie:'Esta es la chica más hermosa de este mundo',
+    frase:'Papá me pidió que envolviera sus fotos favoritas de todo el mundo… ¿adivinas quién sale? 📷',
     titulo:'Mi regalo del cielo', texto:'¡Tremendo regalo del cielo! 💛', firma:'Eduardo',
     adornoFrase:'La última esfera, dorada como esta Navidad ✨'},
   {actividad:'estrella', tipo:'carta', sticker:11,

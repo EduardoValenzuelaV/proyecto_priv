@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Taller de Alejandro en versión **Navidad de verano** (en Chile la Navidad es en verano): postales, dibujos y textos sin nieve, disfraces nuevos «gruñón verde» y «mi pobre angelito», y minijuegos con 3 fases. Segunda ronda: puertitas 7 y 12 son cupones (`tipo:'vale'`), la 8 es el recuerdo pixel de los patitos de la UdeC y la 23 es una foto de Dallana (`tipo:'foto'`); Talca = Eduardo, Arauco = Dallana en el taller. En la rama `claude/admiring-mendel-s98ynb`; falta que Eduardo vea las fotos y autorice unirlo a main. Pendiente de decidir: la nieve que cae en toda la página en diciembre (`js/navidad.js`) sigue igual. A futuro: cofre del día, cartas programadas, más recuerdos pixel, cumplemes automático.
+**Current focus**: Taller de Alejandro en versión **Navidad de verano** (en Chile la Navidad es en verano): postales, dibujos y textos sin nieve, disfraces nuevos «gruñón verde» y «mi pobre angelito», y minijuegos con 3 fases. Segunda ronda: puertitas 7, 12 y 20 son cupones (`tipo:'vale'`), la 8 es el recuerdo pixel de los patitos de la UdeC y la 23 son fotos de Dallana (`tipo:'foto'`, `fotos:[…]`); Eduardo va a mandar una foto nueva; Talca = Eduardo, Arauco = Dallana en el taller. En la rama `claude/admiring-mendel-s98ynb`; falta que Eduardo vea las fotos y autorice unirlo a main. Pendiente de decidir: la nieve que cae en toda la página en diciembre (`js/navidad.js`) sigue igual. A futuro: cofre del día, cartas programadas, más recuerdos pixel, cumplemes automático.
 
 **In progress**:
 

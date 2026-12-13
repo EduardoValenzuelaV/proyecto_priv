@@ -2191,7 +2191,16 @@ dialog.tl-dlg::backdrop{background:rgba(30,20,40,.6)}
 .tl-foto-cor{position:absolute;font-size:26px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15));animation:tl-cor 2.4s ease-in-out infinite}
 .tl-foto-cor+.tl-foto-cor{animation-delay:-1.2s}
 @keyframes tl-cor{50%{translate:0 -6px;scale:1.1}}
-@media (prefers-reduced-motion:reduce){.tl-foto-cor{animation:none}}
+.tl-foto.varias{box-shadow:0 0 0 1px rgba(0,0,0,.05),-9px 9px 0 -1px #fff,-9px 9px 0 0 rgba(0,0,0,.08),0 16px 30px -14px rgba(60,30,20,.6)}
+.tl-foto-marco{display:block;width:100%;padding:0;border:0;background:none;font:inherit;cursor:pointer}
+.tl-foto img[hidden]{display:none}
+button.tl-foto-marco img{animation:tl-foto-ver .45s ease}
+@keyframes tl-foto-ver{from{opacity:0;scale:.97}}
+.tl-foto-pista{margin:0 0 10px;color:var(--tinta-suave);font:600 12px/1.4 var(--sans);text-align:center}
+.tl-foto-puntos{display:inline-flex;gap:5px;margin-left:6px;vertical-align:middle}
+.tl-foto-puntos i{width:7px;height:7px;border-radius:50%;background:rgba(0,0,0,.18);transition:background .2s}
+.tl-foto-puntos i.on{background:#d6343f}
+@media (prefers-reduced-motion:reduce){.tl-foto-cor,button.tl-foto-marco img{animation:none}}
 .tl-vale{position:relative;margin:4px auto 12px;padding:16px 18px 12px;border:2px dashed var(--oro);border-radius:14px;background:linear-gradient(160deg,#fff8e6,#fdeee0)}
 .tl-vale-titulo{display:block;margin-bottom:6px;color:var(--pino);font:italic 600 24px/1.1 var(--serif)}
 .tl-dlg .tl-vale p{margin:0 0 6px;color:var(--tinta);font:400 20px/1.4 var(--firma)}

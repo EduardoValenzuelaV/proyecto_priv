@@ -239,15 +239,19 @@
       html = kicker(n, 'un cupón') + `<h2 id="tallerTitulo">${esc(p.titulo)}</h2>
         <div class="tl-cupon">
           <div class="tl-cupon-talon" aria-hidden="true"><b>CUPÓN</b><span>N.º ${num}</span><em>🦀</em></div>
-          <div class="tl-cupon-cuerpo"><small>Vale por</small><strong>${esc(p.vale)}</strong><p>${esc(p.texto)}</p>
+          <div class="tl-cupon-cuerpo"><small>Cupón para</small><strong>${esc(p.vale)}</strong><p>${esc(p.texto)}</p>
             <i>Canjeable con Eduardo cuando tú quieras · Correo Alejandro</i></div>
         </div>
         <div class="tl-botones">${seguir}</div>`;
     } else if (p.tipo === 'foto') {
-      html = kicker(n, 'una foto') + `<h2 id="tallerTitulo">${esc(p.titulo)}</h2>
-        <figure class="tl-foto"><img src="${esc(p.foto)}" alt="${esc(p.pie || p.titulo)}" decoding="async">
+      const fotos = p.fotos || [p.foto], varias = fotos.length > 1;
+      html = kicker(n, varias ? 'unas fotos' : 'una foto') + `<h2 id="tallerTitulo">${esc(p.titulo)}</h2>
+        <figure class="tl-foto${varias ? ' varias' : ''}">
+          <${varias ? 'button type="button" aria-label="Ver la otra foto"' : 'div'} class="tl-foto-marco">${fotos.map((f, k) =>
+            `<img src="${esc(f)}" alt="${esc(p.pie || p.titulo)}" decoding="async"${k ? ' hidden' : ''}>`).join('')}</${varias ? 'button' : 'div'}>
           ${p.pie ? `<figcaption>${esc(p.pie)}</figcaption>` : ''}
           <span class="tl-foto-cor" style="left:-6px;top:18%" aria-hidden="true">💛</span><span class="tl-foto-cor" style="right:-8px;top:46%" aria-hidden="true">💖</span></figure>
+        ${varias ? `<p class="tl-foto-pista">Toca la foto para ver otra 📷 <span class="tl-foto-puntos" aria-hidden="true">${fotos.map((_, k) => `<i${k ? '' : ' class="on"'}></i>`).join('')}</span></p>` : ''}
         ${p.texto ? `<p class="tl-texto">${esc(p.texto)}</p>` : ''}${firma}<div class="tl-botones">${seguir}</div>`;
     } else {   // carta
       const st = p.sticker != null ? STICKERS_TALLER[p.sticker] : null;
@@ -258,6 +262,16 @@
     }
     mostrar(cab + html, n === 24 ? 'tl-24' : '');
     cuerpo.querySelector('[data-ir="3"]').onclick = () => paso3(n, nueva);
+    const marco = cuerpo.querySelector('button.tl-foto-marco');
+    if (marco) {   // varias fotos: cada toque muestra la siguiente
+      const imgs = marco.querySelectorAll('img'), puntos = cuerpo.querySelectorAll('.tl-foto-puntos i');
+      let k = 0;
+      marco.onclick = () => {
+        imgs[k].hidden = true; puntos[k]?.classList.remove('on');
+        k = (k + 1) % imgs.length;
+        imgs[k].hidden = false; puntos[k]?.classList.add('on'); vibrar(8);
+      };
+    }
     enlazarPasos(n);
   }
 
