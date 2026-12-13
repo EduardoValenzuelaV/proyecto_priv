@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Ronda 14 (en rama, falta autorización para main): más fluidez y limpieza de código muerto. Hallazgo: cada cuadro que dibuja el hilo principal recalcula el estilo de TODAS las animaciones CSS que corren (aunque vayan en el compositor), así que importa cuántas corren a la vez: nieve de fondo con una sola animación por destello, menos destellos/estrellas, luces pares de la guirnalda fijas, sin `body:has()`. Rondas 11–13b en main.
+**Current focus**: Ronda 14 (en main): más fluidez y limpieza de código muerto. Hallazgo: cada cuadro que dibuja el hilo principal recalcula el estilo de TODAS las animaciones CSS que corren (aunque vayan en el compositor), así que importa cuántas corren a la vez: nieve de fondo con una sola animación por destello, menos destellos/estrellas, luces pares de la guirnalda fijas, sin `body:has()`. Rondas 11–13b en main.
 
 **In progress**:
 
