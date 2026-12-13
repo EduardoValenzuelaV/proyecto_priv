@@ -1,6 +1,6 @@
 /* TALLER 3D · Postal de verdad: papel satinado sobre el escritorio con brillo holográfico que se mueve al pasar
    el dedo, sello dentado de Alejandro y matasellos; al tocarla se da vuelta y atrás está el mensaje escrito a mano. */
-import { THREE, crearMotor, azar, suave, tramo, madera, chispas, bokeh, degradado, cargarImagen, texturaCanvas, grano, partir, sinEmoji, fuentes, FIRMA, SANS } from './base.js?v=2';
+import { THREE, crearMotor, azar, suave, tramo, madera, chispas, bokeh, degradado, cargarImagen, texturaCanvas, grano, partir, sinEmoji, fuentes, FIRMA, SANS } from './base.js?v=3';
 
 // datos: { postal, lugar, sello, texto, firma, dia, alVoltear(lado) } → { detener(), voltear() }
 export async function montar(host, { postal = 'talca', lugar = '', sello = '', texto = '', firma = '', dia = 1, alVoltear } = {}) {

@@ -16,9 +16,9 @@ export const salida = x => 1 - Math.pow(1 - lim(x), 3);
 export const rebote = x => { x = lim(x); const c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 export const tramo = (t, a, b) => isFinite(a) ? lim((t - a) / (b - a)) : 0;   // a = Infinity: «todavía no»
 export const sinEmoji = s => String(s ?? '').replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}️‍]/gu, '').replace(/\s+/g, ' ').trim();
-export const FIRMA = '"Caveat", "Segoe Script", cursive', SANS = '"DM Sans", system-ui, sans-serif';
+export const FIRMA = '"Caveat", "Segoe Script", cursive', SANS = '"DM Sans", system-ui, sans-serif', SERIF = '"Fraunces", Georgia, serif';
 export const fuentes = () => Promise.race([
-  Promise.all(['600 40px Caveat', '500 40px Caveat', '700 20px "DM Sans"', '500 20px "DM Sans"'].map(f => document.fonts.load(f).catch(() => {}))),
+  Promise.all(['600 40px Caveat', '500 40px Caveat', '700 20px "DM Sans"', '500 20px "DM Sans"', '600 40px Fraunces', 'italic 500 40px Fraunces'].map(f => document.fonts.load(f).catch(() => {}))),
   new Promise(ok => setTimeout(ok, 2500))]);
 
 /* ---------- el renderizador (uno solo, compartido) ----------
@@ -179,10 +179,13 @@ export function hojaPixel(img, cols, filas) {
   t.repeat.set(1 / cols, 1 / filas); t.needsUpdate = true;
   return { tex: t, cuadro(col, fila) { t.offset.set(col / cols, 1 - (fila + 1) / filas); } };
 }
-export function grano(g, w, h, fuerza = 10, rnd = Math.random) {
-  const d = g.getImageData(0, 0, w, h), p = d.data;
-  for (let i = 0; i < p.length; i += 4) { const n = (rnd() - .5) * fuerza; p[i] += n; p[i + 1] += n; p[i + 2] += n; }
-  g.putImageData(d, 0, 0);
+// grano de papel/madera: un mosaico de ruido hecho una sola vez y pintado encima (mucho más rápido que tocar cada píxel)
+let mosaicoGrano = null;
+export function grano(g, w, h, fuerza = 10) {
+  if (!mosaicoGrano) { mosaicoGrano = document.createElement('canvas'); mosaicoGrano.width = mosaicoGrano.height = 128; const c = mosaicoGrano.getContext('2d'), d = c.createImageData(128, 128), r = azar(77);
+    for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (r() - .5) * 64; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } c.putImageData(d, 0, 0); }
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'overlay'; g.globalAlpha = Math.min(1, fuerza / 32);
+  g.fillStyle = g.createPattern(mosaicoGrano, 'repeat'); g.fillRect(0, 0, w, h); g.restore();
 }
 export function madera(w = 1024, h = 1024, base = [120, 72, 40], { tablas = 6, semilla = 7, juntas = .55 } = {}) {
   const rnd = azar(semilla);
@@ -368,4 +371,35 @@ export function regaloCerrado({ ancho = .5, alto = .4, fondo = null, papel, raso
   b1.position.y = b2.position.y = alto / 2; g.add(b1, b2);
   const mo = moño(raso, ancho / 1.7); mo.position.y = alto + .01; g.add(mo);
   return g;
+}
+
+// junta en una sola malla por material todo lo que no se mueve dentro de «raiz» (menos llamadas de dibujo = más fluido
+// en el celular). Lo de «excluir» (y sus hijos) queda tal cual, para poder animarlo.
+export function fusionarEstaticos(raiz, excluir = []) {
+  raiz.updateMatrixWorld(true);
+  const inv = raiz.matrixWorld.clone().invert(), grupos = new Map(), fuera = new Set();
+  excluir.forEach(o => o?.traverse(x => fuera.add(x)));
+  raiz.traverse(m => {
+    if (!m.isMesh || m.isInstancedMesh || fuera.has(m) || Array.isArray(m.material) || !m.geometry.attributes.position) return;
+    const k = m.material.uuid + (m.receiveShadow ? 'r' : '');
+    if (!grupos.has(k)) grupos.set(k, { mat: m.material, lista: [], sombra: false, recibe: m.receiveShadow });
+    const gr = grupos.get(k); gr.lista.push(m); gr.sombra ||= m.castShadow;
+  });
+  const copiar = (dst, attr, n, o, tam) => { if (!attr) return; for (let i = 0; i < n; i++) for (let c = 0; c < tam; c++) dst[(o + i) * tam + c] = attr.getComponent(i, c); };
+  for (const gr of grupos.values()) {
+    if (gr.lista.length < 2) continue;
+    const partes = gr.lista.map(m => { const g = m.geometry.clone(); g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld)); if (!g.attributes.normal) g.computeVertexNormals(); return g; });
+    const nv = partes.reduce((a, g) => a + g.attributes.position.count, 0), ni = partes.reduce((a, g) => a + (g.index ? g.index.count : g.attributes.position.count), 0);
+    const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), uv = new Float32Array(nv * 2), idx = nv > 65535 ? new Uint32Array(ni) : new Uint16Array(ni);
+    let o = 0, oi = 0;
+    for (const g of partes) { const n = g.attributes.position.count;
+      copiar(pos, g.attributes.position, n, o, 3); copiar(nor, g.attributes.normal, n, o, 3); copiar(uv, g.attributes.uv, n, o, 2);
+      if (g.index) for (let i = 0; i < g.index.count; i++) idx[oi++] = g.index.getX(i) + o; else for (let i = 0; i < n; i++) idx[oi++] = i + o;
+      o += n; g.dispose(); }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(new THREE.BufferAttribute(idx, 1));
+    gr.lista.forEach(m => m.parent.remove(m));
+    const malla = new THREE.Mesh(geo, gr.mat); malla.castShadow = gr.sombra; malla.receiveShadow = gr.recibe; raiz.add(malla);
+  }
+  return raiz;
 }

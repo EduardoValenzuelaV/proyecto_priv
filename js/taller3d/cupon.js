@@ -1,22 +1,22 @@
 /* TALLER 3D · La imprenta de cupones de Alejandro: el papel sube línea por línea, se corta con borde dentado,
    da una vuelta en el aire y queda frente a ella para leerlo; al seguir, se guarda en una billetera de cuero. */
-import { THREE, RoundedBoxGeometry, crearMotor, azar, suave, salida, tramo, madera, confeti, chispas, bokeh, degradado,
-  cargarImagen, texturaCanvas, texturaPixel, grano, manchaSombra, partir, sinEmoji, fuentes, FIRMA, SANS } from './base.js?v=2';
+import { THREE, RoundedBoxGeometry, crearMotor, azar, suave, salida, tramo, madera, confeti, chispas,
+  cargarImagen, texturaCanvas, texturaPixel, grano, manchaSombra, sinEmoji, fuentes, FIRMA, SANS, SERIF } from './base.js?v=3';
+import { armarTaller } from './escenario.js?v=3';
+import { sticker, temaDe } from './stickers.js?v=3';
 
 // datos: { num, vale, texto } → { detener(), guardar(): Promise }
 export async function montar(host, { num = 1, vale = '', texto = '' } = {}) {
   const [stickers] = await Promise.all([cargarImagen('assets/pixel/taller/stickers.png?v=2'), fuentes()]);
-  const M = crearMotor(host, { fondo: degradado('#2b1a33', '#0d0810', '#1d1224'), bloom: [0.5, 0.5, 0.93], exposicion: 1.0, ambiente: .4, fov: 35 });
+  const M = crearMotor(host, { fondo: '#1a110c', bloom: [0.5, 0.5, 0.93], exposicion: 1.0, ambiente: .4, fov: 35 });
   const { scene, camera } = M;
-  scene.fog = new THREE.Fog('#120a14', 10, 22);
   const rnd = azar(41 + num);
-  const mesa = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ map: madera(1024, 1024, [126, 80, 48]), roughness: .45 }));
-  mesa.material.map.repeat.set(4, 4); mesa.rotation.x = -Math.PI / 2; mesa.receiveShadow = true; scene.add(mesa);
-  const luz = new THREE.DirectionalLight('#ffe3c0', 2.1); luz.position.set(-3, 7, 4); luz.castShadow = true; luz.shadow.mapSize.set(1024, 1024);
-  Object.assign(luz.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 }); luz.shadow.radius = 6; luz.shadow.bias = -.0005; scene.add(luz);
-  const frio = new THREE.DirectionalLight('#a9b8ff', .8); frio.position.set(4, 3, -3); scene.add(frio);
-  scene.add(new THREE.AmbientLight('#2c2236', .6));
-  const fondoLuces = bokeh(M, { n: 36, caja: [[-7, 7], [.5, 6], [-14, -8]], brillo: .45 });
+  // de fondo, el taller de Alejandro (el mismo del árbol); la imprenta está en su mesa de trabajo
+  const taller = new THREE.Group(); taller.position.set(0, -1, -1.5); scene.add(taller);
+  armarTaller(taller, { alfombra: false, rincon: false });
+  const mesa = new THREE.Mesh(new RoundedBoxGeometry(5.4, .16, 4.3, 2, .04), new THREE.MeshStandardMaterial({ map: madera(1024, 1024, [126, 80, 48]), roughness: .45 }));
+  mesa.material.map.repeat.set(1.4, 1.4); mesa.position.set(0, -.08, .45); mesa.receiveShadow = true; scene.add(mesa);
+  const luz = new THREE.DirectionalLight('#ffe3c0', 1.1); luz.position.set(-3, 7, 4); scene.add(luz);
 
   /* ---------- la impresora ---------- */
   const imp = new THREE.Group(); scene.add(imp);
@@ -39,27 +39,34 @@ export async function montar(host, { num = 1, vale = '', texto = '' } = {}) {
 
   /* ---------- el cupón ---------- */
   const CW = 1.42, CL = CW * 735 / 1050;
-  const VALE = sinEmoji(vale), TEXTO = sinEmoji(texto);
+  const VALE = sinEmoji(vale), TEXTO = sinEmoji(texto), TEMA = temaDe(vale, texto);
   // se dibuja a 1400 px (más nítido) con las medidas de siempre (1050 x 735)
   const texCupon = texturaCanvas(1400, 980, (g, W, H) => {
-    g.fillStyle = '#fff8ec'; g.fillRect(0, 0, W, H); grano(g, W, H, 6, azar(2)); g.scale(W / 1050, H / 735); const w = 1050, h = 735;
+    g.fillStyle = '#fff8ec'; g.fillRect(0, 0, W, H); grano(g, W, H, 6); g.scale(W / 1050, H / 735); const w = 1050, h = 735;
     g.save(); g.beginPath(); g.rect(0, 0, 200, h); g.clip(); g.fillStyle = '#b81f2e'; g.fillRect(0, 0, 200, h); for (let i = -h; i < w; i += 36) { g.fillStyle = '#d33a4b'; g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 18, 0); g.lineTo(i + 18 + h, h); g.lineTo(i + h, h); g.fill(); } g.restore();
-    g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `700 30px ${SANS}`; g.fillText('C U P Ó N', 100, 240); g.font = `600 74px ${FIRMA}`; g.fillText(`N.º ${num}`, 100, 326);
-    g.imageSmoothingEnabled = false; g.drawImage(stickers, 0, 0, 84, 96, 50, 380, 100, 114);
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = `700 28px ${SANS}`; g.letterSpacing = '6px'; g.fillText('CUPÓN', 103, 236); g.letterSpacing = '0px';
+    g.font = `600 70px ${SERIF}`; g.fillText(`N.º ${num}`, 100, 320);
+    g.imageSmoothingEnabled = false; g.drawImage(stickers, 0, 0, 84, 96, 50, 380, 100, 114); g.imageSmoothingEnabled = true;
     g.strokeStyle = '#c42736'; g.lineWidth = 5; g.setLineDash([16, 12]); g.beginPath(); g.moveTo(212, 20); g.lineTo(212, h - 20); g.stroke(); g.setLineDash([]);
-    g.textAlign = 'left'; g.fillStyle = '#a8700f'; g.font = `700 30px ${SANS}`; g.fillText('C U P Ó N   P A R A', 246, 86);
-    // lo que regala (grande, hasta 2 líneas) y el detalle en letra clara: busca los tamaños más grandes que quepan
-    const X = 246, ANCHO = 770, ARRIBA = 112, ABAJO = 640;
+    g.strokeStyle = '#ecdcc2'; g.lineWidth = 2; g.beginPath(); g.roundRect(230, 22, 798, 674, 14); g.stroke();
+    g.textAlign = 'left'; g.fillStyle = '#a8700f'; g.font = `700 26px ${SANS}`; g.letterSpacing = '7px'; g.fillText('CUPÓN PARA', 252, 80); g.letterSpacing = '0px';
+    // el sticker va abajo a la derecha: las líneas que le pasan por el lado se acortan.
+    // Busca los tamaños de letra más grandes que quepan (lo que regala, en Fraunces; el detalle, en DM Sans)
+    const SX = 884, SY = 532, ST = 290, X = 252, ANCHO = 748, ANG = 470, ARRIBA = 104, ABAJO = 642;
+    const envolver = (txt, y0, paso) => { const out = []; let l = '';
+      for (const p of txt.split(' ')) { const t = l ? l + ' ' + p : p; if (l && g.measureText(t).width > (y0 + out.length * paso > SY - ST / 2 - 10 ? ANG : ANCHO)) { out.push(l); l = p; } else l = t; }
+      if (l) out.push(l); return out; };
     let lay = null;
-    for (let tv = 108; tv >= 60 && !lay; tv -= 6) { g.font = `600 ${tv}px ${FIRMA}`; const lv = partir(g, VALE, ANCHO); if (lv.length > 2) continue;
-      for (let td = 46; td >= 33 && !lay; td--) { g.font = `500 ${td}px ${SANS}`; const ld = partir(g, TEXTO, ANCHO);
-        if (lv.length * tv * .95 + 16 + ld.length * td * 1.3 <= ABAJO - ARRIBA) lay = { tv, lv, td, ld }; } }
-    if (!lay) { let td = 33, ld; g.font = `600 60px ${FIRMA}`; const lv = partir(g, VALE, ANCHO);
-      do { g.font = `500 ${td}px ${SANS}`; ld = partir(g, TEXTO, ANCHO); td--; } while (lv.length * 57 + 16 + ld.length * td * 1.3 > ABAJO - ARRIBA && td > 22); lay = { tv: 60, lv, td, ld }; }
-    g.font = `600 ${lay.tv}px ${FIRMA}`; g.fillStyle = '#b01c2c'; lay.lv.forEach((l, i) => g.fillText(l, X - 4, ARRIBA + lay.tv * .82 + i * lay.tv * .95));
-    const yT = ARRIBA + lay.lv.length * lay.tv * .95 + 16;
-    g.font = `500 ${lay.td}px ${SANS}`; g.fillStyle = '#21170f'; lay.ld.forEach((l, i) => g.fillText(l, X, yT + lay.td * .95 + i * lay.td * 1.3));
-    g.fillStyle = '#6e5a4a'; g.font = `700 25px ${SANS}`; g.fillText('CANJEABLE CON EDUARDO CUANDO TÚ QUIERAS', X, 678);
+    for (let tv = 96; tv >= 56 && !lay; tv -= 4) { g.font = `italic 500 ${tv}px ${SERIF}`; const lv = envolver(VALE, ARRIBA + tv * .85, tv); if (lv.length > 2) continue;
+      const yT = ARRIBA + lv.length * tv + 12;
+      for (let td = 44; td >= 31 && !lay; td--) { g.font = `500 ${td}px ${SANS}`; const ld = envolver(TEXTO, yT + td * .95, td * 1.32);
+        if (yT + ld.length * td * 1.32 <= ABAJO) lay = { tv, lv, td, ld, yT }; } }
+    if (!lay) { g.font = `italic 500 56px ${SERIF}`; const lv = envolver(VALE, ARRIBA + 48, 56), yT = ARRIBA + lv.length * 56 + 12; let td = 31, ld;
+      do { g.font = `500 ${td}px ${SANS}`; ld = envolver(TEXTO, yT + td * .95, td * 1.32); td--; } while (yT + ld.length * (td + 1) * 1.32 > ABAJO && td > 21); lay = { tv: 56, lv, td: td + 1, ld, yT }; }
+    g.font = `italic 500 ${lay.tv}px ${SERIF}`; g.fillStyle = '#b01c2c'; lay.lv.forEach((l, i) => g.fillText(l, X - 3, ARRIBA + lay.tv * .85 + i * lay.tv));
+    g.font = `500 ${lay.td}px ${SANS}`; g.fillStyle = '#2a1d14'; lay.ld.forEach((l, i) => g.fillText(l, X, lay.yT + lay.td * .95 + i * lay.td * 1.32));
+    g.fillStyle = '#7a6555'; g.font = `700 19px ${SANS}`; g.letterSpacing = '1.5px'; g.fillText('CANJEABLE CON EDUARDO CUANDO TÚ QUIERAS', X, 676); g.letterSpacing = '0px';
+    sticker(g, TEMA, SX, SY, ST, .12);
     g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.moveTo(0, h); for (let x = 0; x <= w; x += 21) g.lineTo(x, h - (x / 21 % 2 ? 16 : 2)); g.lineTo(w, h); g.closePath(); g.fill();
   });
   const FIL = 60, geoCupon = new THREE.PlaneGeometry(CW, CL, 1, FIL);
@@ -91,7 +98,7 @@ export async function montar(host, { num = 1, vale = '', texto = '' } = {}) {
   const mira = new THREE.Vector3(0, 1.3, 0);
   const T_IMP = [.7, 3.2], T_CORTE = 3.55, T_VUELA = [3.75, 5.0];
   const FINAL = new THREE.Vector3(0, 1.62, 3.6);
-  const BOLSILLO = new THREE.Vector3(0, .55, 1.75);
+  const BOLSILLO = new THREE.Vector3(0, .65, 1.75);
   let estallo = false, guardo = false, tGuarda = Infinity, listo = null;
   const guardar = () => new Promise(ok => {
     if (tGuarda < Infinity) return ok();
@@ -114,7 +121,7 @@ export async function montar(host, { num = 1, vale = '', texto = '' } = {}) {
       ledA.material.color.set(imprimiendo && Math.sin(t * 20) > 0 ? '#ffb02e' : '#4a3010'); if (imprimiendo) ledA.material.color.multiplyScalar(2.6);
       ale.position.y = 1.4 + (imprimiendo ? Math.abs(Math.sin(t * 9)) * .08 : Math.sin(t * 2) * .03); ale.rotation.z = Math.sin(t * 3) * .06;
       const u = tramo(t, ...T_IMP), lineas = 28, L = CL * (Math.floor(u * lineas) + suave((u * lineas) % 1)) / lineas;
-      if (t < T_CORTE) { cuponG.position.set(0, 0, 0); cuponG.rotation.set(0, 0, 0); cuponG.scale.setScalar(1); curvarImpresion(u >= 1 ? CL : L); }
+      if (t < T_CORTE) { caraA.material.color.setScalar(.68); cuponG.position.set(0, 0, 0); cuponG.rotation.set(0, 0, 0); cuponG.scale.setScalar(1); curvarImpresion(u >= 1 ? CL : L); }
       else {
         const b = tramo(t, T_CORTE, T_CORTE + .35), base = new THREE.Vector3(0, SALIDA.y + CL / 2, SALIDA.z - .05);
         aplanar(suave(b), CL);
@@ -123,17 +130,17 @@ export async function montar(host, { num = 1, vale = '', texto = '' } = {}) {
         if (g > 0) p.lerp(BOLSILLO, suave(g));
         cuponG.position.copy(p);
         cuponG.rotation.set(-.15 * Math.sin(v * Math.PI) - .2 * v - .55 * suave(g) + (v >= 1 ? Math.sin(t * 1.3) * .012 : 0), Math.PI * 2 * suave(tramo(t, T_VUELA[0], T_VUELA[1] + .1)) + (v >= 1 ? Math.sin(t * .9) * .015 : 0), Math.sin(v * Math.PI) * .12);
-        const brillo = (.68 + .32 * v) * (1 - .72 * g); caraA.material.color.setRGB(brillo, brillo * .985, brillo * .96); cuponG.scale.setScalar((1 - .85 * suave(g)) * (1 + .1 * v + .05 * Math.sin(v * Math.PI)));
+        const brillo = (.68 + .77 * v) * (1 - .72 * g); caraA.material.color.setRGB(brillo, brillo * .985, brillo * .96); cuponG.scale.setScalar((1 - .85 * suave(g)) * (1 + .1 * v + .05 * Math.sin(v * Math.PI)));
         M.bloomPass.threshold = .93 + 2 * v; cuponG.visible = g < .98;
       }
-      // la billetera sube desde abajo cuando se va a guardar
+      // la billetera llega deslizándose por la mesa cuando se va a guardar
       const w = salida(tramo(t, tGuarda - .65, tGuarda)); billetera.visible = t > tGuarda - .65;
-      billetera.position.set(0, BOLSILLO.y - .35 - (1 - w) * 2.2, BOLSILLO.z); billetera.rotation.set(.75, .05, 0);
+      billetera.position.set(2.6 * (1 - w), BOLSILLO.y - .35, BOLSILLO.z); billetera.rotation.set(.75, .05 + .5 * (1 - w), 0);
       billetera.scale.setScalar(1 + .1 * Math.sin(Math.PI * tramo(t, tGuarda + .7, tGuarda + 1.05)));
       // al leer, la cámara se queda quieta y mira el cupón
       const vC = salida(tramo(t, ...T_VUELA)) * (1 - suave(tramo(t, tGuarda - .65, tGuarda)));
       camera.position.set(Math.sin(t * .3) * .15 * (1 - vC), 2.3, 7.0); mira.set(0, 1.3 + .2 * vC, 1.5 * vC); camera.lookAt(mira);
-      fondoLuces.dibujar(t); ch.dibujar(t);
+      ch.dibujar(t);
     }
   });
   return { detener: M.detener, guardar };

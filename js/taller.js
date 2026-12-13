@@ -69,7 +69,7 @@
 
   /* ---------- escenas 3D (js/taller3d/): regalo, árbol, postal, cupón y fuegos ----------
      Se cargan solo al abrirlas. Sin WebGL o con «reducir movimiento» queda la versión de siempre. */
-  const V3D = '2';
+  const V3D = '3';
   const puede3D = movimiento && (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
   let escena3D = null, turno3D = 0;
   const parar3D = () => { turno3D++; if (escena3D) { try { escena3D.detener(); } catch {} escena3D = null; } };
@@ -100,7 +100,8 @@
     const libre = f => 'requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 200);
     setTimeout(() => libre(() => importar3D('base').catch(() => {})), 4000);
     const io = new IntersectionObserver(e => { if (!e.some(x => x.isIntersecting)) return; io.disconnect();
-      libre(() => importar3D('base').then(m => { m.precalentar?.(); ['regalo', 'arbol'].forEach(n => importar3D(n).catch(() => {})); }).catch(() => {})); }, { rootMargin: '600px 0px' });
+      libre(() => importar3D('base').then(m => { m.precalentar?.(); ['regalo', 'arbol', 'cupon'].forEach(n => importar3D(n).catch(() => {}));
+        importar3D('escenario').then(e => e.prepararTexturas(libre)).catch(() => {}); }).catch(() => {})); }, { rootMargin: '600px 0px' });
     io.observe(sec);
   }
 

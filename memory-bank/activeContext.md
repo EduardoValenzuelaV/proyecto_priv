@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Ronda 6 (en la rama, sin publicar): Eduardo vio el taller 3D en su celular: lento, carga lenta, árbol raro y no se decoraba entero, cupón ilegible; y rechazó las propuestas 3D de «Regálame una sonrisa». Hecho: motor 3D con calidad automática (`calidad` 2/1/0 en `js/taller3d/base.js`, se recuerda en `localStorage.taller3dCalidad`), shaders compilados antes de animar, `precalentar()` cuando el taller se acerca, texturas en caché; árbol nuevo (pisos con puntas caídas, una malla; decoración base completa al abrir); cupón con letra DM Sans grande y papel sin luces. Propuesta nueva para «03 · Un recuerdo para ti»: mazo de tarjetitas 2D (`js/tarjetitas.js`). Falta que Eduardo apruebe para subir a main.
+**Current focus**: Ronda 7 (en la rama, sin publicar): la ronda 6 ya está en main (aprobada). Eduardo pidió pino menos «plastilina», cupones con mejor tipografía, stickers según el tema y el taller de fondo, todo priorizando rendimiento. Hecho: ramitas instanciadas en el pino, taller compartido (`js/taller3d/escenario.js`) con texturas precargadas, objetos quietos fusionados (`fusionarEstaticos`), cupón en Fraunces/DM Sans con stickers (`js/taller3d/stickers.js`). Falta que Eduardo apruebe para subir a main.
 
 **In progress**:
 
