@@ -17,16 +17,18 @@ T1, T2, JUNTA, NUDO = (138, 88, 54), (150, 98, 60), (104, 64, 40), (118, 74, 46)
 VIGA, VIGA_L, VIGA_D = (92, 56, 34), (122, 78, 48), (66, 40, 24)
 CREMA, OSC = (255, 240, 214), (60, 34, 20)
 
-FUENTE = {  # 3x5
+FUENTE = {  # 3x5 (la N y la M van de 4 de ancho para que se lean bien)
     'A': '010101111101101', 'D': '110101101101110', 'E': '111100110100111', 'J': '001001001101010',
-    'L': '100100100100111', 'N': '101111111111101', 'O': '010101101101010', 'R': '110101110101101', 'T': '111010010010010', ' ': '000000000000000'}
+    'L': '100100100100111', 'N': '10011101101110011001', 'O': '010101101101010', 'R': '110101110101101', 'T': '111010010010010', ' ': '000000000000000'}
+
+def ancho(ch): return len(FUENTE[ch]) // 5
 
 def texto(d, x, y, s, col):
     for ch in s:
-        g = FUENTE[ch]
+        g, w = FUENTE[ch], ancho(ch)
         for i, b in enumerate(g):
-            if b == '1': d.point((x + i % 3, y + i // 3), fill=col)
-        x += 4
+            if b == '1': d.point((x + i % w, y + i // w), fill=col)
+        x += w + 1
 
 def pared_arriba():
     W, H = 200, 88
@@ -37,13 +39,16 @@ def pared_arriba():
     # viga del techo
     d.rectangle([0, 0, W, 8], fill=VIGA); d.line([0, 1, W, 1], fill=VIGA_L); d.line([0, 8, W, 8], fill=VIGA_D)
     for x in range(6, W, 24): d.point((x, 4), fill=(180, 170, 150))
-    # letrero colgando: EL TALLER DE ALEJANDRO
-    sx0, sx1, sy0, sy1 = 58, 141, 18, 30
-    for x in (66, 133): d.line([x, 9, x, sy0], fill=(200, 170, 120))
+    # letrero colgando: EL TALLER DE ALEJANDRO (centrado; el letrero se ajusta al largo del texto)
+    frase = 'EL TALLER DE ALEJANDRO'
+    tw = sum(ancho(c) + 1 for c in frase) - 1
+    tx = (W - tw) // 2
+    sx0, sx1, sy0, sy1 = tx - 5, tx + tw + 4, 18, 30
+    for x in (sx0 + 8, sx1 - 8): d.line([x, 9, x, sy0], fill=(200, 170, 120))
     d.rectangle([sx0, sy0, sx1, sy1], fill=(110, 62, 34)); d.rectangle([sx0 + 1, sy0 + 1, sx1 - 1, sy1 - 1], fill=(136, 80, 44))
     d.line([sx0 + 1, sy1 - 1, sx1 - 1, sy1 - 1], fill=(96, 54, 30))
     for x in (sx0 + 2, sx1 - 2): d.point((x, sy0 + 2), fill=(210, 190, 150)); d.point((x, sy1 - 2), fill=(210, 190, 150))
-    texto(d, 62, 22, 'EL TALLER DE ALEJANDRO', CREMA)
+    texto(d, tx, 22, frase, CREMA)
     # rama de muérdago sobre el letrero
     for (x, y, c) in ((97, 15, (40, 110, 60)), (98, 16, (40, 110, 60)), (101, 16, (40, 110, 60)), (102, 15, (40, 110, 60)), (99, 17, (214, 40, 50)), (100, 17, (214, 40, 50))):
         d.point((x, y), fill=c)

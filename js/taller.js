@@ -69,7 +69,7 @@
 
   /* ---------- escenas 3D (js/taller3d/): regalo, árbol, postal, cupón y fuegos ----------
      Se cargan solo al abrirlas. Sin WebGL o con «reducir movimiento» queda la versión de siempre. */
-  const V3D = '4';
+  const V3D = '5';
   const puede3D = movimiento && (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
   let escena3D = null, turno3D = 0;
   const parar3D = () => { turno3D++; if (escena3D) { try { escena3D.detener(); } catch {} escena3D = null; } };
@@ -308,21 +308,32 @@
       await w(1300);
     }
 
+    // Se pasan solas, una tras otra, en orden aleatorio: se baraja la lista completa y no se repite
+    // ninguna hasta que pasen todas (y la primera de la nueva vuelta nunca es la última que se vio).
     const obras = [grunon, trampas, expreso, plumas, duende, pascuero];
-    let turno = Math.floor(Math.random() * obras.length), corriendo = false, visible = false, reloj = 0;
+    let bolsa = [], ultima = null, corriendo = false, visible = false, reloj = 0;
+    const siguiente = () => {
+      if (!bolsa.length) {
+        bolsa = obras.slice().sort(() => Math.random() - .5);
+        if (bolsa[bolsa.length - 1] === ultima) bolsa.unshift(bolsa.pop());
+      }
+      return (ultima = bolsa.pop());
+    };
     async function jugar() {
-      if (corriendo || document.hidden) return;
+      if (corriendo) return;
+      if (document.hidden || !visible) return;
       corriendo = true; clearTimeout(reloj); v.classList.add('jugando');
-      try { await obras[turno++ % obras.length](); } catch {}
+      try { await siguiente()(); } catch {}
       decir(''); vivos.forEach(e => e.remove()); vivos = [];
       await w(400); v.classList.remove('jugando'); corriendo = false;
-      if (visible) reloj = setTimeout(jugar, 12000);
+      if (visible) reloj = setTimeout(jugar, 2500);
     }
-    v.addEventListener('click', jugar);
+    v.addEventListener('click', () => { visible = true; jugar(); });
+    document.addEventListener('visibilitychange', () => { clearTimeout(reloj); if (!document.hidden && visible && !corriendo) reloj = setTimeout(jugar, 1500); });
     new IntersectionObserver(([e]) => {
       visible = e.isIntersecting; clearTimeout(reloj);
-      if (visible && !corriendo) reloj = setTimeout(jugar, 3000);
-    }, { threshold: .5 }).observe(v);
+      if (visible && !corriendo) reloj = setTimeout(jugar, 1500);
+    }, { threshold: .3 }).observe(v);
   }
 
   // Casita de madera: 5 cajones por lado, 2 filas de 7 abajo y la ventana con el taller al medio (fila, columna, cara r/b/g, ícono).

@@ -14,7 +14,7 @@ const PAPELES = [
 // datos: { dia, alAbrir(), alEmpezar() } → devuelve { detener(), abrir() }
 export async function montar(host, { dia = 1, alAbrir, alEmpezar } = {}) {
   const [hoja, tallerImg, paredImg] = await Promise.all([cargarImagen('assets/pixel/disfraces/duende-ayudante.png?v=2'),
-    cargarImagen('assets/pixel/taller/taller.gif?v=2'), cargarImagen('assets/pixel/taller/pared-arriba.png?v=1'), fuentes()]);
+    cargarImagen('assets/pixel/taller/taller.gif?v=2'), cargarImagen('assets/pixel/taller/pared-arriba.png?v=2'), fuentes()]);
   const M = crearMotor(host, { fondo: '#3a2416', bloom: [0.55, 0.5, 0.92], exposicion: 1.05, ambiente: .45, fov: 34 });
   const { scene, camera } = M;
   scene.fog = new THREE.Fog('#3a2416', 12, 30);

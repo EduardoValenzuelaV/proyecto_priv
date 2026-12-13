@@ -2440,7 +2440,7 @@ body.navidad .btn{box-shadow:0 0 0 2px #f3d27a,0 8px 18px -8px rgba(120,20,30,.7
 /* la ventana: el taller entero (la pared sigue hacia arriba con su letrero, lámparas y tulipanes) */
 .adv-ventana{position:relative;grid-area:1/2/6/7;display:flex;flex-direction:column;overflow:hidden;border-radius:2px;background:#5c3822;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .adv-ventana::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;box-shadow:inset 0 0 0 3px #b98c5e,inset 0 0 0 4px #8f633c,inset 0 10px 16px -6px rgba(40,20,5,.55),inset 0 0 26px rgba(255,190,100,.18)}
-.adv-pared{flex:1;background:url(assets/pixel/taller/pared-arriba.png?v=1) center bottom/100% auto no-repeat;image-rendering:pixelated}
+.adv-pared{flex:1;background:url(assets/pixel/taller/pared-arriba.png?v=2) center bottom/100% auto no-repeat;image-rendering:pixelated}
 .adv-tallercito{position:relative;flex:none}
 .adv-ventana .tl-escena{margin:0;max-width:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
 .adv-ventana .tl-ale,.adv-ventana .tl-zzz{transition:opacity .35s}
