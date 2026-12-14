@@ -7,7 +7,7 @@ const ATAJOS = [
   ['adviento', '🎄', 'Taller'],   // solo aparece en diciembre (la sección está oculta el resto del año)
   ['musicaSection', '🎵', 'Canción'],
   ['corazonesSection', '💗', 'Corazones'],
-  ['juego', '🎮', 'Juego'],
+  ['salaSection', '🎮', 'Juegos'],
   ['cineSection', '🎬', 'Cine'],
   ['recuerdoSection', '💌', 'Recuerdo'],
   ['lettersWhenSection', '📖', 'Libritos'],

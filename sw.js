@@ -23,6 +23,7 @@ const ASSETS_TO_CACHE = [
   './js/taller.js?v=4.26',
   './js/cine.js?v=4.26',
   './js/album.js?v=4.26',
+  './js/sala.js?v=4.26',
   './js/menu.js?v=4.26',
   './js/inicio.js?v=4.26',
   './manifest.json',

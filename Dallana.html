@@ -221,11 +221,20 @@
     <div class="cine-cartelera" id="cineCartelera" role="list" aria-label="Cartelera del Cine Alejandro"></div>
   </section>
 
+  <section class="sala-feature" id="salaSection" aria-labelledby="salaTitulo">
+    <div class="sala-cabeza">
+      <span class="chapter-kicker">04 · Sala de juegos</span>
+      <h2 id="salaTitulo">Los juegos de Alejandro</h2>
+      <p class="sala-sub">Todos los minijuegos juntos, para jugarlos las veces que quieras 🕹️</p>
+    </div>
+    <div class="sala-maquinas" id="salaMaquinas"></div>
+  </section>
+
   <section class="memory-feature" id="recuerdoSection" aria-label="Un recuerdo para ti">
     <img class="sticker sticker--tl" src="assets/stickers/stikers.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="sticker sticker--tr" src="assets/stickers/stikers2.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="sticker sticker--br perrito" src="assets/stickers/perrito3.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
-    <span class="chapter-kicker">04 · Para hoy</span>
+    <span class="chapter-kicker">05 · Para hoy</span>
     <h2 class="memory-titulo">Un recuerdo para ti</h2>
     <div class="mazo" id="mazo">
     <span class="mazo-dorso mazo-dorso--1" aria-hidden="true"></span>
@@ -267,7 +276,7 @@
     <img class="sticker sticker--tl" src="assets/stickers/stikers14.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="sticker sticker--tr" src="assets/stickers/stikers4.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <div class="gift-head">
-      <span class="chapter-kicker">05 · Cartas para momentos</span>
+      <span class="chapter-kicker">06 · Cartas para momentos</span>
       <h2 id="lettersWhenTitle">Ábreme cuando...</h2>
       <p>No escribí estas cartas porque crea que siempre voy a saber qué decirte. Las escribí porque hay muchas cosas que quisiera compartir contigo y porque me gusta la idea de que tengas unas palabras mías para distintos momentos.</p>
       <p>No tienes que abrirlas todas, ni leerlas cuando no tengas ganas. Algunas están para hacerte compañía, otras para sacarte una sonrisa y otras simplemente para recordarte cuánto me gusta compartir esta historia contigo.</p>
@@ -286,7 +295,7 @@
     <img class="sticker sticker--tr" src="assets/stickers/stikers20.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="sticker sticker--bl perrito" src="assets/stickers/perrito4.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <div class="buzon-info">
-      <span class="chapter-kicker">06 · Correo de papá</span>
+      <span class="chapter-kicker">07 · Correo de papá</span>
       <h2 id="buzonTitulo">Buzón de papá</h2>
       <p class="buzon-estado" id="buzonEstado">Aquí llegan las cartas que papá te escribe. Alejandro te avisa apenas llega una. 🦀</p>
       <div class="buzon-escena" aria-hidden="true"><span class="pino"></span><span class="poste"></span><span class="bz"></span><span class="nieve-techo"></span><span class="sobre s1"></span><span class="sobre s2"></span><span class="sobre s3"></span></div>
@@ -307,7 +316,7 @@
     <img class="sticker sticker--tr" src="assets/stickers/stikers12.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="sticker sticker--br perrito" src="assets/stickers/perrito6.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <div class="gift-head alb-cabeza">
-      <span class="chapter-kicker">07 · Nuestros momentos</span>
+      <span class="chapter-kicker">08 · Nuestros momentos</span>
       <h2 id="photoTitle">Nuestro álbum</h2>
     </div>
     <div class="alb-mesa" id="album">
@@ -347,7 +356,7 @@
     <img class="sticker sticker--tl" src="assets/stickers/stikers19.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="sticker sticker--tr" src="assets/stickers/stikers1.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <div class="gift-head">
-      <span class="chapter-kicker">08 · Museo de ti</span>
+      <span class="chapter-kicker">09 · Museo de ti</span>
       <h2 id="museumTitle">Lo que admiro de ti</h2>
       <p>Una galería con obras únicas. Toca un cuadro para darlo vuelta.</p>
     </div>
@@ -365,7 +374,7 @@
     <img class="sticker sticker--tr" src="assets/stickers/stikers16.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="sticker sticker--bl" src="assets/stickers/stikers17.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="sticker sticker--br perrito" src="assets/stickers/perrito7.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
-    <span class="chapter-kicker">09 · Algo que quiero decirte</span>
+    <span class="chapter-kicker">10 · Algo que quiero decirte</span>
     <h2>Hay palabras que<br><em>merecen su momento.</em></h2>
     <button class="carta-sellada" id="openLetter" type="button" aria-label="Abrir y leer mi carta">
       <span class="carta-tulipan" aria-hidden="true"></span>
@@ -505,6 +514,13 @@
   <div id="tallerCuerpo"></div>
 </dialog>
 
+<dialog id="salaDialog" class="tl-dlg sala-dlg" aria-labelledby="salaJuegoTitulo">
+  <button class="close" data-close="salaDialog" aria-label="Salir del juego">×</button>
+  <span class="chapter-kicker">Sala de juegos</span>
+  <h2 id="salaJuegoTitulo"></h2>
+  <div class="tl-juego" id="salaJuego"></div>
+</dialog>
+
 <dialog id="favoritesDialog" class="favorites-dialog">
   <button class="close" data-close="favoritesDialog" aria-label="Cerrar">×</button>
   <h2>Tus recuerdos favoritos ♥</h2>
@@ -556,6 +572,7 @@
 <script src="js/taller.js?v=4.26" defer></script>
 <script src="js/cine.js?v=4.26" defer></script>
 <script src="js/album.js?v=4.26" defer></script>
+<script src="js/sala.js?v=4.26" defer></script>
 <script src="js/menu.js?v=4.26" defer></script>
 <script src="js/inicio.js?v=4.26" defer></script>
 </body>

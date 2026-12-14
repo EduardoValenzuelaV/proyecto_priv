@@ -117,7 +117,7 @@ const ALBUM = [
    - actividad: lo que hace Alejandro en el taller: 'pinta' | 'envuelve' | 'hornea' | 'duerme' | 'estrella'
    - tipo:
        'sticker' → sticker: número en STICKERS_TALLER
-       'juego'   → juego: 'cerezas' | 'regalos' | 'trineo' | 'memorice' | 'arbol' (todos con 3 fases); al ganarlo se lleva el sticker
+       'juego'   → juego: 'cerezas' (atrapa los turrones) | 'regalos' | 'trineo' | 'memorice' | 'arbol' (todos con 3 fases); al ganarlo se lleva el sticker
        'postal'  → postal: assets/pixel/taller/postal-<postal>.png; lugar: el pie; sello: el matasellos
        'escena'  → escena: ruta del GIF (texto y firma son opcionales)
        'vale'    → cupón para canjear con Eduardo; vale: lo que dice después de «Cupón para…»; texto: la letra chica
@@ -152,8 +152,8 @@ const TALLER = [
     titulo:'¡Tu primer sticker!', texto:'Soy yo, versión duende. Pégame en tu álbum: este mes lo vamos a llenar juntos.',
     adornoFrase:'El primer adorno para tu árbol: un corazón, para que se sepa de quién es.'},
   {actividad:'envuelve', tipo:'juego', juego:'cerezas', sticker:1,
-    frase:'¡Están cayendo cerezas del árbol del taller! Papá dice que son las primeras del verano… ¿me ayudas a juntarlas? 🍒',
-    titulo:'Atrapa las cerezas', texto:'Mueve a Alejandro con el dedo y junta cerezas en 3 fases. ¡Ojo con el carbón, con el ají que da vuelta todo y atenta a los helados y regalos dorados!',
+    frase:'¡Está lloviendo turrones en el taller! Papá dice que son de los que más le gustan a mamá… ¿me ayudas a juntarlos? 🍬',
+    titulo:'Atrapa los turrones', texto:'Mueve a Alejandro con el dedo y junta turrones en 3 fases. ¡Ojo con el carbón, con el ají que da vuelta todo y atenta a los helados y regalos dorados!',
     adornoFrase:'La horneé yo… bueno, papá me ayudó a no quemarla 🍪'},
   {actividad:'hornea', tipo:'postal', postal:'conce', lugar:'Conce en Nochebuena 🎆', sello:'CONCE',
     frase:'Estaba horneando galletas y llegó el cartero… ¡te mandaron una postal! 💌',
@@ -222,8 +222,8 @@ Alejandro y yo te armamos este taller para que diciembre se sienta como un abraz
 Te amo mucho.`,
     firma:'Feliz cumplemes, Eduardo', adornoFrase:'El corazón de nuestro cumplemes ❤️'},
   {actividad:'envuelve', tipo:'juego', juego:'cerezas', dificil:true, sticker:9,
-    frase:'¡El cerezo del taller se llenó otra vez! Ahora las cerezas caen más rápido… ¿te atreves? 🍒',
-    titulo:'Atrapa las cerezas (nivel 2)', texto:'Las mismas 3 fases, pero con más cerezas que juntar, más rápido y con más carbón. ¡Tú puedes, mamá!',
+    frase:'¡Volvió la lluvia de turrones! Ahora caen más rápido… ¿te atreves? 🍬',
+    titulo:'Atrapa los turrones (nivel 2)', texto:'Las mismas 3 fases, pero con más turrones que juntar, más rápido y con más carbón. ¡Tú puedes, mamá!',
     adornoFrase:'Un mango de cristal, dulce y brillante 🥭'},
   {actividad:'hornea', tipo:'postal', postal:'arauco', lugar:'Arauco, en verano ☀️', sello:'ARAUCO',
     frase:'Llegó una postal de Arauco… ¡huele a mar! Papá dice que tú eres su Arauco 💙',
@@ -360,7 +360,7 @@ const USO_CATEGORIAS = [
   ['libritos', 'Libritos «Ábreme cuando»', /librito|leyó la página/],
   ['carta', 'Carta principal', /carta principal/],
   ['buzon', 'Buzón de Alejandro', /buzón|abrió tu carta 💌|recibió/],
-  ['juego', 'Juego Atrapa corazones', /juego|Atrapa corazones|récord/],
+  ['juego', 'Juegos (sala y Atrapa corazones)', /juego|Atrapa corazones|récord/],
   ['musica', 'Música', /^puso «|pausó la música/],
   ['recuerdos', 'Cine Alejandro', /recuerdo pixel|Cine Alejandro/],
   ['sonrisas', 'Pedir sonrisas', /pidió una sonrisa|corazones de hoy/],

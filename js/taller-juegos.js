@@ -70,19 +70,19 @@ const JUEGOS_TALLER = (() => {
   // posición del dedo/mouse en coordenadas del lienzo
   const xDe = (cv, e, W) => { const r = cv.getBoundingClientRect(); return (e.clientX - r.left) / r.width * W; };
 
-  /* ---------- 1. Atrapa las cerezas: fase 1 cerezas · fase 2 ají y helado · fase 3 regalos dorados ---------- */
+  /* ---------- 1. Atrapa los turrones (el id sigue siendo 'cerezas'): fase 1 turrones · fase 2 ají y helado · fase 3 regalos dorados ---------- */
   function cerezas(caja, op, fin) {
     const dif = !!op.dificil, W = 180, H = 220, SUELO = 198, clave = claveDe('cerezas', dif), k = dif ? 1.15 : 1;
     const FASES = [
       { meta: dif ? 10 : 8, tiempo: 25, cada: .62, vel: [42, 68], carbon: dif ? .16 : .12, aji: 0, helado: 0, oro: 0,
-        sub: 'Junta cerezas 🍒 y esquiva el carbón' },
+        sub: 'Junta turrones 🍬 y esquiva el carbón' },
       { meta: dif ? 12 : 10, tiempo: 25, cada: .56, vel: [52, 84], carbon: dif ? .17 : .13, aji: .09, helado: .07, oro: 0,
         sub: 'Ojo: el ají 🌶️ te da vuelta los controles y el helado 🍦 pone todo en cámara lenta' },
       { meta: dif ? 16 : 13, tiempo: 28, cada: .48, vel: [62, 100], carbon: dif ? .2 : .16, aji: .07, helado: .06, oro: .07,
         sub: '¡Caen regalos dorados! 🎁 Cada uno vale +3' },
     ];
     let fase = faseInicial(op, clave), F = FASES[fase];
-    const hud = cabecera(caja, `🍒 0 / ${F.meta}`, `⏱ ${mmss(F.tiempo)}`);
+    const hud = cabecera(caja, `🍬 0 / ${F.meta}`, `⏱ ${mmss(F.tiempo)}`);
     const [cv, cx] = lienzo(caja, W, H);
     caja.insertAdjacentHTML('beforeend', '<p class="tj-ayuda">Desliza el dedo para mover a Alejandro · junta 5 seguidas y te ganas una racha 🔥</p>');
     const ale = { x: W / 2, meta: W / 2, mira: false };
@@ -110,7 +110,7 @@ const JUEGOS_TALLER = (() => {
     function soltar() {
       const r = Math.random();
       const tipo = r < F.carbon ? 'carbon' : r < F.carbon + F.aji ? 'aji' : r < F.carbon + F.aji + F.helado ? 'helado'
-        : r < F.carbon + F.aji + F.helado + F.oro ? 'oro' : 'cereza';
+        : r < F.carbon + F.aji + F.helado + F.oro ? 'oro' : 'turron';
       items.push({ x: azar(12, W - 12), y: -10, v: azar(...F.vel) * k * (tipo === 'oro' ? 1.2 : 1), tipo });
     }
     function atrapar(it) {
@@ -139,6 +139,15 @@ const JUEGOS_TALLER = (() => {
       cx.fillStyle = '#ffe3ef'; cx.fillRect(x - 3, y - 4, 2, 2);
       cx.fillStyle = '#d6183a'; cx.fillRect(x, y - 8, 2, 2);
     }
+    // turrón chileno: barra de turrón blanco con maní entre dos obleas
+    function turron(x, y) {
+      x = Math.round(x); y = Math.round(y);
+      cx.fillStyle = '#8a5a2a'; cx.fillRect(x - 8, y - 5, 16, 10);
+      cx.fillStyle = '#e8c486'; cx.fillRect(x - 7, y - 4, 14, 2); cx.fillRect(x - 7, y + 2, 14, 2);
+      cx.fillStyle = '#fffaf0'; cx.fillRect(x - 7, y - 2, 14, 4);
+      cx.fillStyle = '#c98a3e'; cx.fillRect(x - 6, y, 2, 1); cx.fillRect(x - 2, y - 2, 1, 2); cx.fillRect(x + 1, y + 1, 2, 1); cx.fillRect(x + 5, y - 1, 1, 2);
+      cx.fillStyle = '#f6dca6'; cx.fillRect(x - 6, y - 4, 4, 1);
+    }
     function carbon(x, y) {
       cx.fillStyle = '#15121a'; cx.fillRect(Math.round(x - 6), Math.round(y - 5), 12, 10);
       cx.fillStyle = '#2a2630'; cx.fillRect(Math.round(x - 5), Math.round(y - 4), 10, 8);
@@ -156,7 +165,7 @@ const JUEGOS_TALLER = (() => {
     function cerezo(x, base) {
       cx.fillStyle = '#7a5232'; cx.fillRect(x - 2, base - 26, 5, 26);
       cx.fillStyle = '#4f9a48'; cx.beginPath(); cx.arc(x, base - 34, 15, 0, 7); cx.arc(x + 11, base - 28, 10, 0, 7); cx.arc(x - 10, base - 27, 9, 0, 7); cx.fill();
-      cx.fillStyle = '#d6183a'; for (const [a, b] of [[-6, -38], [4, -30], [10, -36], [-12, -28], [0, -44], [14, -26]]) cx.fillRect(x + a, base + b, 2, 2);
+      cx.fillStyle = '#fff6e0'; for (const [a, b] of [[-6, -38], [4, -30], [10, -36], [-12, -28], [0, -44], [14, -26]]) cx.fillRect(x + a, base + b, 2, 2);
     }
     function dibujar(ts, dx) {
       const g = cx.createLinearGradient(0, 0, 0, SUELO);
@@ -180,7 +189,7 @@ const JUEGOS_TALLER = (() => {
         else if (it.tipo === 'oro') {
           cx.fillStyle = `rgba(255,220,90,${.35 + Math.sin(ts / 120) * .2})`; cx.beginPath(); cx.arc(it.x, it.y, 11, 0, 7); cx.fill();
           dibAdorno(cx, adornos, 19, it.x, it.y, 16);
-        } else dibAdorno(cx, adornos, 8, it.x, it.y, 15);
+        } else turron(it.x, it.y);
       }
       const sacudida = golpe > 0 ? Math.round(Math.sin(ts / 25) * 2) : 0;
       const fila = pausa > 0 && fase > 0 ? 0 : salto > 0 ? 0 : Math.abs(dx) > 2 ? 5 : 2;
@@ -225,7 +234,7 @@ const JUEGOS_TALLER = (() => {
       items = items.filter(it => !it.fuera && it.y < H + 12);
       chispas = chispas.filter(c => (c.t -= dt) > 0);
       dibujar(ts, dx);
-      hud.izq.textContent = `🍒 ${Math.min(puntos, F.meta)} / ${F.meta}`;
+      hud.izq.textContent = `🍬 ${Math.min(puntos, F.meta)} / ${F.meta}`;
       hud.fz.textContent = `Fase ${fase + 1}/3`;
       hud.der.textContent = `⏱ ${mmss(quedan)}`;
       hud.barra.style.width = `${Math.min(100, puntos / F.meta * 100)}%`;
