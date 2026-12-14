@@ -8,6 +8,7 @@ const ATAJOS = [
   ['musicaSection', '🎵', 'Canción'],
   ['corazonesSection', '💗', 'Corazones'],
   ['juego', '🎮', 'Juego'],
+  ['cineSection', '🎬', 'Cine'],
   ['recuerdoSection', '💌', 'Recuerdo'],
   ['lettersWhenSection', '📖', 'Libritos'],
   ['buzonSection', '📬', 'Buzón'],

@@ -415,6 +415,7 @@
     if (nueva) {
       abiertas.add(String(n)); guardarSet('dallanaTaller', abiertas);
       marcarRespaldo();
+      document.dispatchEvent(new CustomEvent('taller-abierta', { detail: n }));   // el Cine Alejandro estrena los dibujos
       notificar(`abrió la puertita ${n} del taller de Alejandro 🎄 (${p.tipo}: ${p.titulo})`, 'christmas_tree');
       pintar();
       abrirRegalo(n);
@@ -509,7 +510,7 @@
     } else if (p.tipo === 'escena') {
       html = kicker(n, 'un dibujo de ustedes') + `<h2 id="tallerTitulo">${esc(p.titulo)}</h2>
         <div class="tl-marco"><img src="${esc(p.escena)}${p.escena.includes('?') ? '' : V}" alt="${esc(p.titulo)}" decoding="async"></div>
-        ${p.texto ? `<p class="tl-texto">${esc(p.texto)}</p>` : ''}${firma}<div class="tl-botones">${seguir}</div>`;
+        ${p.texto ? `<p class="tl-texto">${esc(p.texto)}</p>` : ''}${firma}<p class="tl-cine">🎬 ¡Ya está en cartelera en el <b>Cine Alejandro</b>!</p><div class="tl-botones">${seguir}</div>`;
     } else if (p.tipo === 'vale') {
       const num = TALLER.slice(0, n).filter(x => x.tipo === 'vale').length;
       html = kicker(n, 'un cupón') + `<h2 id="tallerTitulo">${esc(p.titulo)}</h2>

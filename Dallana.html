@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Kalam:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Pinyon+Script&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="Dallana.css?v=13.1">
+<link rel="stylesheet" href="Dallana.css?v=13.2">
 <link rel="manifest" href="manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -179,7 +179,7 @@
     <p class="music-hint" id="musicHint">Toca para escuchar una melodía</p>
   </section>
 
-  <section class="discovery" id="corazonesSection" aria-label="Corazones del día y recuerdos pixel">
+  <section class="discovery" id="corazonesSection" aria-label="Corazones del día">
     <img class="sticker sticker--tl" src="assets/stickers/stikers18.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="sticker sticker--tr" src="assets/stickers/stikers13.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="sticker sticker--bl perrito" src="assets/stickers/perrito2.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -188,16 +188,44 @@
     </div>
     <p id="progressLabel" class="progress-label">Cada sonrisa o carta que abras hoy llena un corazón</p>
     <div class="progress-hearts" id="progressHearts" role="img" aria-label="Corazones de hoy"></div>
-    <p id="hitoLabel" class="progress-label hito-label">Cada 5 sonrisas se desbloquea un recuerdo pixel</p>
-    <div class="pixel-hitos" id="pixelHitos" aria-label="Recuerdos pixel"></div>
     <button class="juego-abrir" id="juegoAbrir" type="button">🎮 Atrapa corazones con Alejandro <span id="juegoRecordTxt"></span></button>
+  </section>
+
+  <section class="cine-feature" id="cineSection" aria-labelledby="cineTitulo">
+    <div class="cine-cabeza">
+      <span class="chapter-kicker">03 · Tus recuerdos pixel</span>
+      <h2 id="cineTitulo">Cine Alejandro</h2>
+      <p>Funciones exclusivas para mamá. Los dibujos que salen del taller se estrenan aquí.</p>
+    </div>
+    <div class="cine" id="cine">
+      <span class="cine-letrero" role="img" aria-label="Cine Alejandro"></span>
+      <p class="cine-cartel" aria-live="polite"><small id="cineCartelSub">Hoy en función</small><span id="cineCartel">Nuestros recuerdos</span></p>
+      <div class="cine-sala">
+        <div class="cine-escenario" id="cineEscenario">
+          <img class="cine-peli" id="cinePeli" alt="" decoding="async" hidden>
+          <span class="cine-telon izq" aria-hidden="true"></span><span class="cine-telon der" aria-hidden="true"></span>
+          <span class="cine-cenefa" aria-hidden="true"></span>
+          <button class="cine-abrir" id="cineAbrir" type="button">🎟️ Abrir el telón</button>
+        </div>
+        <span class="cine-foco izq" aria-hidden="true"></span><span class="cine-foco der" aria-hidden="true"></span>
+        <button class="cine-flecha ant" id="cineAnt" type="button" aria-label="Película anterior">‹</button>
+        <button class="cine-flecha sig" id="cineSig" type="button" aria-label="Película siguiente">›</button>
+        <div class="cine-butacas" aria-hidden="true"><span class="cine-ale"><span class="ale-hoja"></span></span><span class="cine-palomitas"></span></div>
+      </div>
+      <div class="cine-boleto" id="cineBoleto" hidden>
+        <div class="cine-talon" aria-hidden="true"><b>ADMIT</b><b>ONE</b><span>♥</span></div>
+        <div class="cine-boleto-txt"><small id="cineFuncion"></small><p id="cineFrase"></p></div>
+      </div>
+    </div>
+    <p class="cine-guia">Desliza la cartelera y toca un afiche 🍿</p>
+    <div class="cine-cartelera" id="cineCartelera" role="list" aria-label="Cartelera del Cine Alejandro"></div>
   </section>
 
   <section class="memory-feature" id="recuerdoSection" aria-label="Un recuerdo para ti">
     <img class="sticker sticker--tl" src="assets/stickers/stikers.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="sticker sticker--tr" src="assets/stickers/stikers2.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="sticker sticker--br perrito" src="assets/stickers/perrito3.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
-    <span class="chapter-kicker">03 · Para hoy</span>
+    <span class="chapter-kicker">04 · Para hoy</span>
     <h2 class="memory-titulo">Un recuerdo para ti</h2>
     <div class="mazo" id="mazo">
     <span class="mazo-dorso mazo-dorso--1" aria-hidden="true"></span>
@@ -239,7 +267,7 @@
     <img class="sticker sticker--tl" src="assets/stickers/stikers14.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="sticker sticker--tr" src="assets/stickers/stikers4.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <div class="gift-head">
-      <span class="chapter-kicker">04 · Cartas para momentos</span>
+      <span class="chapter-kicker">05 · Cartas para momentos</span>
       <h2 id="lettersWhenTitle">Ábreme cuando...</h2>
       <p>No escribí estas cartas porque crea que siempre voy a saber qué decirte. Las escribí porque hay muchas cosas que quisiera compartir contigo y porque me gusta la idea de que tengas unas palabras mías para distintos momentos.</p>
       <p>No tienes que abrirlas todas, ni leerlas cuando no tengas ganas. Algunas están para hacerte compañía, otras para sacarte una sonrisa y otras simplemente para recordarte cuánto me gusta compartir esta historia contigo.</p>
@@ -258,7 +286,7 @@
     <img class="sticker sticker--tr" src="assets/stickers/stikers20.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="sticker sticker--bl perrito" src="assets/stickers/perrito4.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <div class="buzon-info">
-      <span class="chapter-kicker">05 · Correo de papá</span>
+      <span class="chapter-kicker">06 · Correo de papá</span>
       <h2 id="buzonTitulo">Buzón de papá</h2>
       <p class="buzon-estado" id="buzonEstado">Aquí llegan las cartas que papá te escribe. Alejandro te avisa apenas llega una. 🦀</p>
       <div class="buzon-escena" aria-hidden="true"><span class="pino"></span><span class="poste"></span><span class="bz"></span><span class="nieve-techo"></span><span class="sobre s1"></span><span class="sobre s2"></span><span class="sobre s3"></span></div>
@@ -279,7 +307,7 @@
     <img class="sticker sticker--tr" src="assets/stickers/stikers12.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="sticker sticker--br perrito" src="assets/stickers/perrito6.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <div class="gift-head">
-      <span class="chapter-kicker">06 · Nuestros momentos</span>
+      <span class="chapter-kicker">07 · Nuestros momentos</span>
       <h2 id="photoTitle">Mi geóloga favorita</h2>
       <p>Siempre tan linda ♡ Cuatro momentos, un montón de recuerdos y todo mi cariño en cada foto.</p>
     </div>
@@ -310,7 +338,7 @@
     <img class="sticker sticker--tl" src="assets/stickers/stikers19.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="sticker sticker--tr" src="assets/stickers/stikers1.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <div class="gift-head">
-      <span class="chapter-kicker">07 · Museo de ti</span>
+      <span class="chapter-kicker">08 · Museo de ti</span>
       <h2 id="museumTitle">Lo que admiro de ti</h2>
       <p>Una galería con obras únicas. Toca un cuadro para darlo vuelta.</p>
     </div>
@@ -328,7 +356,7 @@
     <img class="sticker sticker--tr" src="assets/stickers/stikers16.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="sticker sticker--bl" src="assets/stickers/stikers17.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="sticker sticker--br perrito" src="assets/stickers/perrito7.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
-    <span class="chapter-kicker">08 · Algo que quiero decirte</span>
+    <span class="chapter-kicker">09 · Algo que quiero decirte</span>
     <h2>Hay palabras que<br><em>merecen su momento.</em></h2>
     <button class="carta-sellada" id="openLetter" type="button" aria-label="Abrir y leer mi carta">
       <span class="carta-tulipan" aria-hidden="true"></span>
@@ -463,14 +491,6 @@
   <p class="juego-ayuda">💛 dorado +5 · 💌 carta +3 · ⭐ imán · 🛡️ escudo · 🌧️ nube: pierdes una vida<br>10 seguidos: puntos x2 · 25 seguidos: x3</p>
 </dialog>
 
-<dialog id="pixelDialog" class="pixel-dialog" aria-labelledby="pixelTitulo">
-  <button class="close" data-close="pixelDialog" aria-label="Cerrar">×</button>
-  <span class="chapter-kicker">Recuerdo pixel</span>
-  <h2 id="pixelTitulo">Un recuerdo</h2>
-  <div class="pixel-marco" id="pixelMarco"><img id="pixelImg" class="pixel-img" alt="Recuerdo nuestro en pixel art" decoding="async"></div>
-  <p id="pixelFrase"></p>
-</dialog>
-
 <dialog id="advientoDialog" class="tl-dlg" aria-labelledby="tallerTitulo">
   <button class="close" data-close="advientoDialog" aria-label="Cerrar">×</button>
   <div id="tallerCuerpo"></div>
@@ -509,23 +529,24 @@
   </div>
 </aside>
 
-<!-- Dallana.js?v=4.23 (marca de versión para las páginas viejas; súbela junto con los ?v= de js/) -->
-<script src="js/config.js?v=4.23" defer></script>
-<script src="js/base.js?v=4.23" defer></script>
-<script src="js/libritos.js?v=4.23" defer></script>
-<script src="js/secciones.js?v=4.23" defer></script>
-<script src="js/uso.js?v=4.23" defer></script>
-<script src="js/avisos.js?v=4.23" defer></script>
-<script src="js/alejandro.js?v=4.23" defer></script>
-<script src="js/animaciones.js?v=4.23" defer></script>
-<script src="js/tarjetitas.js?v=4.23" defer></script>
-<script src="js/juego.js?v=4.23" defer></script>
-<script src="js/respaldo.js?v=4.23" defer></script>
-<script src="js/navidad.js?v=4.23" defer></script>
-<script src="js/rendimiento.js?v=4.23" defer></script>
-<script src="js/taller-juegos.js?v=4.23" defer></script>
-<script src="js/taller.js?v=4.23" defer></script>
-<script src="js/menu.js?v=4.23" defer></script>
-<script src="js/inicio.js?v=4.23" defer></script>
+<!-- Dallana.js?v=4.24 (marca de versión para las páginas viejas; súbela junto con los ?v= de js/) -->
+<script src="js/config.js?v=4.24" defer></script>
+<script src="js/base.js?v=4.24" defer></script>
+<script src="js/libritos.js?v=4.24" defer></script>
+<script src="js/secciones.js?v=4.24" defer></script>
+<script src="js/uso.js?v=4.24" defer></script>
+<script src="js/avisos.js?v=4.24" defer></script>
+<script src="js/alejandro.js?v=4.24" defer></script>
+<script src="js/animaciones.js?v=4.24" defer></script>
+<script src="js/tarjetitas.js?v=4.24" defer></script>
+<script src="js/juego.js?v=4.24" defer></script>
+<script src="js/respaldo.js?v=4.24" defer></script>
+<script src="js/navidad.js?v=4.24" defer></script>
+<script src="js/rendimiento.js?v=4.24" defer></script>
+<script src="js/taller-juegos.js?v=4.24" defer></script>
+<script src="js/taller.js?v=4.24" defer></script>
+<script src="js/cine.js?v=4.24" defer></script>
+<script src="js/menu.js?v=4.24" defer></script>
+<script src="js/inicio.js?v=4.24" defer></script>
 </body>
 </html>

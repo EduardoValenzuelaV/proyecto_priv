@@ -531,17 +531,6 @@ main>header.cover{background:radial-gradient(circle,rgba(209,52,63,.08) 0 1px,tr
 .ph-corazon.lleno path{fill:#e0303f;stroke:#b8222f}
 .ph-corazon.late{animation:ph-late .65s cubic-bezier(.3,1.6,.5,1)}
 .progress-hearts.completo .ph-corazon{animation:ph-latido 1.6s ease-in-out infinite;animation-delay:calc(var(--i)*.12s)}
-.hito-label{margin:18px 0 0}
-.pixel-hitos{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.pixel-hito{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 12px;border:2px dashed var(--linea);border-radius:10px;background:var(--tarjeta);color:var(--tinta-suave);font-weight:600;font-size:14px;cursor:pointer}
-.pixel-hito.abierto{border-style:solid;border-color:var(--vino);color:var(--vino);box-shadow:3px 3px 0 var(--vino)}
-.pixel-hito.abierto:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--vino)}
-.pixel-hito-icono{font-size:13px}
-.pixel-dialog{width:min(520px,calc(100% - 20px));text-align:center}
-.pixel-dialog h2{margin:4px 44px 14px}
-.pixel-img{display:block;width:100%;max-width:440px;height:auto;margin:0 auto 14px;image-rendering:pixelated;border:4px solid var(--vino);border-radius:4px;box-shadow:6px 6px 0 rgba(120,48,40,.25)}
-.pixel-img[hidden]{display:none}
-.pixel-dialog p{margin:0 auto;max-width:420px;color:var(--tinta);font:600 22px/1.35 var(--firma)}
 @keyframes ph-late{0%{transform:scale(.6)}55%{transform:scale(1.3)}100%{transform:scale(1)}}
 @keyframes ph-latido{0%,60%,100%{transform:scale(1)}30%{transform:scale(1.14)}}
 @media (prefers-reduced-motion:reduce){.ph-corazon.late,.progress-hearts.completo .ph-corazon{animation:none}}
@@ -1133,13 +1122,6 @@ dialog#letterDialog[open]{animation:letter-dialog-in .6s cubic-bezier(.18,.8,.25
 .corazon-gigante svg{width:100%;height:100%;filter:drop-shadow(0 10px 18px rgba(180,30,50,.35))}
 @keyframes corazon-gigante{0%{opacity:0;scale:.2}12%{opacity:1;scale:1.08}22%{scale:.95}34%{scale:1.12}46%{scale:.97}58%{scale:1.1}70%{scale:1}85%{opacity:1;scale:1}100%{opacity:0;scale:1.3}}
 
-/* 4. Recuerdo pixel que se revela como foto instantánea */
-.pixel-marco{position:relative;max-width:440px;margin:0 auto 14px;overflow:hidden;border-radius:4px}
-.pixel-marco .pixel-img{margin:0 auto}
-.pixel-marco.revelando .pixel-img{animation:revelar 2.2s ease-out both}
-.pixel-marco.revelando::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.75) 48%,transparent 66%);transform:translateX(-120%);animation:brillo-foto 1.2s 1.4s ease-in-out forwards;pointer-events:none}
-@keyframes revelar{0%{filter:brightness(2.6) saturate(0) contrast(.6) blur(3px)}35%{filter:brightness(1.8) saturate(.2) contrast(.8) blur(1.5px)}100%{filter:none}}
-@keyframes brillo-foto{to{transform:translateX(120%)}}
 
 /* 6. La carta de papá se escribe sola, con plumita */
 .carta-papa-texto .pluma{display:inline-block;width:18px;height:18px;margin-left:2px;vertical-align:-2px;animation:pluma-escribe .35s ease-in-out infinite alternate}
@@ -1213,7 +1195,7 @@ main>.pegada>.cinta-album{animation:cinta-pega .45s .35s ease-out forwards}
 @keyframes toque-sube{0%{opacity:1;transform:translateY(0) scale(.6)}30%{transform:translateY(-8px) scale(1.15)}100%{opacity:0;transform:translateY(-38px) scale(.9)}}
 
 @media (prefers-reduced-motion:reduce){
-  .alejandro-sprite.sale-sobre,.nota-musica,.ph-chispa,.corazon-gigante,.pixel-marco.revelando .pixel-img,.pixel-marco.revelando::after,
+  .alejandro-sprite.sale-sobre,.nota-musica,.ph-chispa,.corazon-gigante,
   .dragon{display:none}
   .carta-papa-texto .pluma,.estrella,.fugaz,.nube,main>.pegada,main>.pegada>.cinta-album,.toque-corazon{animation:none!important}
   main>section.por-pegar,main>header.por-pegar{opacity:1;transform:none}
@@ -2532,12 +2514,6 @@ body.navidad #progressHearts .ph-corazon::before{content:"";position:absolute;le
 body.navidad #progressHearts .ph-corazon path{fill:rgba(255,255,255,.55);stroke:#d6ac55;stroke-width:1.4}
 body.navidad #progressHearts .ph-corazon.lleno path{fill:#d8273a;stroke:#9a1a28}
 body.navidad #progressHearts .ph-corazon.lleno::after{content:"";position:absolute;left:24%;top:18%;width:22%;height:16%;border-radius:50%;background:rgba(255,255,255,.75);rotate:-30deg}
-body.navidad #pixelHitos .pixel-hito{position:relative;justify-content:flex-start;padding:9px 12px 9px 30px;border:0;border-radius:4px 10px 10px 4px;color:#5a3a22;font:600 19px/1 var(--firma);
-  background:radial-gradient(circle at 15px 50%,#fbf3e8 0 4px,#8a5a36 4.5px 5.5px,transparent 6px),linear-gradient(170deg,#e2c49a,#cfa877);box-shadow:0 3px 6px -3px rgba(80,40,15,.55),inset 0 0 0 1px rgba(120,80,40,.25)}
-body.navidad #pixelHitos .pixel-hito::before{content:"";position:absolute;left:-14px;top:50%;width:24px;height:12px;margin-top:-10px;border:1.5px solid #c8343f;border-right:0;border-radius:10px 0 0 10px;border-top-color:#fff}
-body.navidad #pixelHitos .pixel-hito-icono{order:2;margin-left:auto;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:11px;background:radial-gradient(circle at 35% 30%,#e86070,#b51a2b 60%,#8e1f30);box-shadow:0 1px 2px rgba(0,0,0,.35)}
-body.navidad #pixelHitos .pixel-hito:nth-child(odd){rotate:-1.5deg}
-body.navidad #pixelHitos .pixel-hito:nth-child(even){rotate:1.2deg}
 
 /* ---------- 03 · Tarjetitas: el dorso es una tarjeta de terciopelo con filete dorado y pino ---------- */
 body.navidad .paper-dorso{border:0;border-radius:10px;
@@ -2600,3 +2576,95 @@ body.navidad .gift-head::after{background:url(assets/tulipanes/tulipan-mini.svg)
 .postal-ramo{position:absolute;z-index:3;right:-8%;bottom:-15%;width:36%;aspect-ratio:200/260;background:url(assets/tulipanes/ramo.svg) center/contain no-repeat;rotate:-24deg;filter:drop-shadow(0 8px 8px rgba(70,30,60,.3));pointer-events:none}
 .carta-tulipan{position:absolute;z-index:4;right:5%;bottom:-26%;width:16%;aspect-ratio:64/160;background:url(assets/tulipanes/tulipan.svg) center/contain no-repeat;rotate:58deg;filter:drop-shadow(0 5px 4px rgba(50,10,30,.35));pointer-events:none}
 .estante-florero{position:absolute;z-index:4;right:5%;bottom:calc(100% - 6px);width:54px;aspect-ratio:120/170;background:url(assets/tulipanes/florero.svg) center bottom/contain no-repeat;filter:drop-shadow(0 4px 4px rgba(60,30,10,.3));pointer-events:none}
+
+/* ============================================================
+   CINE ALEJANDRO (sección 03 · js/cine.js · arte: propuesta/cine.py)
+   Sala con letrero de ampolletas, cartel de letras, telón de terciopelo que se recoge (transform),
+   butacas pixel con Alejandro y sus cabritas, boleto con la frase y cartelera de afiches deslizable.
+   ============================================================ */
+.cine-feature{--tinte:var(--tono-3);--oro:#e8b54a;--oro-l:#ffe08a;--oro-d:#8a5a12;--terciopelo:#b3122a}
+.cine-cabeza{text-align:center}
+.cine-cabeza h2{margin:2px 0 6px;font-size:clamp(30px,6vw,42px)}
+.cine-cabeza p{margin:0 auto 14px;max-width:420px;color:var(--tinta-suave);font:italic 16px/1.45 var(--serif)}
+.cine{position:relative;max-width:560px;margin:0 auto;padding:14px 12px 0;border-radius:26px 26px 14px 14px;overflow:hidden;
+  background:radial-gradient(circle at 50% 118%,rgba(255,196,90,.18),transparent 55%),
+    radial-gradient(circle at 12px 12px,rgba(255,214,140,.09) 2px,transparent 2.5px) 0 0/24px 24px,
+    linear-gradient(#5c1022,#2b0710 70%,#1d040b);
+  box-shadow:0 0 0 3px var(--oro),0 0 0 7px #5c1022,0 0 0 9px rgba(232,181,74,.6),0 18px 34px rgba(60,8,20,.35)}
+.cine-letrero{position:relative;display:block;width:min(100%,330px);aspect-ratio:132/46;margin:0 auto;overflow:hidden}
+.cine-letrero::before{content:"";position:absolute;inset:0 auto 0 0;width:200%;background:url(assets/pixel/cine/letrero.png?v=1) 0 0/100% 100% no-repeat;
+  image-rendering:pixelated;animation:cine-luces 1.3s steps(2) infinite}
+@keyframes cine-luces{to{transform:translateX(-100%)}}
+.cine-cartel{margin:10px auto 0;width:min(100%,330px);padding:6px 10px 8px;text-align:center;border:3px solid var(--oro);border-radius:6px;
+  background:repeating-linear-gradient(#17111b 0 15px,#2c2532 15px 16px);box-shadow:inset 0 0 0 2px #000,0 3px 0 var(--oro-d)}
+.cine-cartel small{display:block;color:var(--oro-l);font:700 10px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.cine-cartel span{display:block;color:#fff;font:700 15px/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;text-shadow:0 0 8px rgba(255,255,255,.35)}
+.cine-sala{position:relative;margin-top:14px}
+.cine-escenario{position:relative;aspect-ratio:16/11;border-radius:48% 48% 6px 6px/16% 16% 6px 6px;overflow:hidden;
+  background:radial-gradient(circle at 50% 55%,#24131a,#0a0306 70%);
+  box-shadow:0 0 0 4px var(--oro),0 0 0 7px var(--oro-d),0 0 0 9px rgba(232,181,74,.55),inset 0 0 34px #000}
+.cine-peli{position:absolute;left:9%;top:17%;width:82%;height:74%;object-fit:cover;image-rendering:pixelated;border-radius:3px;
+  box-shadow:0 0 0 2px #f4ecd8,0 0 26px rgba(255,238,190,.38)}
+.cine-cenefa{position:absolute;z-index:3;left:0;right:0;top:0;height:19%;pointer-events:none;
+  background:radial-gradient(circle at 50% 0,#c8253a 0 12px,var(--oro) 12px 14.5px,transparent 15px) 0 100%/26px 15px repeat-x,
+    linear-gradient(#5e0a16,#a01226 55%,#c8253a) top/100% 72% no-repeat}
+.cine-cenefa::after{content:"";position:absolute;left:0;right:0;top:66%;height:4px;background:repeating-linear-gradient(90deg,var(--oro-l) 0 4px,var(--oro) 4px 8px);box-shadow:0 1px 0 var(--oro-d)}
+.cine-telon{position:absolute;z-index:2;top:0;bottom:0;width:51%;pointer-events:none;
+  background:linear-gradient(transparent 92%,var(--oro) 92% 95.5%,var(--oro-d) 95.5%),
+    linear-gradient(90deg,rgba(0,0,0,.28),transparent 25% 75%,rgba(0,0,0,.28)),
+    repeating-linear-gradient(90deg,#6e0b1a 0 3px,#a3122a 3px 10px,#d93a4c 10px 13px,#b3122a 13px 20px,#7e0f1d 20px 24px);
+  transition:transform .75s cubic-bezier(.65,.05,.3,1)}
+.cine-telon.izq{left:0;transform-origin:0 50%}
+.cine-telon.der{right:0;transform-origin:100% 50%}
+.cine-telon::after{content:"";position:absolute;top:56%;width:12px;height:22px;border-radius:40% 40% 4px 4px;background:linear-gradient(var(--oro-l),var(--oro) 60%,var(--oro-d));
+  box-shadow:0 2px 3px rgba(0,0,0,.4);opacity:0;transition:opacity .3s .5s}
+.cine-telon.izq::after{right:-3px}.cine-telon.der::after{left:-3px}
+.cine-escenario.abierto .cine-telon{transform:scaleX(.14)}
+.cine-escenario.abierto .cine-telon::after{opacity:1}
+.cine-foco{position:absolute;z-index:4;top:-10px;width:46%;height:105%;pointer-events:none;opacity:.55;transition:opacity .6s;
+  background:linear-gradient(rgba(255,236,170,.3),rgba(255,236,170,0) 80%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}
+.cine-foco.izq{left:-6%;rotate:-24deg;transform-origin:50% 0}
+.cine-foco.der{right:-6%;rotate:24deg;transform-origin:50% 0}
+.cine-escenario.abierto~.cine-foco{opacity:.25}
+.cine-abrir{position:absolute;z-index:5;left:50%;top:56%;translate:-50% -50%;padding:12px 20px;border:2px solid #fff3c4;border-radius:999px;cursor:pointer;white-space:nowrap;
+  background:linear-gradient(var(--oro-l),var(--oro));color:#5a1a10;font:700 15px var(--sans);box-shadow:0 4px 0 var(--oro-d),0 10px 22px rgba(0,0,0,.45)}
+.cine-abrir:active{translate:-50% calc(-50% + 3px);box-shadow:0 1px 0 var(--oro-d),0 6px 14px rgba(0,0,0,.45)}
+.cine-abrir[hidden]{display:none}
+.cine-flecha{position:absolute;z-index:6;top:38%;width:38px;height:38px;padding:0;border:2px solid #fff3c4;border-radius:50%;cursor:pointer;
+  background:linear-gradient(var(--oro-l),var(--oro));color:#5a1a10;font:700 26px/1 var(--serif);box-shadow:0 3px 0 var(--oro-d),0 6px 12px rgba(0,0,0,.4)}
+.cine-flecha.ant{left:-6px}.cine-flecha.sig{right:-6px}
+.cine-butacas{position:relative;z-index:5;height:66px;margin:-22px -12px 0;pointer-events:none}
+.cine-butacas::after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:44px;
+  background:url(assets/pixel/cine/butacas.png?v=1) 50% 100%/56px 44px repeat-x;image-rendering:pixelated;filter:drop-shadow(0 -3px 4px rgba(0,0,0,.35))}
+.cine-ale{--hoja:url(assets/pixel/alejandro.png?v=5);--fila:6;--vel:1.2s;position:absolute;z-index:1;left:22%;bottom:34px;width:86px;height:103px;margin-left:-43px}
+.cine-palomitas{position:absolute;z-index:3;left:calc(22% + 24px);bottom:30px;width:28px;height:34px;background:url(assets/pixel/cine/palomitas.png?v=1) 0 0/100% 100%;image-rendering:pixelated;rotate:8deg}
+.cine-boleto{position:relative;display:flex;margin:14px 2px 16px;border-radius:10px;background:#fff5d6;box-shadow:0 3px 0 #c99a3e,0 8px 16px rgba(0,0,0,.3);
+  -webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;
+  animation:cine-boleto .55s cubic-bezier(.2,.9,.3,1.2) both}
+.cine-boleto[hidden]{display:none}
+@keyframes cine-boleto{from{opacity:0;transform:translateY(16px) rotate(-2deg)}}
+.cine-talon{flex:none;display:flex;flex-direction:column;justify-content:center;gap:2px;width:68px;padding-left:8px;text-align:center;border-right:2px dashed #c99a3e;
+  background:linear-gradient(var(--oro-l),var(--oro));color:#5a1a10;font:700 11px/1.1 var(--sans);letter-spacing:.14em}
+.cine-talon span{color:#c8323c;font-size:15px}
+.cine-boleto-txt{flex:1;padding:10px 16px 12px 12px}
+.cine-boleto-txt small{display:block;color:#a06a1e;font:700 10px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.cine-boleto-txt p{margin:2px 0 0;color:#3a2016;font:600 21px/1.25 var(--firma)}
+.cine-guia{margin:16px 0 0;text-align:center;color:var(--tinta-suave);font:600 13px var(--sans)}
+.cine-cartelera{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px;padding:16px 18px 20px;scrollbar-width:none;overscroll-behavior-x:contain}
+.cine-cartelera::-webkit-scrollbar{display:none}
+.cine-afiche{flex:0 0 132px;scroll-snap-align:center;position:relative;padding:6px 6px 9px;border:0;border-radius:6px;cursor:pointer;text-align:center;color:#3a2016;font:inherit;
+  background:#fffaf0;rotate:var(--r);box-shadow:0 0 0 3px var(--oro),0 0 0 5px #5c1022,0 8px 14px rgba(60,10,20,.28);transition:translate .2s,box-shadow .2s}
+.cine-afiche:active{translate:0 2px}
+.cine-afiche-marco{position:relative;display:block;aspect-ratio:5/6;overflow:hidden;border-radius:3px;background:#1b0a10}
+.cine-afiche-img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.cine-afiche b{display:block;margin:7px 2px 2px;font:600 13px/1.15 var(--serif)}
+.cine-afiche small{display:block;color:#c8323c;font:700 9.5px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase}
+.cine-afiche.activo{translate:0 -6px;box-shadow:0 0 0 3px #c8323c,0 0 0 6px var(--oro-l),0 12px 18px rgba(60,10,20,.35)}
+.cine-afiche.activo::before{content:"▶ En pantalla";position:absolute;z-index:2;top:-12px;left:50%;translate:-50% 0;padding:3px 9px;border-radius:999px;background:#c8323c;color:#fff;font:700 9px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.cine-cinta{position:absolute;top:10px;right:-26px;width:100px;padding:3px 0;rotate:38deg;text-align:center;background:#c8323c;color:#fff;font:700 9px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 2px 0 #7e0f1d}
+.cine-afiche.bloqueada .cine-afiche-img{filter:brightness(.13) saturate(0)}
+.cine-afiche.bloqueada .cine-afiche-marco::after{content:"🔒";position:absolute;inset:0;display:grid;place-items:center;font-size:30px}
+.cine-afiche.bloqueada b{color:#7a6a72}
+.cine-afiche.sacude{animation:adv-sacude .45s ease}
+@media (prefers-reduced-motion:reduce){.cine-telon,.cine-foco{transition:none}.cine-letrero::before,.cine-boleto{animation:none}}

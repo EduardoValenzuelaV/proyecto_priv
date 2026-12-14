@@ -152,14 +152,6 @@ function corazonGigante() {
   }, 950);
 }
 
-/* 4. El recuerdo pixel se revela como una foto instantánea */
-function revelarRecuerdo() {
-  const m = $('pixelMarco'); if (!m || !animarMucho()) return;
-  m.classList.remove('revelando'); void m.offsetWidth; m.classList.add('revelando');
-  setTimeout(() => m.classList.remove('revelando'), 2800);
-}
-
-
 /* 6. La carta de papá se escribe sola, letra por letra, con una plumita (toca la carta para verla entera) */
 let escrituraId = 0;
 const PLUMA_SVG = pixelSVG(['......oo', '.....owo', '....owo.', '...owo..', '..owo...', '.oo.....', 'oo......', 'o.......'], { o: '#5a3a2a', w: '#fffaf2' });

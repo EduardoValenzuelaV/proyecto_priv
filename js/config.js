@@ -347,7 +347,7 @@ const USO_CATEGORIAS = [
   ['buzon', 'Buzón de Alejandro', /buzón|abrió tu carta 💌|recibió/],
   ['juego', 'Juego Atrapa corazones', /juego|Atrapa corazones|récord/],
   ['musica', 'Música', /^puso «|pausó la música/],
-  ['recuerdos', 'Recuerdos pixel', /recuerdo pixel/],
+  ['recuerdos', 'Cine Alejandro', /recuerdo pixel|Cine Alejandro/],
   ['sonrisas', 'Pedir sonrisas', /pidió una sonrisa|corazones de hoy/],
   ['mensajeDia', 'Mensaje del día', /mensaje del día/],
   ['adviento', 'Calendario de adviento', /puertita/],

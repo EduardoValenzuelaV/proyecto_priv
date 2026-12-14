@@ -164,7 +164,7 @@ const SVG_CORAZON = '<svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 20
      Si `imagen` está vacía, sale como "lo estoy dibujando".
    ============================================================ */
 const CORAZONES_POR_DIA = 10;
-const SONRISAS_POR_RECUERDO = 5;
+// recuerdos pixel: están todos en cartelera en el Cine Alejandro (js/cine.js); los del taller se suman al abrir su puertita
 const HITOS_PIXEL = [
   { titulo: 'Nuestro primer cumplemes', imagen: 'assets/pixel/lluvia.gif', frase: 'Recuerdo de cómo corrimos bajo la lluvia en nuestro primer cumplemes.' },
   { titulo: 'Nuestro almuerzo de nuestro cumplemes', imagen: 'assets/pixel/cena.gif', frase: 'El Eduardo se llenó con las papas y no pudo comer más carne :(' },
@@ -174,8 +174,7 @@ const HITOS_PIXEL = [
   { titulo: 'Los patitos de la pasarela', imagen: 'assets/pixel/pasarela.gif', frase: '' },
   { titulo: 'La pregunta en la pasarela', imagen: 'assets/pixel/pasarela2.gif', frase: '' },
   { titulo: 'De la mano por la UdeC', imagen: 'assets/pixel/udec.gif?v=1', frase: 'Caminando juntitos por la U, con el Campanil mirándonos.' }
-].map((h, i) => ({ ...h, sonrisas: (i + 1) * SONRISAS_POR_RECUERDO }));
-const txtSonrisas = n => n === 1 ? '1 sonrisa' : `${n} sonrisas`;
+];
 const hoyLocal = () => new Date().toLocaleDateString('en-CA');
 
 let sonrisas = 0;
@@ -218,12 +217,6 @@ function sumarSonrisa() {
   try { localStorage.setItem('dallanaSonrisas', String(sonrisas)); } catch {}
   sumarCorazon();
   actualizarProgreso();
-  const hito = HITOS_PIXEL.find(h => h.sonrisas === sonrisas);
-  if (hito) {
-    notificar(`desbloqueó un recuerdo pixel con ${txtSonrisas(sonrisas)}: «${hito.titulo}»`, 'tada');
-    setTimeout(() => abrirHitoPixel(hito, true), 1300);
-    alejandroReacciona('aplaudir', 2400);
-  }
 }
 
 function pintarCorazones(llenos, total) {
@@ -259,56 +252,6 @@ function actualizarProgreso() {
     else if (hoy < CORAZONES_POR_DIA) label.textContent = `Llevas ${hoy} de ${CORAZONES_POR_DIA} corazones hoy`;
     else label.textContent = '¡Llenaste tus corazones de hoy! Mañana se vuelven a llenar ♥';
   }
-  const hl = $('hitoLabel');
-  if (hl) {
-    const proximo = HITOS_PIXEL.find(h => h.sonrisas > sonrisas);
-    if (proximo) {
-      const f = proximo.sonrisas - sonrisas;
-      hl.textContent = `Te ${f === 1 ? 'falta' : 'faltan'} ${txtSonrisas(f)} para el próximo recuerdo pixel`;
-    } else hl.textContent = '¡Desbloqueaste todos los recuerdos pixel! ♥';
-  }
-  pintarHitos();
-}
-
-function pintarHitos() {
-  const host = $('pixelHitos'); if (!host) return;
-  host.innerHTML = '';
-  HITOS_PIXEL.forEach((h, i) => {
-    const abierto = sonrisas >= h.sonrisas;
-    const faltan = h.sonrisas - sonrisas;
-    const txtFaltan = `${faltan === 1 ? 'falta' : 'faltan'} ${txtSonrisas(faltan)}`;
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'pixel-hito' + (abierto ? ' abierto' : '');
-    b.innerHTML = `<span class="pixel-hito-icono" aria-hidden="true">${abierto ? (h.imagen ? '▶' : '✏') : '🔒'}</span><span>Recuerdo ${i + 1}</span>`;
-    b.setAttribute('aria-label', abierto ? `Ver el recuerdo ${i + 1}: ${h.titulo}` : `Recuerdo ${i + 1} bloqueado: ${txtFaltan}`);
-    b.onclick = () => {
-      if (!abierto) {
-        const hl = $('hitoLabel');
-        if (hl) hl.textContent = `El recuerdo ${i + 1} se abre con ${txtSonrisas(h.sonrisas)}: ${txtFaltan} 🔒`;
-        return;
-      }
-      abrirHitoPixel(h);
-    };
-    host.append(b);
-  });
-}
-
-function abrirHitoPixel(h, celebrar = false) {
-  const dlg = $('pixelDialog'); if (!dlg) return;
-  if (dlg.open) dlg.close();
-  const t = $('pixelTitulo'); if (t) t.textContent = h.titulo;
-  const img = $('pixelImg');
-  if (img) { img.hidden = !h.imagen; if (h.imagen) img.src = h.imagen; }
-  revelarRecuerdo();
-  const frase = $('pixelFrase');
-  if (frase) {
-    frase.textContent = h.imagen ? (h.frase || '') : 'Este recuerdo lo estoy dibujando para ti. Vuelve pronto ✏️';
-    frase.hidden = !frase.textContent;
-  }
-  if (celebrar) lanzarCelebracion();
-  dlg.showModal();
-  notificar(`vio el recuerdo pixel «${h.titulo}»`, 'art');
 }
 
 /* ============================================================
