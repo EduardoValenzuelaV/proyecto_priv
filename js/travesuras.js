@@ -1,7 +1,7 @@
 /* ============================================================
    TRAVESURAS DE ALEJANDRO en la ventana del taller.
-   travesurasTaller(ventana) anima una ventana .adv-ventana (con .adv-tallercito adentro): cada 40 s mientras
-   se ve (o al tocarla) Alejandro hace una travesura, sin repetir hasta que pasen todas.
+   travesurasTaller(ventana) anima una ventana .adv-ventana (con .adv-tallercito adentro): mientras se ve, una
+   travesura tras otra con 5 s de pausa entre ellas (o al tocarla) Alejandro hace una travesura, sin repetir hasta que pasen todas.
    La usan js/taller.js (en diciembre, dentro de la casita) y js/sala.js (el resto del año, en la sala de juegos).
    Arte: propuesta/taller_travesuras.py y propuesta/taller_peliculas.py.
    ============================================================ */
@@ -311,10 +311,10 @@ const travesurasTaller = (() => {
       await w(2600);
     }
 
-    // Se pasan solas, una cada 40 s, en orden aleatorio: se baraja la lista completa y no se repite
+    // Se pasan solas, una tras otra (5 s de pausa), en orden aleatorio: se baraja la lista completa y no se repite
     // ninguna hasta que pasen todas (y la primera de la nueva vuelta nunca es la última que se vio).
     const f = new Date(), anoNuevoCerca = (f.getMonth() === 11 && f.getDate() >= 26) || f.getMonth() === 0;
-    const obras = [grunon, trampas, expreso, plumas, duende, pascuero, lucecitas, lengua, gremlins, frosty, carteles, ...(anoNuevoCerca ? [anoNuevo] : [])], CADA = 40000;
+    const obras = [grunon, trampas, expreso, plumas, duende, pascuero, lucecitas, lengua, gremlins, frosty, carteles, ...(anoNuevoCerca ? [anoNuevo] : [])], PAUSA = 5000;   // 5 s de respiro entre una travesura y la siguiente
     let bolsa = [], ultima = null, corriendo = false, visible = false, reloj = 0;
     const siguiente = () => {
       if (!bolsa.length) {
@@ -327,12 +327,11 @@ const travesurasTaller = (() => {
       if (corriendo) return;
       if (document.hidden || !visible) return;
       corriendo = true; clearTimeout(reloj); v.classList.add('jugando');
-      const inicio = Date.now();
       try { await siguiente()(); } catch {}
       decir(''); vivos.forEach(e => e.remove()); vivos = [];
       await w(400); v.classList.remove('jugando'); corriendo = false;
-      // una travesura cada 40 s (contando desde que empezó la anterior)
-      if (visible) reloj = setTimeout(jugar, Math.max(1500, CADA - (Date.now() - inicio)));
+      // la siguiente sale 5 s después de que termina esta
+      if (visible) reloj = setTimeout(jugar, PAUSA);
     }
     v.addEventListener('click', () => { visible = true; if (!corriendo && typeof anotar === 'function') anotar('tocó la ventana del taller para ver una travesura'); jugar(); });
     document.addEventListener('visibilitychange', () => { clearTimeout(reloj); if (!document.hidden && visible && !corriendo) reloj = setTimeout(jugar, 1500); });

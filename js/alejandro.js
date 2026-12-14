@@ -11,7 +11,7 @@ const NOVEDADES = {
     '🕹️ ¡Y abrí una sala de juegos! Están todos mis minijuegos juntos y cuento cada vez que ganas. Los del taller se suman cuando abres su puertita',
     '🍬 En mi juego del taller ya no caen cerezas: ¡ahora llueven turrones! Papá dice que son tus favoritos',
     '📺 Vi películas navideñas y aprendí travesuras nuevas 😇 Dragoncitos, un muñeco de nieve, carteles… ¡y 25.000 lucecitas!',
-    '🪟 ¿Cómo funcionan? Mientras miras la ventana de mi taller hago una travesura cada 40 segundos; si la tocas, empiezo una al tiro. No repito ninguna hasta que las veas todas 🦀'
+    '🪟 ¿Cómo funcionan? Mientras miras la ventana de mi taller hago una travesura tras otra: termino una y a los 5 segundos empiezo la siguiente (si la tocas, parto al tiro). No repito ninguna hasta que las veas todas 🦀'
   ]
 };
 let alejandroPaso = 0;

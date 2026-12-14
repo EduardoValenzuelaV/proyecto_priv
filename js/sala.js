@@ -27,17 +27,22 @@
     return out;
   }
 
+  const PORTADA = { corazones: 'corazones', 'cerezas': 'turrones', 'cerezas+': 'turrones2', regalos: 'regalos', trineo: 'trineo', memorice: 'memorice', arbol: 'arbol' };
+  const corto = t => String(t).replace(/\s*\(nivel 2\)/i, '');
   function maquina(j, k) {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'sala-maquina' + (j.bloqueado ? ' bloqueada' : '');
     b.style.setProperty('--c', COLORES[k % COLORES.length]);
-    b.innerHTML = '<span class="sala-marquesina"></span><span class="sala-pantalla"><i></i></span><b></b><small></small><span class="sala-mandos" aria-hidden="true"><i></i><s></s><s></s></span>';
-    b.querySelector('.sala-marquesina').textContent = j.bloqueado ? '★ ★ ★' : j.p?.dificil ? 'NIVEL 2' : 'ARCADE';
-    b.querySelector('.sala-pantalla i').textContent = j.bloqueado ? '🔒' : j.icono;
-    b.querySelector('b').textContent = j.bloqueado ? 'Próximamente' : j.titulo;
-    b.querySelector('small').textContent = j.bloqueado ? `se abre en la puertita ${j.dia}`
-      : j.record ? `🏆 récord: ${j.record}` : j.victorias ? `🏆 ${j.victorias} ${j.victorias === 1 ? 'victoria' : 'victorias'}`
-      : j.ganado ? '🏆 ganado en el taller' : '▶ ¡a jugar!';
+    b.innerHTML = '<span class="sala-marquesina"><b></b></span><span class="sala-pantalla"><img alt="" decoding="async" loading="lazy"><em></em></span>'
+      + '<span class="sala-panel" aria-hidden="true"><i></i><s></s><s></s></span><span class="sala-placa"></span>';
+    b.querySelector('.sala-marquesina b').textContent = j.bloqueado ? '¿¿ ??' : corto(j.titulo);
+    const img = b.querySelector('img'), em = b.querySelector('em');
+    if (j.bloqueado) { img.remove(); em.textContent = `🔒 puertita ${j.dia}`; }
+    else { img.src = `assets/pixel/sala/${PORTADA[j.id] || 'corazones'}.png?v=1`; em.textContent = j.p?.dificil ? 'NIVEL 2' : ''; if (!em.textContent) em.remove(); }
+    b.querySelector('.sala-placa').textContent = j.bloqueado ? 'PRÓXIMAMENTE'
+      : j.record ? `🏆 RÉCORD ${j.record}` : j.victorias ? `🏆 ${j.victorias} ${j.victorias === 1 ? 'VICTORIA' : 'VICTORIAS'}`
+      : j.ganado ? '🏆 GANADO EN EL TALLER' : '▶ JUGAR';
+    b.setAttribute('aria-label', j.bloqueado ? `Juego bloqueado: se abre en la puertita ${j.dia}` : `Jugar ${j.titulo}`);
     b.addEventListener('click', () => jugar(j));
     return b;
   }
