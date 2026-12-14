@@ -4,12 +4,12 @@
    Se abre solo una vez por versión; después se puede tocar a Alejandro para volver a verlas.
    ============================================================ */
 const NOVEDADES = {
-  version: '2026-12-13c',
+  version: '2026-12-14',
   mensajes: [
-    '🎁 ¡Mamá! Ahora cada puertita nueva de mi taller es un regalo de verdad… tócalo y mira quién salta de adentro 🦀',
-    '🎄 Tu árbol ahora vive en mi taller, al lado de la ventana y el ventilador. Cada adorno que ganas lo cuelgo yo mismo… ¡y lo puedes girar con el dedo!',
-    '✉️ Las postales brillan como holograma y se dan vuelta, y los cupones salen de mi imprenta directo a tu billetera 🎟️',
-    '🎆 Y el 24… mejor no te cuento. Solo te digo: mira el cielo ✨'
+    '🎬 ¡Mamá! Abrí mi propio cine: el Cine Alejandro. Ahí están todos nuestros recuerdos pixel, ya no tienes que regalarme sonrisas para verlos 🍿',
+    '🎟️ Y cada película que sale de una puertita del taller se estrena en mi cine. Si ves la cinta de «¡Estreno!», es que hay una nueva esperándote',
+    '📖 En «Nuestros momentos» ahora hay un álbum de verdad: tócale la tapa de terciopelo y pasa las hojas con el dedo. Lo decoré yo mismo con tulipanes 🌷',
+    '📺 Y estuve viendo películas navideñas… y aprendí travesuras nuevas 😇 Mira la ventana de mi taller: dragoncitos, un muñeco de nieve, carteles… ¡y 25.000 lucecitas!'
   ]
 };
 let alejandroPaso = 0;
