@@ -9,7 +9,9 @@ const NOVEDADES = {
     '🎬 ¡Mamá! Abrí mi propio cine: el Cine Alejandro. Ahí están todos nuestros recuerdos pixel, ya no tienes que regalarme sonrisas para verlos 🍿',
     '🎟️ Y cada película que sale de una puertita del taller se estrena en mi cine. Si ves la cinta de «¡Estreno!», es que hay una nueva esperándote',
     '📖 En «Nuestros momentos» ahora hay un álbum de verdad: tócale la tapa de terciopelo y pasa las hojas con el dedo. Lo decoré yo mismo con tulipanes 🌷',
-    '📺 Y estuve viendo películas navideñas… y aprendí travesuras nuevas 😇 Mira la ventana de mi taller: dragoncitos, un muñeco de nieve, carteles… ¡y 25.000 lucecitas!'
+    '📺 Y estuve viendo películas navideñas… y aprendí travesuras nuevas 😇 Mira la ventana de mi taller: dragoncitos, un muñeco de nieve, carteles… ¡y 25.000 lucecitas!',
+    '🪟 ¿Cómo funcionan? Mientras miras la ventana de mi taller, hago una travesura cada 40 segundos. ¿No quieres esperar? Tócala y empiezo una al tiro',
+    '🎲 Son 11 travesuras y salen en desorden, pero no repito ninguna hasta que las veas todas. ¡A ver si las encuentras! 🦀'
   ]
 };
 let alejandroPaso = 0;

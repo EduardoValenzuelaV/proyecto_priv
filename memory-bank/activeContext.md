@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Ronda 16 (en main): **álbum de fotos** en «07 · Nuestros momentos» (`js/album.js`, `#album`): tapa de terciopelo con foto ovalada, lazo lila y tulipanes; al tocarla se abre un libro de hojas que se pasan (‹ › o deslizando). Hojas en `ALBUM` de `js/config.js` (`{foto,palabra}` o `{collage:[3 fotos],palabra}`), tapa en `TAPA_ALBUM`; la última hoja es «continuará…». pesebre.jpg queda fuera (es regalo del día 16). Medidas del álbum en unidades `--u` (ancho/390, contenedor `.alb-mesa`). Encaje en `assets/album/encaje.svg` (`propuesta/album_svg.py`). Ronda 15: Cine Alejandro (sección 03).
+**Current focus**: Ronda 17 (en main): 5 travesuras «de película» en la ventana del taller (`js/taller.js`: lucecitas, lengua, gremlins, frosty, carteles; arte en `propuesta/taller_peliculas.py` → `travesuras2.png`, `poste.png`, `muneco.png`; dragoncitos desde `dragones.png`). Son 11 en total, una cada 40 s o al tocar la ventana. NOVEDADES `2026-12-14` (6 globos: cine, estrenos, álbum, travesuras y cómo funcionan). Ronda 16: álbum de fotos en «07 · Nuestros momentos» (`js/album.js`, `ALBUM`/`TAPA_ALBUM` en config.js). Ronda 15: Cine Alejandro.
 
 **In progress**:
 
