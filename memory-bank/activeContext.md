@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Ronda 17 (en main): 5 travesuras «de película» en la ventana del taller (`js/taller.js`: lucecitas, lengua, gremlins, frosty, carteles; arte en `propuesta/taller_peliculas.py` → `travesuras2.png`, `poste.png`, `muneco.png`; dragoncitos desde `dragones.png`). Son 11 en total, una cada 40 s o al tocar la ventana. NOVEDADES `2026-12-14` (6 globos: cine, estrenos, álbum, travesuras y cómo funcionan). Ronda 16: álbum de fotos en «07 · Nuestros momentos» (`js/album.js`, `ALBUM`/`TAPA_ALBUM` en config.js). Ronda 15: Cine Alejandro.
+**Current focus**: Ronda 18 (en main): **Sala de juegos** «04 · Sala de juegos» (`js/sala.js`, `#salaSection`, diálogo `#salaDialog`): una maquinita arcade por juego (Atrapa corazones + los de TALLER, uno por juego/nivel; en diciembre se desbloquean al abrir su puertita; no da stickers). Atajo «🎮 Juegos» → sala. El juego 'cerezas' ahora es «Atrapa los turrones» (id interno sigue 'cerezas'). Secciones 05–10 renumeradas. NOVEDADES `2026-12-14b`. Ronda 17: travesuras de película en el taller.
 
 **In progress**:
 
