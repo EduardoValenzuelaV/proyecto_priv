@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Ronda 24 (en rama, esperando aprobación): 6 disfraces nuevos de temporada en `propuesta/disfraces2.py` (categoría 'Temporadas': calabaza, vampirito, ramo-de-tulipanes, lentes-de-corazon, fiesta-de-ano-nuevo, brindis; hojas en assets/pixel/disfraces/, ~37 KB c/u, solo se cargan al usarse) registrados en DISFRACES (alejandro.js) y en TEMPORADAS. Detalles nuevos: arañita que baja de la telaraña (telaraña sobre los stickers, z-index 7), brillo detrás de las calabazas, fantasmita que se asoma (solo ≥900px), cartitas y globos de corazón en la portada de San Valentín, serpentinas y copas grandes en Año Nuevo. CSS v14.3, JS v4.35, caché v4.59. Ronda 23: temporadas automáticas.
+**Current focus**: Ronda 24 (en main): 6 disfraces nuevos de temporada en `propuesta/disfraces2.py` (categoría 'Temporadas': calabaza, vampirito, ramo-de-tulipanes, lentes-de-corazon, fiesta-de-ano-nuevo, brindis; hojas en assets/pixel/disfraces/, ~37 KB c/u, solo se cargan al usarse) registrados en DISFRACES (alejandro.js) y en TEMPORADAS. Detalles nuevos: arañita que baja de la telaraña (telaraña sobre los stickers, z-index 7), brillo detrás de las calabazas, fantasmita que se asoma (solo ≥900px), cartitas y globos de corazón en la portada de San Valentín, serpentinas y copas grandes en Año Nuevo. CSS v14.3, JS v4.35, caché v4.59. Ronda 23: temporadas automáticas.
 
 **In progress**:
 
