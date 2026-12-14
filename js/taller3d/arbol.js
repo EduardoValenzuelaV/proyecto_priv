@@ -26,9 +26,15 @@ export async function montar(host, { abiertos = [], nuevo = 0, completo = false,
   const { scene, camera } = M;
   const rnd = azar(21);
   const tiene = new Set(abiertos.map(Number));
-  const estrellaPuesta = tiene.has(24);
+  // desde Nochebuena (24 de diciembre) la estrella va en la punta aunque la puertita 24 no se haya abierto;
+  // la primera vez que se ve el árbol desde ese día, llega volando
+  const hoyF = new Date(), diaEstrella = (hoyF.getMonth() === 11 && hoyF.getDate() >= 24) || hoyF.getMonth() === 0;
+  const estrellaPuesta = tiene.has(24) || diaEstrella;
   const nuevoAdorno = nuevo >= 1 && nuevo <= 23 && tiene.has(nuevo) ? nuevo : 0;
-  const llegaEstrella = nuevo === 24 && estrellaPuesta;
+  let llegaEstrella = nuevo === 24 && estrellaPuesta;
+  if (!llegaEstrella && diaEstrella && !tiene.has(24)) {
+    try { const k = 'dallanaEstrellaVista', ano = String(hoyF.getMonth() === 0 ? hoyF.getFullYear() - 1 : hoyF.getFullYear()); if (localStorage.getItem(k) !== ano) { llegaEstrella = true; localStorage.setItem(k, ano); } } catch {}
+  }
   // orden en que se van poniendo (el nuevo queda para el final)
   const orden = [...tiene].filter(d => d >= 1 && d <= 23 && d !== nuevoAdorno).sort((a, b) => a - b);
   const total = orden.length + (nuevoAdorno ? 1 : 0);
@@ -145,10 +151,22 @@ export async function montar(host, { abiertos = [], nuevo = 0, completo = false,
     .map(([{ p }, a, [x, z], ry, desde]) => { const r = regaloCerrado({ ancho: a, alto: a * .78, papel: PAPELES[p], raso: p === 2 ? rasoBlanco : raso }); r.position.set(x, 0, z); r.rotation.y = ry; r.visible = false; fusionarEstaticos(r); scene.add(r); return { r, desde }; });
 
   // estrella de la punta
-  const forma = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? .12 : .29; forma[i ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r); }
-  const geoEst = new THREE.ExtrudeGeometry(forma, { depth: .06, bevelEnabled: true, bevelThickness: .035, bevelSize: .03, bevelSegments: 4 }); geoEst.center();
-  const matEst = new THREE.MeshPhysicalMaterial({ color: '#ffcf4a', metalness: 1, roughness: .18, emissive: '#ffb020', emissiveIntensity: .25, clearcoat: 1 });
+  // estrella de cristal dorado con facetas (cada punta tiene dos caras que brillan distinto), halo, rayos y una luz cálida
+  const PTS = Array.from({ length: 10 }, (_, i) => { const a = Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? .13 : .32; return [Math.cos(a) * r, Math.sin(a) * r]; });
+  const vEst = [];
+  for (let i = 0; i < 10; i++) { const [x1, y1] = PTS[i], [x2, y2] = PTS[(i + 1) % 10]; vEst.push(0, 0, .11, x1, y1, 0, x2, y2, 0, 0, 0, -.11, x2, y2, 0, x1, y1, 0); }
+  const geoEst = new THREE.BufferGeometry(); geoEst.setAttribute('position', new THREE.Float32BufferAttribute(vEst, 3)); geoEst.computeVertexNormals();
+  const matEst = new THREE.MeshPhysicalMaterial({ color: '#ffd35a', metalness: .9, roughness: .1, emissive: '#ffb020', emissiveIntensity: .45, clearcoat: 1, clearcoatRoughness: .05, side: THREE.DoubleSide });
   const estrella = new THREE.Mesh(geoEst, matEst); estrella.visible = false; estrella.userData.dia = 24; scene.add(estrella);
+  const brillo = (clave, dibujar) => new THREE.Sprite(new THREE.SpriteMaterial({ map: texturaCanvas(128, 128, dibujar, { clave }), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
+  const halo = brillo('estrella-halo', (g, w, h) => { const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    r.addColorStop(0, 'rgba(255,244,200,.95)'); r.addColorStop(.22, 'rgba(255,214,120,.55)'); r.addColorStop(.55, 'rgba(255,170,60,.15)'); r.addColorStop(1, 'rgba(255,160,40,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); });
+  const rayos = brillo('estrella-rayos', (g, w, h) => { g.translate(w / 2, h / 2);
+    for (let i = 0; i < 12; i++) { g.rotate(Math.PI / 6); const l = i % 2 ? w * .3 : w * .48, gr = g.createLinearGradient(0, 0, 0, -l); gr.addColorStop(0, 'rgba(255,236,170,.9)'); gr.addColorStop(1, 'rgba(255,200,90,0)');
+      g.fillStyle = gr; g.beginPath(); g.moveTo(-2.2, 0); g.lineTo(0, -l); g.lineTo(2.2, 0); g.fill(); } });
+  halo.scale.setScalar(1.5); rayos.scale.setScalar(2.1); halo.renderOrder = rayos.renderOrder = 5;
+  const luzEst = new THREE.PointLight('#ffd27a', 0, 2.6, 1.6);
+  estrella.add(halo, rayos, luzEst);
   const CIMA = new THREE.Vector3(0, BASE + ALTO + .16, 0);
 
   // Alejandro duende, al lado del árbol
@@ -261,8 +279,13 @@ export async function montar(host, { abiertos = [], nuevo = 0, completo = false,
         else { const b = tramo(t, tEstrellaPuesta, tEstrellaPuesta + .6), tq = tramo(t, estrella.userData.toque ?? -9, (estrella.userData.toque ?? -9) + .6);
           estrella.position.copy(CIMA); estrella.rotation.set(0, Math.sin(t * .8) * .35 + (1 - b) * 6.283 + tq * 6.283, 0); estrella.scale.setScalar(rebote(b) * (1 + Math.sin(tq * Math.PI) * .25)); }
       }
+      if (estrella.visible) {
+        halo.material.opacity = .7 + .18 * Math.sin(t * 2.1); rayos.material.rotation = t * .22; rayos.material.opacity = .45 + .2 * Math.sin(t * 1.4 + 1);
+        luzEst.intensity = 1.6 + .3 * Math.sin(t * 3);
+        if (rnd() < .18) ch.emitir(estrella.position.clone().add(new THREE.Vector3((rnd() - .5) * .5, (rnd() - .5) * .5, (rnd() - .5) * .3)), new THREE.Vector3(0, .12 + rnd() * .1, 0), { vida: 1.2, t: .03 + rnd() * .02 });
+      }
       const on = encendido ? tramo(t, tEncender, tEncender + .3) : 0;
-      matEst.emissiveIntensity = .25 + .6 * on + (encendido ? 1.4 * Math.exp(-(t - tEncender) * 3) : 0);
+      matEst.emissiveIntensity = .45 + .6 * on + (encendido ? 1.4 * Math.exp(-(t - tEncender) * 3) : 0);
       M.bloomPass.strength = .55 + .25 * on + (encendido ? .45 * Math.exp(-(t - tEncender) * 2.5) : 0);
       // Alejandro: saluda, y cuando cuelga el adorno o se enciende el árbol pone ojitos de corazón
       const feliz = (nuevoAdorno && colgado && t < tNuevo + DUR_VUELO + 3) || (encendido && t < tEncender + 4);

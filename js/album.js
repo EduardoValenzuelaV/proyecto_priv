@@ -46,6 +46,18 @@
   const guarda = txt => `<div class="alb-hoja guarda">${encaje('g')}<i class="alb-tul t1" aria-hidden="true"></i><span class="alb-palabra">${txt}</span></div>`;
   hojasEl.innerHTML = guarda('nuestro álbum ♡') + hojas.join('') + guarda('♡');
   const todas = [...hojasEl.children], els = todas.slice(1, -1), n = els.length;
+  // cada marco toma la forma de su foto, para que se vea completa (sin recortes): la foto cabe entera en el espacio
+  // del marco [ancho y alto máximos de la foto, relleno horizontal y vertical, caja original] y el marco queda centrado
+  const MARCOS = { 'alb-foto': [242, 280, 20, 20, 262, 300], 'alb-estampilla': [154, 184, 16, 16, 170, 200], 'alb-polaroid': [118, 150, 16, 36, 134, 0] };
+  const ajustar = im => {
+    const fig = im.closest('figure'), m = fig && MARCOS[[...fig.classList].find(c => MARCOS[c])];
+    if (!m || !im.naturalWidth) return;
+    const [mw, mh, ph, pv, bw, bh] = m, r = im.naturalWidth / im.naturalHeight, fw = Math.min(mw, mh * r), fh = fw / r;
+    fig.style.setProperty('--fw', (fw + ph).toFixed(1)); fig.style.setProperty('--fh', (fh + pv).toFixed(1));
+    fig.style.setProperty('--fx', ((bw - fw - ph) / 2).toFixed(1)); fig.style.setProperty('--fy', (bh ? (bh - fh - pv) / 2 : 0).toFixed(1));
+    fig.classList.add('ajustada');
+  };
+  hojasEl.querySelectorAll('figure img').forEach(im => { im.addEventListener('load', () => ajustar(im)); if (im.complete) ajustar(im); });
   els.forEach((e, i) => { e.style.zIndex = String(n - i); e.setAttribute('aria-label', `Hoja ${i + 1} de ${n}`); });
   // en dos páginas: [guarda | hoja 1], [hoja 2 | hoja 3]… y, si sobra un lado, la guarda del final
   const pags = [todas[0], ...els]; if (pags.length % 2) pags.push(todas[todas.length - 1]);

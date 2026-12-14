@@ -292,7 +292,7 @@ if (openEnvelopeBtn) openEnvelopeBtn.onclick = () => {
   const h = new Date().getHours();
   const saludo = h >= 6 && h < 12 ? 'Buenos días' : h >= 12 && h < 20 ? 'Buenas tardes' : 'Buenas noches';
   const faltanNavidad = diasParaNavidad();
-  const saludoNavidad = !esDiciembre() ? '' : faltanNavidad >= 0 ? 'Feliz Navidad' : 'Felices fiestas';
+  const saludoNavidad = !temporadaNavidad() ? '' : esDiciembre() && faltanNavidad >= 0 ? 'Feliz Navidad' : 'Felices fiestas';
   const elSaludo = $('portadaSaludo'); if (elSaludo) elSaludo.textContent = `${saludoNavidad || saludo}, mi Dallana ♥`;
   // el mantel cambia con la hora: mantequilla en la mañana, cereza en la tarde y azul tinta de noche
   cover.classList.toggle('noche', h >= 20 || h < 6);

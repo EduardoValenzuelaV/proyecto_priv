@@ -69,7 +69,7 @@
 
   /* ---------- escenas 3D (js/taller3d/): regalo, árbol, postal, cupón y fuegos ----------
      Se cargan solo al abrirlas. Sin WebGL o con «reducir movimiento» queda la versión de siempre. */
-  const V3D = '5';
+  const V3D = '6';
   const puede3D = movimiento && (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
   let escena3D = null, turno3D = 0;
   const parar3D = () => { turno3D++; if (escena3D) { try { escena3D.detener(); } catch {} escena3D = null; } };
@@ -428,7 +428,8 @@
     const colgados = TALLER.map((_, i) => {
       const n = i + 1, [x, y] = SLOTS_ARBOL[i];
       const pos = `left:${x / 1.2}%;top:${y / 1.56}%`;
-      return abiertas.has(String(n))
+      // desde Nochebuena la estrella va en la punta aunque la puertita 24 no se haya abierto
+      return abiertas.has(String(n)) || (n === 24 && hoy() >= 24)
         ? `<button type="button" class="ad${n === nuevo ? ' nuevo' : ''}${n === 24 ? ' punta' : ''}" style="${pos}" data-n="${n}" aria-label="Día ${n}: ${esc(ADORNOS_TALLER[i])}">${adorno(i)}</button>`
         : `<span class="vacio${n === 24 ? ' punta' : ''}" style="${pos}">${n}</span>`;
     }).join('');

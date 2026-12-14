@@ -85,9 +85,10 @@
     if (gano && typeof lanzarCelebracion === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches) lanzarCelebracion();
   }
 
-  // fuera de diciembre el taller no está: su ventana con las travesuras se queda aquí, en la sala
+  // del 1 al 14 de enero el taller ya no está: su ventana con las travesuras (todas navideñas) se queda aquí, en la sala,
+  // hasta que termina la temporada navideña
   const caja2 = $('salaVentana');
-  if (caja2 && !esDiciembre() && typeof travesurasTaller === 'function') {
+  if (caja2 && !esDiciembre() && temporadaNavidad() && typeof travesurasTaller === 'function') {
     const v = document.createElement('div');
     v.className = 'adv-ventana'; v.setAttribute('aria-hidden', 'true');
     v.innerHTML = '<span class="adv-pared"></span><div class="adv-tallercito"><div class="tl-escena tl-envuelve"><img class="fondo" src="assets/pixel/taller/taller.gif?v=2" alt="" decoding="async"><span class="tl-ale" style="--fila:2;left:50%"></span></div></div>';

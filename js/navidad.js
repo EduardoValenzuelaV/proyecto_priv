@@ -1,11 +1,12 @@
 /* ============================================================
-   NAVIDAD (todo diciembre, ver esDiciembre en base.js)
+   NAVIDAD (temporada navideña: 1 de diciembre al 14 de enero, ver temporadaNavidad en base.js;
+   desde el 15 de enero la página queda sin decoraciones navideñas)
    Confeti y destellos de verano, guirnaldas con luces, lazos y acebo en las secciones y pino en la portada.
    El calendario de adviento («El taller de Alejandro») va aparte, en js/taller.js.
    Los disfraces navideños de Alejandro van aparte, en alejandro.js (hasta el 14 de enero).
    ============================================================ */
 (() => {
-  if (!esDiciembre()) return;
+  if (!temporadaNavidad()) return;
   document.body.classList.add('navidad');
   const movimiento = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };

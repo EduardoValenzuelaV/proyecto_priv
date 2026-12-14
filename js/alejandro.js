@@ -4,14 +4,14 @@
    Se abre solo una vez por versión; después se puede tocar a Alejandro para volver a verlas.
    ============================================================ */
 const NOVEDADES = {
-  version: '2026-12-14d',
+  version: '2026-12-15',
   mensajes: [
-    '🎬 ¡Mamá! Abrí mi propio cine: el Cine Alejandro. Están todos nuestros recuerdos pixel (ya sin regalarme sonrisas) y cada película nueva del taller se estrena ahí con la cinta de «¡Estreno!» 🍿',
-    '📖 En «Nuestros momentos» ahora hay un álbum de verdad: tócale la tapa y pasa las hojas con el dedo… y papá le puso fotos nuevas de ustedes dos 💞',
-    '🕹️ ¡Y abrí una sala de juegos! Están todos mis minijuegos juntos, cuento cada vez que ganas y estrené uno nuevo: ¡Carrera a Nochebuena! Corro por la playa hasta la casa 🏖️',
-    '🍬 En mi juego del taller ya no caen cerezas: ¡ahora llueven turrones! Papá dice que son tus favoritos',
-    '📺 Vi películas navideñas y aprendí travesuras nuevas 😇 Dragoncitos, un muñeco de nieve, carteles… ¡y 25.000 lucecitas!',
-    '🪟 ¿Cómo funcionan? Mientras miras la ventana de mi taller hago una travesura tras otra: termino una y a los 5 segundos empiezo la siguiente (si la tocas, parto al tiro). No repito ninguna hasta que las veas todas 🦀'
+    '📖 ¡Mamá, tu álbum ahora se abre como un libro de verdad! En el computador se ven dos páginas, la hoja gira al pasarla y si tocas una foto la ves en grande 🔍',
+    '📷 Papá le puso fotos nuevas de ustedes dos, y ahora se ven completitas, sin cortarse. Y el 16 aparece una hoja sorpresa… 💞',
+    '⭐ El 24 pongo yo mismo la estrella en la punta de tu árbol: es de cristal dorado y brilla muchísimo. ¡Y el 31 hay una travesura de Año Nuevo con 12 uvas! 🍇',
+    '🕹️ En la sala de juegos hay 8 maquinitas y cuento cada vez que ganas. ¿Ya probaste la Carrera a Nochebuena? 🏖️',
+    '🪟 En la ventana de mi taller hago una travesura tras otra: termino una y a los 5 segundos empiezo la siguiente (si la tocas, parto al tiro) 😇',
+    '🦀 Y ya no me quedo dormido: te acompaño a cualquier hora. Eso sí, si entras muy tarde me voy a preocupar… ¡a descansar, mamá! 😴💗'
   ]
 };
 let alejandroPaso = 0;
@@ -113,57 +113,46 @@ $('alejandroSiguiente')?.addEventListener('click', () => {
   pintarAlejandro();
 });
 
-/* ---------- Alejandro con vida: reacciona, duerme de noche, pasea y guarda un secreto ----------
+/* ---------- Alejandro con vida: reacciona, se preocupa si mamá entra muy tarde, pasea y guarda un secreto ----------
    Estados (filas de assets/pixel/alejandro.png, las genera propuesta/alejandro2.py):
      0 salto · 1 aplaudir · 2 bailar · 3 dormir · 4 bostezar · 5 caminar
      6 saludar · 7 llorar (de emoción) · 8 enamorado · 9 enojado (de mentirita) · 10 mareado
    Prioridad: una reacción del momento > música sonando > conversando > paseo > la hora del día.
-   Sus horas están en HORAS_ALEJANDRO (dormir y rutinas); la portada usa su propia noche visual (20–6). */
+   Ya no duerme (ver preocuparseSiEsTarde); la portada usa su propia noche visual (20–6). */
 const MENSAJE_SECRETO = 'Papá te extraña muchísimo 💗';
 const sinMovimiento = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 let alejandroReaccion = null, alejandroReaccionTimer = 0, alejandroCaminando = false;
 let alejandroIgnorarClick = false, alejandroPresionTimer = 0;
 
-/* De noche (23:00–7:00) duerme, pero si Dallana hace algo en la página se despierta y hace lo mismo que de día.
-   Si pasa INACTIVIDAD_DORMIR sin que ella haga nada, se vuelve a dormir con su pijama. */
-const INACTIVIDAD_DORMIR = 90000;
-const HORAS_ALEJANDRO = { dormirDesde: 23, despertar: 7 };
-let despiertoDeNoche = false, inactividadTimer = 0, ultimaActividad = 0;
-
-function esDeNoche() {
-  const h = new Date().getHours();
-  return h >= HORAS_ALEJANDRO.dormirDesde || h < HORAS_ALEJANDRO.despertar;
-}
-
-function estadoPorHora() {
-  return (esDeNoche() && !despiertoDeNoche) ? 'dormir' : 'salto';
-}
-
-function actividadUsuario() {
-  ultimaActividad = Date.now();
-  if (!esDeNoche()) return;
-  clearTimeout(inactividadTimer);
-  inactividadTimer = setTimeout(dormirDeNuevo, INACTIVIDAD_DORMIR);
-  if (!despiertoDeNoche) despertarDeNoche();
-}
-
-function despertarDeNoche() {
-  despiertoDeNoche = true;
-  alejandroReacciona('bostezar', 1800);
-  if (disfracesIniciados) {
-    setTimeout(() => alejandroDice('¡Mamá! ¿Tampoco puedes dormir? Te acompaño un ratito. 🦀', 'Alejandro 🦀'), 1900);
-    programarDisfraz(20000);
+/* Alejandro ya no duerme: acompaña a mamá a cualquier hora. Pero si ella entra muy tarde (de 0:00 a 5:59)
+   se preocupa: se lo dice una vez por noche y, si a los 20 minutos sigue en la página, le insiste con cariño. */
+let ultimaActividad = 0;
+const esMuyTarde = () => new Date().getHours() < 6;
+function estadoPorHora() { return 'salto'; }
+function actividadUsuario() { ultimaActividad = Date.now(); }
+let preocupadoTimer = 0;
+function preocuparseSiEsTarde(intentos = 0) {
+  if (!esMuyTarde() || document.visibilityState !== 'visible') return;
+  const noche = new Date(Date.now() - 6 * 36e5).toDateString();   // la «noche» de hoy (de 18:00 a 6:00 cuenta como una sola)
+  if (leerJSON('dallanaTardeAviso', '') === noche) return;
+  const hora = new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+  // si todavía está la portada u otro globo abierto (novedades, una carta…), Alejandro no puede hablar: lo intenta de nuevo
+  if (!alejandroDice(`Mamá… ¡son las ${hora}! 🥺 Me preocupo por ti: prométeme que te vas a dormir prontito. Yo me quedo aquí cuidándote 🦀💗`, 'Alejandro 🦀')) {
+    if (intentos < 20) setTimeout(() => preocuparseSiEsTarde(intentos + 1), 6000);
+    return;
   }
+  guardarJSON('dallanaTardeAviso', noche);
+  alejandroReacciona('llorar', 2600);
+  anotar(`entró muy tarde (${hora}) y Alejandro le pidió que se fuera a dormir`);
+  clearTimeout(preocupadoTimer);
+  preocupadoTimer = setTimeout(() => {
+    if (!esMuyTarde() || document.visibilityState !== 'visible') return;
+    alejandroReacciona('enamorado', 2200);
+    alejandroDice('Mamá, ya pasó un buen rato… ¿y si cerramos los ojitos? Mañana te espero con más sorpresas 😴💗', 'Alejandro 🦀');
+  }, 20 * 60000);
 }
-
-function dormirDeNuevo() {
-  if (!esDeNoche() || !despiertoDeNoche) return;
-  despiertoDeNoche = false;
-  const pijama = DISFRACES.find(d => d.id === 'pijama');
-  volverACasa(() => { if (disfracesIniciados) ponerDisfraz(pijama, false); estadoAlejandro(); });
-  estadoAlejandro();
-  programarDisfraz(180000);
-}
+setTimeout(preocuparseSiEsTarde, 5000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') setTimeout(preocuparseSiEsTarde, 3000); });
 
 ['pointerdown', 'keydown', 'scroll', 'wheel', 'touchstart'].forEach(ev => addEventListener(ev, actividadUsuario, { passive: true }));
 
@@ -387,24 +376,11 @@ function apartarseDeCartas() {
 /* Baila mientras suena la música */
 if (musicAudio) ['play', 'pause', 'ended'].forEach(ev => musicAudio.addEventListener(ev, estadoAlejandro));
 
-/* Revisa la hora: si se hace de día, se despierta bostezando */
+/* Revisa la hora cada minuto: el cielo cambia de día a noche y se revisan sus rutinas (ya no se duerme) */
+const esDeNoche = () => { const h = new Date().getHours(); return h >= 23 || h < 7; };
 let alejandroEraNoche = esDeNoche();
 setInterval(() => {
   const noche = esDeNoche();
-  if (alejandroEraNoche && !noche) {
-    // amaneció: si estaba durmiendo, despierta bostezando
-    clearTimeout(inactividadTimer);
-    const dormia = !despiertoDeNoche;
-    despiertoDeNoche = false;
-    if (dormia) alejandroReacciona('bostezar', 3600);
-    programarDisfraz(5000);
-  }
-  if (!alejandroEraNoche && noche) {
-    // anocheció: sigue despierto solo si ella está haciendo algo
-    despiertoDeNoche = Date.now() - ultimaActividad < INACTIVIDAD_DORMIR;
-    if (despiertoDeNoche) { clearTimeout(inactividadTimer); inactividadTimer = setTimeout(dormirDeNuevo, INACTIVIDAD_DORMIR - (Date.now() - ultimaActividad)); }
-    else programarDisfraz(1000);
-  }
   if (alejandroEraNoche !== noche) pintarCielo();
   alejandroEraNoche = noche;
   estadoAlejandro();
@@ -464,13 +440,15 @@ const DISFRACES = [
   ['marinero', 'marinero', '¡Ahoy, mamá! Navegué todos los mares y no encontré a nadie como tú. ⚓']
 ].map(([id, nombre, frase]) => ({ id, nombre, frase }));
 // Disfraces navideños: solo se usan en la temporada navideña (1 de diciembre al 14 de enero, ver temporadaNavidad en base.js).
-// En Chile la Navidad es en verano: el muñeco de nieve y el suéter quedaron para el resto del año (en invierno sí tienen sentido).
-const DISFRACES_NAVIDAD = ['navidad', 'reno', 'viejito-pascuero', 'duende-ayudante', 'grunon-verde', 'mi-pobre-angelito'];
+// El suéter navideño también es de la temporada. El muñeco de nieve solo sale en invierno (junio a agosto): en Chile la Navidad es en verano.
+const DISFRACES_NAVIDAD = ['navidad', 'reno', 'viejito-pascuero', 'duende-ayudante', 'grunon-verde', 'mi-pobre-angelito', 'sueter-navideno'];
+const DISFRACES_INVIERNO = ['muneco-de-nieve'];
 /* Los disfraces que se pueden sortear hoy: en temporada solo los navideños; el resto del año todos menos los navideños.
    El pijama nunca se sortea (es para dormir). */
 function disfracesDeTemporada() {
   const navidad = temporadaNavidad();
-  return DISFRACES.filter(d => d.id !== 'pijama' && DISFRACES_NAVIDAD.includes(d.id) === navidad);
+  const invierno = [5, 6, 7].includes(new Date().getMonth());
+  return DISFRACES.filter(d => d.id !== 'pijama' && DISFRACES_NAVIDAD.includes(d.id) === navidad && (invierno || !DISFRACES_INVIERNO.includes(d.id)));
 }
 let disfrazActual = null, disfrazBolsa = [], disfracesIniciados = false, alejandroDiceTimer = 0, disfrazTimer = 0;
 

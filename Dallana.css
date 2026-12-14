@@ -2849,6 +2849,15 @@ body.navidad .gift-head::after{background:url(assets/tulipanes/tulipan-mini.svg)
 .alb-ver figcaption{margin:8px 0 2px;color:#7a3b4a;font:700 26px/1.1 var(--firma)}
 .alb-ver figcaption:empty{display:none}
 
+/* fotos completas: el marco toma la forma de la foto (js/album.js, ajustar) */
+.alb-foto.ajustada,.alb-estampilla.ajustada{width:calc(var(--u) * var(--fw));height:calc(var(--u) * var(--fh));translate:calc(var(--u) * var(--fx)) calc(var(--u) * var(--fy))}
+.alb-polaroid.ajustada{width:calc(var(--u) * var(--fw));translate:calc(var(--u) * var(--fx)) 0}
+.alb-polaroid.ajustada img{aspect-ratio:auto;height:auto}
+.alb-foto img,.alb-estampilla img{object-fit:contain}
+
+/* la estrella de la punta (árbol 2D): brilla como la del árbol 3D */
+.tl-arbol-caja .ad.punta{filter:drop-shadow(0 0 4px #fff3c0) drop-shadow(0 0 12px rgba(255,200,80,.85))}
+
 /* ============================================================
    PANTALLAS GRANDES: en PC la columna crece y lo de adentro aprovecha el espacio
    ============================================================ */

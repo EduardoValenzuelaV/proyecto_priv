@@ -31,7 +31,8 @@ function entradaAlejandro(rect) {
     caminarA({ x: 0, y: 0 }, false, 260).then(() => {
       let vista = '';
       try { vista = localStorage.getItem('dallanaNovedades') || ''; } catch {}
-      if (vista === NOVEDADES.version && !tutorialPendiente()) alejandroDice('¡Hola, mamá! Te estaba esperando. 🦀💗', 'Alejandro 🦀');
+      // de madrugada no saluda: se preocupa (ver preocuparseSiEsTarde en alejandro.js)
+      if (vista === NOVEDADES.version && !tutorialPendiente() && !(typeof esMuyTarde === 'function' && esMuyTarde())) alejandroDice('¡Hola, mamá! Te estaba esperando. 🦀💗', 'Alejandro 🦀');
       res();
     });
   }, 1300));

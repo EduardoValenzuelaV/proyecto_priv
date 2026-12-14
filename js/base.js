@@ -14,9 +14,9 @@ const esSaludo = id => String(id).startsWith('saludo-');
 const vibrar = () => { if (navigator.vibrate) navigator.vibrate([30, 20, 42]); };
 
 /* Temporada navideña:
-   - La página se viste de Navidad todo diciembre (esDiciembre): nieve, guirnaldas, calendario de adviento.
-   - Alejandro usa solo sus disfraces navideños del 1 de diciembre al 14 de enero (temporadaNavidad);
-     desde el 15 de enero vuelve a sus disfraces de siempre, sin los navideños.
+   - temporadaNavidad (1 de diciembre al 14 de enero): decoraciones navideñas (js/navidad.js), corona del contador
+     y disfraces navideños de Alejandro. Desde el 15 de enero todo eso se quita solo y Alejandro vuelve a sus disfraces de siempre.
+   - esDiciembre: solo lo propio de diciembre (el calendario de adviento y la cuenta regresiva a Navidad).
    Para probar en otra fecha: Dallana.html?navidad=1 (fuerza la Navidad) o ?navidad=0 (la apaga). */
 const FORZAR_NAVIDAD = new URLSearchParams(location.search).get('navidad');
 const esDiciembre = (f = new Date()) => FORZAR_NAVIDAD ? FORZAR_NAVIDAD === '1' : f.getMonth() === 11;
@@ -85,7 +85,7 @@ function actualizarContador() {
   const ms = ahora - inicio;
   if (ms < 0) { el.textContent = `Faltan ${Math.ceil(-ms / 864e5)} días para comenzar 💕`; return; }
   const dias = Math.floor(ms / 864e5) + 1, horas = ahora.getHours(), min = ahora.getMinutes();
-  if (esDiciembre()) { // en Navidad los días juntos van dentro de una corona
+  if (temporadaNavidad()) { // en la temporada navideña los días juntos van dentro de una corona
     el.classList.add('corona-contador');
     el.innerHTML = `<span class="corona-dias"><b>${dias}</b> <small>${dias === 1 ? 'día juntos' : 'días juntos'}</small></span> <span class="corona-hora">y ${horas} h ${String(min).padStart(2, '0')} min ♥</span>`;
   } else el.textContent = `${dias} ${dias === 1 ? 'día' : 'días'} · ${horas} h · ${String(min).padStart(2, '0')} min juntos`;
