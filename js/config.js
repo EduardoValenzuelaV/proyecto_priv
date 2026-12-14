@@ -95,6 +95,21 @@ const CONTENIDO_LOCAL = {
 };
 
 /* ============================================================
+   07 · NUESTROS MOMENTOS: el álbum de fotos (js/album.js)
+   Cada elemento es una hoja:
+     {foto, palabra}                      → una foto grande con esquineros dorados
+     {collage: [foto, foto, foto], palabra} → dos polaroids en un cordel y una foto con borde de estampilla
+   palabra: lo único escrito a mano en la hoja (corto). La tapa usa TAPA_ALBUM.
+   Para sumar una foto: súbela a assets/fotos/ y agrega una línea aquí.
+   ============================================================ */
+const TAPA_ALBUM = 'assets/fotos/Dallana2.jpg';
+const ALBUM = [
+  {foto:'assets/fotos/Dallana2.jpg', palabra:'nosotros ♡'},
+  {collage:['assets/fotos/Dallana1.jpg', 'assets/fotos/migeo.jpg', 'assets/fotos/Dallana3.jpg'], palabra:'tú ♡'},
+  {foto:'assets/fotos/Dallana4.jpg', palabra:'inolvidable ♡'}
+];
+
+/* ============================================================
    EL TALLER DE ALEJANDRO (calendario de adviento: se muestra todo diciembre)
    Cada puertita tiene 3 pasos: 1) Alejandro en su taller con una frase, 2) el regalo del día
    y 3) un adorno para el árbol de Dallana (el 24 es la estrella y el árbol se enciende).

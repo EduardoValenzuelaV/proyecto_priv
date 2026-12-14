@@ -232,29 +232,6 @@ function entregarMensajeAPapa(desde) {
   }, true);
 }
 
-/* 8. Las polaroids se mecen con el scroll */
-(() => {
-  if (!animarMucho()) return;
-  let ultimo = scrollY, pendiente = false;
-  addEventListener('scroll', () => {
-    if (pendiente) return;
-    pendiente = true;
-    requestAnimationFrame(() => {
-      pendiente = false;
-      const delta = scrollY - ultimo; ultimo = scrollY;
-      if (Math.abs(delta) < 2) return;
-      document.querySelectorAll('.photo-card').forEach((c, i) => {
-        const r = c.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > innerHeight) return;
-        const f = [1, -.8, 1.2, -1][i % 4];
-        c.style.setProperty('--mecer', Math.max(-5, Math.min(5, delta * .12 * f)).toFixed(2));
-        clearTimeout(c._mecer);
-        c._mecer = setTimeout(() => c.style.setProperty('--mecer', '0'), 120);
-      });
-    });
-  }, { passive: true });
-})();
-
 /* 9. Cielo detrás de la página: un cielo pastel de día (celeste arriba, durazno y rosa abajo) y uno de noche
    (azul tinta a rosa del atardecer), con nubes pixel en tres capas que pasan lento, estrellas de noche
    y dragoncitos de colores que cruzan volando de vez en cuando (detrás de las secciones, nunca encima).

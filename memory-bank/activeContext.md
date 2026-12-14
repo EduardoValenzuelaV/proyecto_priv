@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Ronda 15 (en main): **Cine Alejandro** (sección 03, `js/cine.js`) reemplaza los recuerdos pixel por sonrisas: los 8 de `HITOS_PIXEL` siempre en cartelera y los dibujos del taller (`TALLER` tipo 'escena') se estrenan al abrir su puertita (evento `taller-abierta`). Ronda 14 en main.
+**Current focus**: Ronda 16 (en main): **álbum de fotos** en «07 · Nuestros momentos» (`js/album.js`, `#album`): tapa de terciopelo con foto ovalada, lazo lila y tulipanes; al tocarla se abre un libro de hojas que se pasan (‹ › o deslizando). Hojas en `ALBUM` de `js/config.js` (`{foto,palabra}` o `{collage:[3 fotos],palabra}`), tapa en `TAPA_ALBUM`; la última hoja es «continuará…». pesebre.jpg queda fuera (es regalo del día 16). Medidas del álbum en unidades `--u` (ancho/390, contenedor `.alb-mesa`). Encaje en `assets/album/encaje.svg` (`propuesta/album_svg.py`). Ronda 15: Cine Alejandro (sección 03).
 
 **In progress**:
 
