@@ -28,6 +28,14 @@
     });
     return g;
   }
+  // letrero de banderines con letras («¡FELIZ 2027!», «¡FELIZ CUMPLE!»…); tono: colores del banderín
+  const letrero = (texto, tono = '') => {
+    const b = deco(`an-banderin ${tono}`);
+    [...texto].forEach((ch, k) => { const i = el('i', ch === ' ' ? 'esp' : `k${k % 3}`); i.textContent = ch === ' ' ? '' : ch; b.append(i); });
+    return b;
+  };
+  // globos que suben despacio por los costados de la portada
+  const globos = (lista) => { const g = deco('sv-globos'); lista.forEach(([x, i, r]) => { const b = el('i'); b.append(sprite(i, 'grande')); b.style.cssText = `--x:${x}%;--r:${r}s`; g.append(b); }); return g; };
   // capa fija detrás de las secciones (se pausa sola al hacer scroll: ver js/rendimiento.js)
   const capa = cls => { const c = deco(cls); document.body.append(c); return c; };
 
@@ -74,7 +82,7 @@
     if (portada) {
       portada.prepend(deco('sv-portada-fondo')); portada.append(banderin([5, 6, 7, 5, 8, 5, 7, 6, 5], 'sv sv-portada'));
       // globos de corazón que suben despacio por los costados
-      if (movimiento) { const g = deco('sv-globos'); [[8, 5, 0], [86, 6, -7], [16, 7, -13]].forEach(([x, i, r]) => { const b = el('i'); b.append(sprite(i, 'grande')); b.style.cssText = `--x:${x}%;--r:${r}s`; g.append(b); }); portada.append(g); }
+      if (movimiento) portada.append(globos([[8, 5, 0], [86, 6, -7], [16, 7, -13]]));
     }
   }
 
@@ -91,16 +99,87 @@
       dentro.append(c);
     };
     if (movimiento) fuegos(document.body, MOVIL ? 3 : 5);
-    const letrero = () => {
-      const b = deco('an-banderin');
-      [...`¡FELIZ ${ano}!`].forEach((ch, k) => { const i = el('i', ch === ' ' ? 'esp' : `k${k % 3}`); i.textContent = ch === ' ' ? '' : ch; b.append(i); });
-      return b;
-    };
-    if (portada) { portada.append(letrero()); if (movimiento) fuegos(portada, MOVIL ? 2 : 4); const c = deco('an-copas grande'); c.append(sprite(9, 'grande izq'), sprite(9, 'grande der')); portada.append(c); }
+    if (portada) { portada.append(letrero(`¡FELIZ ${ano}!`)); if (movimiento) fuegos(portada, MOVIL ? 2 : 4); const c = deco('an-copas grande'); c.append(sprite(9, 'grande izq'), sprite(9, 'grande der')); portada.append(c); }
     secciones.forEach((s, k) => {
       if (k % 2 && !s.classList.contains('letter-feature')) { const c = deco('an-copas'); c.append(sprite(9, 'izq'), sprite(9, 'der')); s.append(c); }
       if (s.tagName !== 'HEADER') s.append(deco(`an-serpentina${k % 2 ? ' otra' : ''}`));
     });
+  }
+
+  /* ---------- Cumpleaños de Dallana: globos, regalos, confeti, letrero y la torta para soplar ---------- */
+  if (activas.includes('cumple')) {
+    secciones.forEach((s, k) => {
+      s.append(banderin(k % 2 ? [11, 10, 12, 13, 12, 10, 11] : [10, 12, 11, 14, 11, 12, 10], 'cp'));
+      if (!s.classList.contains('letter-feature')) { const c = deco('hw-esquina cp-esquina'); c.append(sprite(13, 'grande'), sprite(k % 2 ? 14 : 13)); s.append(c); }
+    });
+    if (movimiento) {
+      const confeti = capa('sv-petalos cp-confeti');
+      for (let i = 0, n = MOVIL ? 9 : 16; i < n; i++) {
+        const p = el('i');
+        p.style.cssText = `--x:${azar(0, 100).toFixed(1)}%;--d:${azar(9, 16).toFixed(1)}s;--r:${(-azar(0, 16)).toFixed(1)}s;--v:${azar(-50, 50).toFixed(0)}px;--t:${azar(7, 11).toFixed(1)}px;--c:${['#ff6a7a', '#ffd24a', '#6ab8f0', '#b896d4', '#7ad0a0'][i % 5]}`;
+        confeti.append(p);
+      }
+    }
+    if (portada) {
+      portada.prepend(deco('cp-portada-fondo'));
+      portada.append(letrero('¡FELIZ CUMPLE!', 'pastel'));
+      if (movimiento) portada.append(globos([[6, 10, 0], [88, 11, -6], [14, 12, -11], [80, 10, -15]]));
+    }
+    especial(seccionCumple());
+  }
+
+  /* ---------- Aniversario: corazones y estrellas doradas, letrero y el resumen de su año juntos ---------- */
+  if (activas.includes('aniversario')) {
+    const anos = new Date().getFullYear() - Number(FECHA_INICIO.slice(0, 4));
+    secciones.forEach((s, k) => s.append(banderin(k % 2 ? [6, 15, 5, 8, 5, 15, 6] : [5, 15, 7, 15, 7, 15, 5], 'sv')));
+    if (portada) { portada.prepend(deco('sv-portada-fondo')); portada.append(letrero(`¡${anos} ${anos === 1 ? 'AÑO' : 'AÑOS'} JUNTOS!`, 'oro')); if (movimiento) portada.append(globos([[8, 5, 0], [86, 15, -7], [18, 6, -13]])); }
+    especial(seccionAniversario(anos));
+  }
+
+  // sección especial del día (cumpleaños o aniversario): va justo debajo del encabezado
+  function especial(sec) {
+    const cab = document.querySelector('main>header');
+    if (cab) cab.after(sec); else document.querySelector('main')?.prepend(sec);
+  }
+  function seccionCumple() {
+    const s = el('section', 'fiesta-feature cumple'); s.id = 'fiestaSection'; s.setAttribute('aria-labelledby', 'fiestaTitulo');
+    const c = typeof CARTA_CUMPLE === 'object' ? CARTA_CUMPLE : { titulo: 'Feliz cumpleaños', texto: '' };
+    s.innerHTML = `<span class="chapter-kicker">Hoy es tu día 🎂</span><h2 id="fiestaTitulo">¡Feliz cumpleaños, Dallana!</h2>
+      <p class="fiesta-sub">Pide un deseo… y toca la torta para soplar las velitas</p>
+      <button class="cumple-torta" id="cumpleTorta" type="button" aria-label="Soplar las velitas de la torta">
+        <i class="cumple-llama" style="--x:37.5"></i><i class="cumple-llama" style="--x:50"></i><i class="cumple-llama" style="--x:62.5"></i></button>
+      <div class="fiesta-carta" id="fiestaCarta" hidden><h3></h3><p></p>${c.vale ? '<span class="fiesta-vale"><small>VALE POR</small><b></b></span>' : ''}</div>`;
+    const carta = s.querySelector('#fiestaCarta');
+    carta.querySelector('h3').textContent = c.titulo; carta.querySelector('p').textContent = c.texto;
+    if (c.vale) carta.querySelector('.fiesta-vale b').textContent = c.vale;
+    const torta = s.querySelector('#cumpleTorta');
+    torta.addEventListener('click', () => {
+      if (torta.classList.contains('apagada')) { torta.classList.remove('apagada'); return; }   // volver a encenderlas
+      torta.classList.add('apagada'); vibrar();
+      if (typeof lanzarCelebracion === 'function' && movimiento) lanzarCelebracion();
+      carta.hidden = false; carta.classList.add('aparece');
+      if (typeof alejandroReacciona === 'function') alejandroReacciona('llorar', 3000);
+      if (typeof alejandroDice === 'function') setTimeout(() => alejandroDice('¡Bravooo, mamá! 🎉 Que se cumpla todo lo que pediste. Papá y yo te queremos infinito 🎂', 'Alejandro 🦀'), 900);
+      if (!s.dataset.avisado) { s.dataset.avisado = '1'; notificar('sopló las velitas de su torta de cumpleaños 🎂🎉', 'birthday,tada'); }
+    });
+    return s;
+  }
+  function seccionAniversario(anos) {
+    const s = el('section', 'fiesta-feature aniversario'); s.id = 'fiestaSection'; s.setAttribute('aria-labelledby', 'fiestaTitulo');
+    const dias = Math.floor((new Date() - new Date(`${FECHA_INICIO}T00:00:00`)) / 864e5) + 1;
+    const meses = typeof mesesJuntos === 'function' ? mesesJuntos() : anos * 12;
+    const fotos = [...new Set((typeof ALBUM === 'undefined' ? [] : ALBUM).flatMap(h => h.collage || [h.foto]).filter(Boolean))];
+    const abiertas = leerSet('dallanaTaller');
+    const pelis = (typeof HITOS_PIXEL === 'undefined' ? 0 : HITOS_PIXEL.length) + (typeof TALLER === 'undefined' ? 0 : TALLER.filter((d, i) => d.tipo === 'escena' && abiertas.has(String(i + 1))).length);
+    const cartas = (leerJSON('dallanaBuzon', []) || []).filter(c => c.de === 'papa').length;
+    const c = typeof CARTA_ANIVERSARIO === 'object' ? CARTA_ANIVERSARIO : { titulo: 'Feliz aniversario', texto: '' };
+    const dato = (n, t) => `<li><b>${n}</b><span>${t}</span></li>`;
+    s.innerHTML = `<span class="chapter-kicker">${anos === 1 ? 'Nuestro primer aniversario' : `${anos} años juntos`} 💞</span><h2 id="fiestaTitulo">Feliz aniversario, mi amor</h2>
+      <ul class="aniv-datos">${dato(dias, 'días juntos')}${dato(meses, 'cumplemes')}${dato(pelis, 'recuerdos en el cine')}${dato(fotos.length, 'fotos en el álbum')}${cartas ? dato(cartas, 'cartas de papá') : ''}</ul>
+      <div class="aniv-muro">${fotos.slice(0, 6).map((f, k) => `<figure style="--g:${[-6, 4, -3, 7, -5, 3][k]}deg"><img src="${f}" alt="Foto nuestra" loading="lazy" decoding="async"></figure>`).join('')}</div>
+      <div class="fiesta-carta aparece"><h3></h3><p></p></div>`;
+    s.querySelector('.fiesta-carta h3').textContent = c.titulo; s.querySelector('.fiesta-carta p').textContent = c.texto;
+    return s;
   }
 
   /* ---------- Alejandro saluda con una frase de la temporada (una vez al día) ---------- */

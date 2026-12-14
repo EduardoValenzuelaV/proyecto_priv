@@ -15,7 +15,7 @@
     cerrado(); new MutationObserver(cerrado).observe(sobre, { attributes: true, attributeFilter: ['class'] }); }
   if (!('IntersectionObserver' in window)) return;
   const secciones = [...document.querySelectorAll('main>header, main>section')];
-  const fondos = () => document.querySelectorAll('#cielo, #heartDrift, .nav-nieve, .nav-nieve-fondo, .nav-paisaje, .hw-cielo, .sv-petalos, .an-fuegos');
+  const fondos = () => document.querySelectorAll('#cielo, #heartDrift, .nav-nieve, .nav-nieve-fondo, .nav-paisaje, .hw-cielo, .sv-petalos, .an-fuegos, .cp-confeti');
   const enPantalla = new WeakMap();
   let conVentana = false;
   const aplicar = el => el.classList.toggle('fuera-de-vista', conVentana || enPantalla.get(el) === false);

@@ -98,11 +98,19 @@ const CONTENIDO_LOCAL = {
    TEMPORADAS: la página y Alejandro se visten solos según la fecha (js/temporadas.js y, la Navidad, js/navidad.js).
    desde / hasta: 'MM-DD' (si hasta es antes que desde, la temporada cruza el Año Nuevo). Si dos se juntan
    (Año Nuevo cae dentro de la Navidad), manda la que va más arriba en la lista y la otra sigue decorando debajo.
+   desdeAno (opcional): no se activa antes de ese año (el primer aniversario es en 2027).
    saludo: lo que dice la portada («…, mi Dallana ♥») · disfraces: los únicos que Alejandro usa en esos días
    (fuera de su temporada no salen) · frases: lo que le dice a mamá el primer rato de cada día de la temporada.
    Para ver cualquier día: Dallana.html?de=prueba&fecha=2027-02-14
    ============================================================ */
 const TEMPORADAS = [
+  { id: 'cumple', nombre: 'Cumpleaños de Dallana', desde: '08-12', hasta: '08-12', saludo: 'Feliz cumpleaños', disfraces: ['cumpleanos'],
+    frases: ['¡¡Feliz cumpleaños, mamá!! 🎂 Papá y yo te preparamos tu torta: pide un deseo y sopla las velitas.',
+      '¡Hoy es tu día, mamá! 🎉 Estoy tan feliz que no paro de bailar. ¿Viste tu torta?'] },
+  { id: 'aniversario', nombre: 'Aniversario', desde: '10-17', hasta: '10-17', desdeAno: 2027, saludo: 'Feliz aniversario',
+    disfraces: ['ramo-de-tulipanes', 'lentes-de-corazon', 'san-valentin'],
+    frases: ['¡Feliz aniversario, mamá! 💞 Hoy hace un año papá y tú empezaron esta historia… y yo estoy orgullosísimo.',
+      'Mamá, hoy es el aniversario: te preparé un resumen de todo lo que han vivido juntos. ¡Míralo arriba! 💗'] },
   { id: 'anonuevo', nombre: 'Año Nuevo', desde: '12-31', hasta: '01-02', saludo: 'Feliz Año Nuevo', disfraces: ['ano-nuevo', 'fiesta-de-ano-nuevo', 'brindis'],
     frases: ['¡Mamá, brindemos! 🥂 Que este año venga con muchos abrazos, risas y paseos de la mano con papá.',
       '¡Feliz año nuevo, mamá! 🎆 Mi propósito es quererte todavía más (y comerme las 12 uvas sin atorarme).'] },
@@ -115,6 +123,34 @@ const TEMPORADAS = [
       'Hice una poción mágica: tres gotitas de amor de papá y una calabaza. ¡Pruébala! 🧪'] },
   { id: 'navidad', nombre: 'Navidad', desde: '12-01', hasta: '01-14', saludo: null,
     disfraces: ['navidad', 'reno', 'viejito-pascuero', 'duende-ayudante', 'grunon-verde', 'mi-pobre-angelito', 'sueter-navideno'], frases: [] },
+];
+
+/* Carta del cumpleaños (12 de agosto) y del aniversario (17 de octubre): aparecen en la sección especial de ese día.
+   Cámbialas por tus palabras, mi amor: son las que ella va a leer ese día. vale: lo que se canjea contigo. */
+const CARTA_CUMPLE = { titulo: 'Feliz cumpleaños, mi amor',
+  texto: 'Hoy celebramos el día en que llegaste al mundo… y yo celebro que llegaste a mi vida. Te deseo un año lleno de risas, de sueños cumplidos y de muchos abrazos (los míos, sobre todo). Te amo, Dallana.',
+  vale: 'un día entero de consentirte: tú mandas 👑' };
+const CARTA_ANIVERSARIO = { titulo: 'Un año de nosotros',
+  texto: 'Hace un año empezamos esta historia en Conce, y desde entonces todo es más bonito. Gracias por cada día, por tu risa, tu paciencia y tu cariño. Por muchos años más juntos, mi amor. Te amo.' };
+
+/* ============================================================
+   LA CAJITA DEL CUMPLEMES (js/cajita.js): pasado diciembre, cada 17 se abre una cajita nueva con una sorpresa.
+   Va una por mes, en orden desde los 3 meses (17 de enero de 2027). Cámbialas o agrega más cuando quieras;
+   si se acaban, vuelven a salir los vales con un mensaje de «otro mes juntos».
+   ============================================================ */
+const CAJITAS_CUMPLEMES = [
+  { titulo: 'Tres meses de nosotros', texto: 'Mi amor: tres meses y todavía me pongo nervioso cuando me escribes. Gracias por elegirme cada día.', vale: 'una tarde de helados, con todos los toppings 🍦' },
+  { titulo: 'Cuatro meses', texto: 'Cuatro meses aprendiendo de ti: lo que te hace reír, lo que te da miedo, lo que te gusta. Quiero seguir aprendiendo toda la vida.', vale: 'una noche de películas con cabritas y tapadita 🍿' },
+  { titulo: 'Cinco meses', texto: 'Contigo hasta los días normales se sienten especiales. Gracias por hacer bonita mi rutina.', vale: 'un picnic con tus cosas favoritas 🧺' },
+  { titulo: 'Medio año juntos', texto: '¡Medio año, mi amor! Seis meses de mensajes, de risas y de extrañarnos. Lo mejor de este año fuiste tú.', vale: 'una cita sorpresa planeada entera por mí ✨' },
+  { titulo: 'Siete meses', texto: 'Siete meses y sigo sonriendo como tonto cuando veo tu nombre en el teléfono.', vale: 'un desayuno rico donde tú quieras 🥐' },
+  { titulo: 'Ocho meses', texto: 'Gracias por tu paciencia, por tus consejos y por estar incluso de lejos. Eres mi lugar favorito.', vale: 'un paseo de la mano por donde tú elijas 🌷' },
+  { titulo: 'Nueve meses', texto: 'Nueve meses de nosotros. Me encanta la persona que soy cuando estoy contigo.', vale: 'una carta escrita a mano, solo para ti ✉️' },
+  { titulo: 'Diez meses', texto: 'Diez meses y cada vez te admiro más. Estoy orgulloso de ti, de todo lo que eres y de todo lo que logras.', vale: 'un día sin celulares, solo nosotros 📵' },
+  { titulo: 'Once meses', texto: 'Ya casi un año… y siento que recién estamos empezando. Me haces muy feliz.', vale: 'cocinar juntos tu comida favorita 🍝' },
+  { titulo: '¡Un año juntos!', texto: 'Un año, mi amor. Gracias por cada momento. Por muchos años más, de la mano.', vale: 'una escapada juntos: tú eliges el destino 🧳' },
+  { titulo: 'Trece meses', texto: 'Empezamos el segundo año y te quiero todavía más que el primero.', vale: 'una sesión de fotos de nosotros 📷' },
+  { titulo: 'Catorce meses', texto: 'Contigo todo es más fácil y más bonito. Gracias por ser mi compañera.', vale: 'tu antojo favorito, a domicilio 🍰' }
 ];
 
 /* ============================================================

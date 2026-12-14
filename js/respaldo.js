@@ -97,7 +97,7 @@ if (URL_RINCON) {
    Dallana.html#respaldo=CÓDIGO → pregunta y combina lo guardado con lo que haya (sin perder nada de ninguno).
    El código es el progreso en JSON, comprimido (deflate) y en base64url; ntfy acepta hasta 4 KB por mensaje.
    ============================================================ */
-const RESPALDO_CLAVES = ['dallanaSonrisas', 'dallanaDias', 'dallanaLibrosLeidos', 'dallanaLibrosPagina', 'dallanaRecordJuego', 'dallanaSalaVictorias', 'dallanaUso',
+const RESPALDO_CLAVES = ['dallanaSonrisas', 'dallanaDias', 'dallanaLibrosLeidos', 'dallanaLibrosPagina', 'dallanaRecordJuego', 'dallanaSalaVictorias', 'dallanaCajitas', 'dallanaUso',
   'dallanaStickers', 'dallanaStickersCompletos', 'dallanaObrasVistas', 'dallanaDreamsDone', 'dallanaLetterUnlocked',
   'dallanaFavorites', 'dallanaSeen', 'dallanaRondaSonrisas', 'dallanaNovedades', 'dallanaTutorialBuzon', 'dallanaCartasBorradas',
   'dallanaComandosHechos', 'dallanaQuien', 'dallanaRutinas', 'dallanaJuegoSonido', 'dallanaFavoriteTexts', 'dallanaBuzon', 'dallanaAdviento',

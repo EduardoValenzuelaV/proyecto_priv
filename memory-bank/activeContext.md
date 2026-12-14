@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Ronda 24 (en main): 6 disfraces nuevos de temporada en `propuesta/disfraces2.py` (categoría 'Temporadas': calabaza, vampirito, ramo-de-tulipanes, lentes-de-corazon, fiesta-de-ano-nuevo, brindis; hojas en assets/pixel/disfraces/, ~37 KB c/u, solo se cargan al usarse) registrados en DISFRACES (alejandro.js) y en TEMPORADAS. Detalles nuevos: arañita que baja de la telaraña (telaraña sobre los stickers, z-index 7), brillo detrás de las calabazas, fantasmita que se asoma (solo ≥900px), cartitas y globos de corazón en la portada de San Valentín, serpentinas y copas grandes en Año Nuevo. CSS v14.3, JS v4.35, caché v4.59. Ronda 23: temporadas automáticas.
+**Current focus**: Ronda 25 (en rama, esperando aprobación): cumpleaños de Dallana (TEMPORADAS 'cumple' 12-ago: globos, confeti, letrero «¡FELIZ CUMPLE!», sección `#fiestaSection` con la torta pixel `assets/pixel/torta.png` para soplar las velitas + `CARTA_CUMPLE`), aniversario (TEMPORADAS 'aniversario' 17-oct con `desdeAno: 2027`: resumen del año —días, cumplemes, recuerdos, fotos, cartas—, muro de polaroids y `CARTA_ANIVERSARIO`) y la cajita del cumplemes (`js/cajita.js`, `CAJITAS_CUMPLEMES` en config.js: desde enero cada 17 una sorpresa con vale; guarda `dallanaCajitas`, en respaldo). Sprites nuevos 10–15 en temporadas.png (globos, regalo, tortita, estrella). Atajos «🎂 Hoy» y «🎁 Cajita». NOVEDADES `2026-12-15c`. CSS v14.4, JS v4.36, caché v4.60.
 
 **In progress**:
 

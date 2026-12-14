@@ -16,7 +16,7 @@ const actividad = { recuerdos: 0, ultimaCancion: '' };
    - para que el celular de papá no suene a cada rato, solo sale al tiro lo importante (la visita, cartas y mensajes,
      récords, puertitas, el respaldo); el resto de la actividad se junta y llega en el aviso de salida
      («estuvo X min en la página · hizo: …»), o cada 10 min si la visita es larga. */
-const AVISO_IMPORTANTE = /carta|mensaje|papá|récord|puertita|cumplemes/i;
+const AVISO_IMPORTANTE = /carta|mensaje|papá|récord|puertita|cumplemes|velitas|aniversario|cajita/i;
 const COLA_AVISOS = 'dallanaAvisosPendientes';
 const horaCorta = t => new Date(t).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
 function colaAvisos() {   // lo que lleva más de 3 días sin poder salir se descarta

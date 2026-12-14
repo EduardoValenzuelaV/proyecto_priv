@@ -38,7 +38,7 @@ const enRangoFechas = (f, desde, hasta) => {
   return a <= b ? md >= a && md <= b : md >= a || md <= b;
 };
 const temporadasActivas = (f = new Date()) => (typeof TEMPORADAS === 'undefined' ? [] : TEMPORADAS)
-  .filter(t => t.id === 'navidad' && FORZAR_NAVIDAD ? FORZAR_NAVIDAD === '1' : enRangoFechas(f, t.desde, t.hasta));
+  .filter(t => t.id === 'navidad' && FORZAR_NAVIDAD ? FORZAR_NAVIDAD === '1' : enRangoFechas(f, t.desde, t.hasta) && (!t.desdeAno || f.getFullYear() >= t.desdeAno));
 const temporadaActual = (f = new Date()) => temporadasActivas(f)[0] || null;
 const enTemporada = (id, f = new Date()) => temporadasActivas(f).some(t => t.id === id);
 const temporadaNavidad = (f = new Date()) => enTemporada('navidad', f);

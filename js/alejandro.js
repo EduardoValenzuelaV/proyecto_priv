@@ -4,13 +4,14 @@
    Se abre solo una vez por versión; después se puede tocar a Alejandro para volver a verlas.
    ============================================================ */
 const NOVEDADES = {
-  version: '2026-12-15b',
+  version: '2026-12-15c',
   mensajes: [
     '📖 ¡Mamá, tu álbum ahora se abre como un libro de verdad! En el computador se ven dos páginas, la hoja gira al pasarla y si tocas una foto la ves en grande 🔍',
     '📷 Papá le puso fotos nuevas de ustedes dos, y ahora se ven completitas, sin cortarse. Y el 16 aparece una hoja sorpresa… 💞',
     '⭐ El 24 pongo yo mismo la estrella en la punta de tu árbol: es de cristal dorado y brilla muchísimo. ¡Y el 31 hay una travesura de Año Nuevo con 12 uvas! 🍇',
     '🕹️ En la sala de juegos hay 8 maquinitas y cuento cada vez que ganas. ¿Ya probaste la Carrera a Nochebuena? 🏖️',
     '🪟 En la ventana de mi taller hago una travesura tras otra: termino una y a los 5 segundos empiezo la siguiente (si la tocas, parto al tiro) 😇',
+    '🎁 ¡Y un secreto! Cuando termine diciembre aparece la cajita del cumplemes: cada 17 se abre una nueva con una sorpresa de papá y un vale para canjear con él 💝',
     '📅 ¡Y ahora la página se viste sola según la fecha! Halloween 🎃, Navidad 🎄, Año Nuevo 🥂 y San Valentín 💘… y yo tengo un disfraz para cada una. ¡Te voy a sorprender todo el año, mamá!',
     '🦀 Y ya no me quedo dormido: te acompaño a cualquier hora. Eso sí, si entras muy tarde me voy a preocupar… ¡a descansar, mamá! 😴💗'
   ]

@@ -5,6 +5,8 @@
 /* ---------- Menú de accesos: una cinta de estampillas arriba para llegar a todo sin tanto scroll ---------- */
 const ATAJOS = [
   ['adviento', '🎄', 'Taller'],   // solo aparece en diciembre (la sección está oculta el resto del año)
+  ['fiestaSection', '🎂', 'Hoy'],   // solo el día del cumpleaños o del aniversario (js/temporadas.js)
+  ['cajitaSection', '🎁', 'Cajita'],   // desde enero: la cajita del cumplemes (js/cajita.js)
   ['musicaSection', '🎵', 'Canción'],
   ['corazonesSection', '💗', 'Corazones'],
   ['salaSection', '🎮', 'Juegos'],
