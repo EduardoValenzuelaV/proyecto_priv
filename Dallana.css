@@ -903,7 +903,8 @@ dialog#letterDialog[open]{animation:letter-dialog-in .6s cubic-bezier(.18,.8,.25
 
 /* ============ CORAZONES Y CELEBRACIÓN ============ */
 .heart-drift{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
-.drift-heart{position:absolute;bottom:-40px;left:var(--side);color:var(--heart-color);font:400 var(--heart-size)/1 var(--sans);opacity:0;animation:heart-rise var(--heart-duration) ease-in forwards}
+.drift-heart{position:absolute;bottom:-40px;left:var(--side);color:var(--heart-color);font:400 var(--heart-size)/1 var(--sans);opacity:0;animation:heart-rise var(--heart-duration) ease-in var(--heart-delay,0s) infinite}
+body:not(.con-portada) .drift-heart.solo-portada{display:none}
 @keyframes heart-rise{0%{transform:translate3d(0,0,0) rotate(-12deg) scale(.7);opacity:0}15%{opacity:var(--heart-opacity)}80%{opacity:calc(var(--heart-opacity)*.7)}100%{transform:translate3d(var(--heart-drift),-110vh,0) rotate(16deg);opacity:0}}
 .celebration-container{position:fixed;inset:0;z-index:9999;overflow:hidden;pointer-events:none}
 .celebration-petal{position:absolute;top:-30px;will-change:transform,opacity;animation:petal-fall var(--fall-duration,3.5s) linear forwards}
@@ -1886,7 +1887,7 @@ body.navidad .nav-guirnalda{position:absolute;z-index:3;top:-14px;left:50%;width
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 34'%3E%3Cpath d='M4 8 Q150 40 296 8' fill='none' stroke='%231f4c38' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M4 8 Q150 40 296 8' fill='none' stroke='%232f6b4f' stroke-width='6' stroke-dasharray='3 4' stroke-linecap='round'/%3E%3Cpath d='M4 8 Q150 40 296 8' fill='none' stroke='%234f9a6a' stroke-width='2' stroke-dasharray='2 7'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 body.navidad .nav-guirnalda i{position:absolute;width:8px;height:11px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 8px 2px color-mix(in srgb,var(--c) 70%,transparent);animation:nav-luz 1.6s ease-in-out infinite alternate;animation-delay:var(--r)}
 body.navidad .nav-guirnalda i::before{content:"";position:absolute;top:-3px;left:2px;width:4px;height:4px;background:#9c6d22;border-radius:1px}
-body.navidad .nav-guirnalda i:nth-child(even){animation:none;opacity:.85}
+body.navidad .nav-guirnalda i:not(:nth-child(3n+1)){animation:none;opacity:.85}   /* parpadea 1 de cada 3 (cuesta menos) */
 @keyframes nav-luz{from{opacity:.55}to{opacity:1}}
 body.navidad .nav-lazo{position:absolute;z-index:4;top:-20px;left:50%;translate:-50% 0;width:44px;height:34px;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 34'%3E%3Cpath d='M22 15 C10 2 0 6 4 15 C0 24 12 26 22 15Z' fill='%23d1343f' stroke='%23a5222e' stroke-width='1.5'/%3E%3Cpath d='M22 15 C34 2 44 6 40 15 C44 24 32 26 22 15Z' fill='%23d1343f' stroke='%23a5222e' stroke-width='1.5'/%3E%3Cpath d='M20 17 L14 33 M24 17 L30 33' stroke='%23d1343f' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='15' r='4.5' fill='%23e2b04a' stroke='%239c6d22'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -2809,6 +2810,44 @@ body.navidad .gift-head::after{background:url(assets/tulipanes/tulipan-mini.svg)
 .sala-maquina.bloqueada .sala-placa{color:#a79fc0}
 .sala-dlg h2{margin-top:2px}
 @media (prefers-reduced-motion:reduce){.sala-maquina{transition:none}}
+
+/* ---------- ÁLBUM: libro abierto en dos páginas (tablet y PC), números de página y foto en grande ---------- */
+.alb-num{position:absolute;z-index:5;left:0;right:0;bottom:calc(var(--u) * 22);text-align:center;color:#b08a5a;font:700 calc(var(--u) * 16)/1 var(--firma);pointer-events:none}
+.alb-num::before{content:"— "}.alb-num::after{content:" —"}
+.alb-hoja.guarda{display:none;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.6),transparent 60%),var(--fibra) 0 0/180px auto,#f3e4cc;background-blend-mode:normal,multiply,normal}
+.alb-encaje.g{left:calc(var(--u) * 38);top:calc(var(--u) * 110);width:calc(var(--u) * 260);opacity:.9}
+.guarda .alb-palabra{left:0;right:0;top:calc(var(--u) * 236);text-align:center;rotate:-3deg}
+.guarda .alb-tul.t1{left:calc(var(--u) * 146);top:calc(var(--u) * 300);width:calc(var(--u) * 44);height:calc(var(--u) * 104);rotate:-6deg}
+.alb-foto img,.alb-polaroid img,.alb-estampilla img{cursor:zoom-in}
+.alb-mesa.doble{max-width:980px}
+.alb-mesa.doble .alb-escena{--u:calc(100cqw / 780)}
+.alb-mesa.doble .alb-libro{width:calc(var(--u) * 672);margin-left:calc(var(--u) * -336)}
+.alb-mesa.doble .alb-lomo{left:calc(var(--u) * 328);width:calc(var(--u) * 16);top:calc(var(--u) * -6);bottom:calc(var(--u) * -8);border-radius:4px;background:linear-gradient(90deg,#3f0915,#8a1d33 50%,#3f0915)}
+.alb-mesa.doble .alb-cantos{inset:calc(var(--u) * 5) calc(var(--u) * -7) calc(var(--u) * -6) calc(var(--u) * -7);border-radius:10px}
+.alb-mesa.doble .alb-marcador{left:calc(var(--u) * 632)}
+.alb-mesa.doble .alb-hoja{inset:auto;top:0;left:0;width:calc(var(--u) * 336);height:calc(var(--u) * 560);transform:none;transition:none;visibility:visible}
+.alb-mesa.doble .alb-hoja.der{left:calc(var(--u) * 336)}
+.alb-mesa.doble .alb-hoja.izq{border-radius:8px 2px 2px 8px;
+  background:linear-gradient(270deg,rgba(80,40,15,.28),rgba(80,40,15,.06) 7%,transparent 14%),var(--fibra) 0 0/180px auto,#f8efe0}
+.alb-mesa.doble .alb-hoja.izq::after{inset:calc(var(--u) * 12) calc(var(--u) * 22) calc(var(--u) * 12) calc(var(--u) * 12)}
+.alb-mesa.doble .alb-hoja.guarda.izq{background:linear-gradient(270deg,rgba(80,40,15,.28),rgba(80,40,15,.06) 7%,transparent 14%),radial-gradient(circle at 50% 45%,rgba(255,255,255,.6),transparent 60%),var(--fibra) 0 0/180px auto,#f3e4cc}
+.alb-mesa.doble .alb-hoja.izq .alb-doblez{right:auto;left:0;scale:-1 1}
+.alb-mesa.doble .alb-hoja.oculta{visibility:hidden}
+.alb-mesa.doble .alb-hoja.guarda{display:block}
+.alb-mesa.doble .alb-hojas::after{content:"";position:absolute;z-index:65;top:0;bottom:0;left:calc(var(--u) * 296);width:calc(var(--u) * 80);pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(60,30,10,.14) 42%,rgba(60,30,10,.3) 50%,rgba(60,30,10,.14) 58%,transparent)}
+.alb-giro{position:absolute;z-index:70;top:0;width:calc(var(--u) * 336);height:calc(var(--u) * 560);transform-style:preserve-3d;pointer-events:none}
+.alb-giro.adelante{left:calc(var(--u) * 336);transform-origin:0 50%}
+.alb-giro.atras{left:0;transform-origin:100% 50%}
+.alb-giro .cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 calc(var(--u) * 18) rgba(40,20,5,.28)}
+.alb-giro .cara.dorso{transform:rotateY(180deg)}
+.alb-mesa.doble .alb-giro .alb-hoja{left:0;visibility:visible}
+.alb-ver{width:auto;max-width:min(92vw,760px);padding:14px 14px 8px;border:0;border-radius:4px;background:#fffdf8;box-shadow:0 20px 50px rgba(30,10,20,.5);text-align:center}
+.alb-ver::backdrop{background:rgba(25,12,20,.72)}
+.alb-ver figure{margin:0}
+.alb-ver img{display:block;max-width:100%;max-height:76vh;margin:0 auto;border-radius:2px;cursor:zoom-out}
+.alb-ver figcaption{margin:8px 0 2px;color:#7a3b4a;font:700 26px/1.1 var(--firma)}
+.alb-ver figcaption:empty{display:none}
 
 /* ============================================================
    PANTALLAS GRANDES: en PC la columna crece y lo de adentro aprovecha el espacio

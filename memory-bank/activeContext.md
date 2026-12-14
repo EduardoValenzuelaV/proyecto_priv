@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Ronda 20 (en main): revisión PC/tablet/móvil. Nubes del cielo arregladas (había dos `@keyframes nube-pasa`; la de los libritos se llama ahora `nube-libro` y las del cielo cruzan toda la pantalla). En ≥1200px la columna `main` mide hasta 1060px; álbum 500/560px; sala 4 maquinitas por fila desde 600px; libritos 3 columnas y museo 3 desde 600px (4 en ≥1200); guirnalda de corazones centrada (720px en PC); el título de la carta queda sobre la rama de pino (`z-index`). Ronda 19: sobra/falta, sala arcade y «Carrera a Nochebuena».
+**Current focus**: Ronda 21 (en main): álbum mejorado — en tablet/PC (sección ≥700px, clase `.doble`) el libro se abre en dos páginas con guardas al inicio/fin y la hoja que se pasa es una copia `.alb-giro` con dos caras (WAAPI rotateY 950ms); en móvil sigue una página. Números de página (`.alb-num`), foto en grande al tocarla (`#albVer`, se abre en el evento click) y fotos con `data-src` que se cargan solo cerca de la hoja actual. Rendimiento: corazones flotantes ahora son un grupo fijo con animación infinita (antes se creaban/borraban cada 1,5 s y forzaban recálculo de estilos), guirnaldas: parpadea 1 de cada 3 luces. Medición móvil CPU×4: scroll estilos 4,8→3,6 s, cuadros muy lentos 35→18. Ronda 20: responsivo.
 
 **In progress**:
 
