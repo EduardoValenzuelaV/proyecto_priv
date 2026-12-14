@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Ronda 15 (en rama, falta autorización para main): **Cine Alejandro** (sección 03, `js/cine.js`) reemplaza los recuerdos pixel por sonrisas: los 8 de `HITOS_PIXEL` siempre en cartelera y los dibujos del taller (`TALLER` tipo 'escena') se estrenan al abrir su puertita (evento `taller-abierta`). Ronda 14 en main.
+**Current focus**: Ronda 15 (en main): **Cine Alejandro** (sección 03, `js/cine.js`) reemplaza los recuerdos pixel por sonrisas: los 8 de `HITOS_PIXEL` siempre en cartelera y los dibujos del taller (`TALLER` tipo 'escena') se estrenan al abrir su puertita (evento `taller-abierta`). Ronda 14 en main.
 
 **In progress**:
 
