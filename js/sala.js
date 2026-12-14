@@ -2,6 +2,7 @@
    04 · SALA DE JUEGOS: todos los minijuegos juntos, para jugarlos las veces que quiera.
    - «Atrapa corazones» abre su propio diálogo (js/juego.js escucha el evento 'abrir-corazones'); muestra su récord.
    - Cada maquinita cuenta sus victorias en la sala (dallanaSalaVictorias, va en el respaldo).
+   - «Carrera a Nochebuena» es solo de la sala (JUEGOS_TALLER.carrera), siempre disponible.
    - Los del taller (JUEGOS_TALLER, js/taller-juegos.js) salen de TALLER en config.js: uno por juego y nivel.
      En diciembre cada uno se desbloquea al abrir su puertita (así no se adelantan sorpresas);
      fuera de diciembre están todos. Jugar aquí no da stickers: esos se ganan en el taller.
@@ -17,6 +18,8 @@
   function lista() {
     const abiertas = leerSet('dallanaTaller'), ganados = leerSet('dallanaTallerJuegos'), vistos = new Set();
     const out = [{ id: 'corazones', titulo: 'Atrapa corazones', icono: '💗', record: Number(leerJSON('dallanaRecordJuego', 0)) || 0 }], v = victorias();
+    // juego propio de la sala (no viene del taller): siempre disponible
+    out.push({ id: 'carrera', titulo: 'Carrera a Nochebuena', icono: '🏖️', p: { juego: 'carrera' }, victorias: v.carrera || 0 });
     (typeof TALLER === 'undefined' ? [] : TALLER).forEach((p, i) => {
       const clave = p.juego + (p.dificil ? '+' : '');
       if (p.tipo !== 'juego' || vistos.has(clave)) return;
@@ -27,7 +30,7 @@
     return out;
   }
 
-  const PORTADA = { corazones: 'corazones', 'cerezas': 'turrones', 'cerezas+': 'turrones2', regalos: 'regalos', trineo: 'trineo', memorice: 'memorice', arbol: 'arbol' };
+  const PORTADA = { corazones: 'corazones', carrera: 'carrera', 'cerezas': 'turrones', 'cerezas+': 'turrones2', regalos: 'regalos', trineo: 'trineo', memorice: 'memorice', arbol: 'arbol' };
   const corto = t => String(t).replace(/\s*\(nivel 2\)/i, '');
   function maquina(j, k) {
     const b = document.createElement('button');

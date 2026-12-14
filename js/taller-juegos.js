@@ -3,7 +3,7 @@
    JUEGOS_TALLER[nombre](caja, opciones, fin) dibuja el juego dentro de «caja» y devuelve detener().
    fin(gano) se llama una sola vez. Los usa js/taller.js en las puertitas de tipo 'juego'
    (opciones = la puertita de TALLER en config.js; 'dificil' sube las metas y la velocidad).
-   Todos tienen 3 fases. Si pierde, el próximo intento parte desde la fase a la que llegó
+   Todos tienen 3 fases. 'carrera' (Carrera a Nochebuena) es solo de la sala de juegos (js/sala.js). Si pierde, el próximo intento parte desde la fase a la que llegó
    (JUEGOS_TALLER.faseGuardada(juego, dificil) la dice; se olvida al ganar o al recargar la página).
    Para probar una fase en particular: opciones.fase = 0, 1 o 2.
    ============================================================ */
@@ -673,8 +673,192 @@ const JUEGOS_TALLER = (() => {
     return () => { vivo = false; clearInterval(reloj); };
   }
 
+  /* ---------- 6. Carrera a Nochebuena: Alejandro corre por la playa hasta la casa (solo en la sala de juegos) ----------
+     Toca (o barra espaciadora) para saltar; en el aire puedes saltar una vez más. Cada fase termina al llegar a la meta. */
+  function carrera(caja, op, fin) {
+    const W = 240, H = 150, SUELO = 128, AX = 46, clave = claveDe('carrera', op.dificil);
+    const FASES = [
+      { vel: 82, cada: [1.25, 2], obst: ['castillo', 'pelota'], largo: 22, cielo: ['#6fc3f2', '#e4f5ff'], mar: '#4b9fd6',
+        sub: 'Playa de día ☀️ Toca para saltar los castillos y las pelotas' },
+      { vel: 96, cada: [1.05, 1.8], obst: ['castillo', 'pelota', 'gaviota'], largo: 24, cielo: ['#ff9f7f', '#ffe0a8'], mar: '#5a8fc8',
+        sub: 'Atardecer 🌅 Cuidado con las gaviotas: pasa por abajo o haz doble salto' },
+      { vel: 110, cada: [.95, 1.6], obst: ['castillo', 'pelota', 'gaviota', 'ola'], largo: 26, cielo: ['#171b48', '#45367c'], mar: '#2c3f7a',
+        sub: 'Nochebuena 🎆 ¡Ya casi llegas a casa! Las olas son anchas: salta a tiempo' },
+    ];
+    const TAM = { castillo: [16, 13], pelota: [12, 12], ola: [30, 9], gaviota: [16, 8] };
+    let fase = faseInicial(op, clave), F = FASES[fase];
+    const hud = cabecera(caja, '🎁 0', '❤️❤️❤️');
+    const [cv, cx] = lienzo(caja, W, H);
+    caja.insertAdjacentHTML('beforeend', '<p class="tj-ayuda">Toca la pantalla para saltar · en el aire puedes saltar otra vez · junta regalos 🎁 y corazones ❤️</p>');
+    let y = 0, vy = 0, saltos = 0, items = [], chispas = [], fuegos = [], puntos = 0, vidas = 3, invul = 0, corrido = 0, avance = 0;
+    let antes = 0, prox = 1, pausa = 0, vivo = true, raf = 0, ale = null, adornos = null;
+    const estrellas = Array.from({ length: 30 }, () => [azar(0, W), azar(0, 80), Math.random() < .3 ? 2 : 1]);
+    function saltar(e) {
+      if (e && e.type === 'keydown') { if (e.key !== ' ' && e.key !== 'ArrowUp') return; e.preventDefault(); }
+      if (!vivo || saltos >= 2) return;
+      vy = saltos ? 160 : 186; saltos++;
+    }
+    cv.addEventListener('pointerdown', saltar); document.addEventListener('keydown', saltar);
+    function terminar(g) {
+      if (!vivo) return;
+      vivo = false; cancelAnimationFrame(raf); document.removeEventListener('keydown', saltar);
+      if (g) delete llegada[clave];
+      fin(g);
+    }
+    function empezar(i, retoma) {
+      fase = i; F = FASES[i]; llegada[clave] = i;
+      items = []; pausa = 2; prox = 1; avance = 0;
+      if (!retoma) vidas = Math.min(3, vidas + 1);
+      anunciar(caja, i, F.sub, retoma);
+    }
+    const chispa = (txt, c) => chispas.push({ x: AX + 10, y: SUELO - y - 30, t: .9, txt, c });
+    function soltar() {
+      const tipo = F.obst[Math.floor(Math.random() * F.obst.length)], [w, h] = TAM[tipo];
+      items.push({ tipo, x: W + 20, w, h, alto: tipo === 'gaviota' ? azar(24, 30) : 0, f: Math.random() * 6 });
+      const r = Math.random();
+      if (r < .55) items.push({ tipo: 'regalo', x: W + 20 + azar(40, 70), w: 12, h: 12, alto: azar(6, 46) });
+      else if (r < .62 && fase > 0 && vidas < 3) items.push({ tipo: 'corazon', x: W + 60, w: 10, h: 10, alto: azar(20, 40) });
+    }
+    // dibujitos
+    function castillo(px) {
+      const b = SUELO;
+      cx.fillStyle = '#d9b06a'; cx.fillRect(px - 8, b - 9, 16, 9); cx.fillRect(px - 5, b - 13, 10, 4);
+      cx.fillStyle = '#f0d08e'; cx.fillRect(px - 8, b - 9, 16, 2); cx.fillRect(px - 8, b - 11, 3, 2); cx.fillRect(px + 5, b - 11, 3, 2);
+      cx.fillStyle = '#a77c3e'; cx.fillRect(px - 1, b - 5, 3, 5);
+      cx.fillStyle = '#e0323c'; cx.fillRect(px, b - 19, 1, 6); cx.fillRect(px + 1, b - 19, 4, 3);
+    }
+    function pelota(px, ts) {
+      const b = SUELO - 6 - Math.abs(Math.sin(ts / 160)) * 3;
+      cx.fillStyle = '#ffffff'; cx.beginPath(); cx.arc(px, b, 6, 0, 7); cx.fill();
+      cx.fillStyle = '#e0323c'; cx.beginPath(); cx.arc(px, b, 6, Math.PI * .1, Math.PI * .5); cx.lineTo(px, b); cx.fill();
+      cx.fillStyle = '#3d72c4'; cx.beginPath(); cx.arc(px, b, 6, Math.PI * .9, Math.PI * 1.3); cx.lineTo(px, b); cx.fill();
+      cx.fillStyle = '#ffd44a'; cx.beginPath(); cx.arc(px, b, 6, Math.PI * 1.5, Math.PI * 1.9); cx.lineTo(px, b); cx.fill();
+    }
+    function ola(px, ts) {
+      const b = SUELO;
+      cx.fillStyle = '#5ab6e8'; cx.beginPath(); cx.moveTo(px - 15, b); cx.quadraticCurveTo(px - 4, b - 16, px + 15, b - 6); cx.lineTo(px + 15, b); cx.fill();
+      cx.fillStyle = '#ffffff';
+      for (let j = 0; j < 6; j++) cx.fillRect(Math.round(px - 10 + j * 4), Math.round(b - 9 - Math.sin(j / 2 + ts / 120) * 2 - (j < 3 ? j : 5 - j) * 1.5), 3, 2);
+    }
+    function gaviota(px, py, ts, f) {
+      const arriba = Math.sin(ts / 90 + f) > 0;
+      cx.fillStyle = '#7d8799';
+      for (let j = 0; j < 7; j++) { const dy = arriba ? -1 - (j >> 1) : (j / 3 | 0); cx.fillRect(px - 4 - j, py + dy, 2, 2); cx.fillRect(px + 2 + j, py + dy, 2, 2); }
+      cx.fillStyle = '#ffffff'; cx.fillRect(px - 5, py - 2, 10, 5);
+      cx.fillStyle = '#f2a33a'; cx.fillRect(px - 8, py, 3, 2);
+      cx.fillStyle = '#222'; cx.fillRect(px - 3, py - 1, 1, 1);
+    }
+    function corazon(px, py) {
+      cx.fillStyle = '#e8505a';
+      ['0110110', '1111111', '1111111', '0111110', '0011100', '0001000'].forEach((fila, r) => [...fila].forEach((v, k) => { if (v === '1') cx.fillRect(px - 4 + k, py - 3 + r, 1, 1); }));
+    }
+    function palmera(x, ts) {
+      const b = 112;
+      cx.fillStyle = '#7a5a3a'; for (let i = 0; i < 34; i += 3) cx.fillRect(Math.round(x + Math.sin(i / 12) * 2), b - i - 3, 3, 3);
+      cx.fillStyle = fase === 2 ? '#24405a' : '#3e8c4a';
+      const tx = x + 1, ty = b - 36, mece = Math.sin(ts / 700) * 1.5;
+      for (const a of [-2.8, -2.2, -1.5, -.9, -.3, .3]) for (let j = 0; j < 12; j += 2) cx.fillRect(Math.round(tx + Math.cos(a) * j + mece), Math.round(ty + Math.sin(a) * j * .6 + j * j * .05), 3, 2);
+    }
+    function fondo(ts) {
+      const g = cx.createLinearGradient(0, 0, 0, 100); g.addColorStop(0, F.cielo[0]); g.addColorStop(1, F.cielo[1]);
+      cx.fillStyle = g; cx.fillRect(0, 0, W, 100);
+      if (fase === 0) { cx.fillStyle = 'rgba(255,230,140,.4)'; cx.beginPath(); cx.arc(200, 26, 16, 0, 7); cx.fill(); cx.fillStyle = '#ffd95a'; cx.beginPath(); cx.arc(200, 26, 10, 0, 7); cx.fill(); }
+      else if (fase === 1) { cx.fillStyle = '#ffb84a'; cx.beginPath(); cx.arc(186, 92, 18, 0, 7); cx.fill(); }
+      else {
+        cx.fillStyle = '#fff'; for (const [sx, sy, s] of estrellas) if ((Math.floor(ts / 400) + sx) % 7 > 0) cx.fillRect(Math.round(sx), Math.round(sy), s, s);
+        cx.fillStyle = '#fff4c8'; cx.beginPath(); cx.arc(200, 24, 9, 0, 7); cx.fill(); cx.fillStyle = F.cielo[0]; cx.beginPath(); cx.arc(204, 21, 8, 0, 7); cx.fill();
+        if (Math.random() < .03) fuegos.push({ x: azar(20, W - 20), y: azar(14, 70), t: 0, c: ['#ff6e8a', '#ffd44a', '#7ee0a0', '#8fb8ff'][Math.floor(Math.random() * 4)] });
+        for (const fw of fuegos) {
+          const r = 3 + fw.t * 20; cx.fillStyle = fw.c; cx.globalAlpha = Math.max(0, 1 - fw.t);
+          for (let j = 0; j < 10; j++) { const a = j * Math.PI / 5; cx.fillRect(Math.round(fw.x + Math.cos(a) * r), Math.round(fw.y + Math.sin(a) * r), 2, 2); }
+          cx.globalAlpha = 1;
+        }
+      }
+      // cerros lejanos, mar y arena
+      cx.fillStyle = fase === 2 ? '#2a2c5c' : fase === 1 ? '#c07a7a' : '#8fc0a0';
+      for (let k = 0; k < 4; k++) { const hx = ((k * 90 - corrido * .15) % 360 + 360) % 360 - 60; cx.beginPath(); cx.moveTo(hx, 100); cx.quadraticCurveTo(hx + 45, 70, hx + 90, 100); cx.fill(); }
+      cx.fillStyle = F.mar; cx.fillRect(0, 98, W, 16);
+      cx.fillStyle = 'rgba(255,255,255,.5)'; for (let k = 0; k < 10; k++) cx.fillRect(Math.round(((k * 31 - corrido * .3) % W + W) % W), 102 + (k % 3) * 4, 5, 1);
+      for (let k = 0; k < 3; k++) palmera(((k * 110 - corrido * .6) % 330 + 330) % 330 - 30, ts);
+      cx.fillStyle = fase === 2 ? '#b8a37a' : '#f1d79a'; cx.fillRect(0, 112, W, H - 112);
+      cx.fillStyle = fase === 2 ? '#a38f68' : '#e2c27e'; for (let k = 0; k < 16; k++) cx.fillRect(Math.round(((k * 17 - corrido) % W + W) % W), 118 + (k % 4) * 7, 2, 1);
+      cx.fillStyle = 'rgba(0,0,0,.08)'; cx.fillRect(0, SUELO, W, 1);
+      // la casa aparece al final de la fase 3
+      if (fase === 2 && avance > .82) {
+        const hx = W + 30 - (avance - .82) / .18 * 110;
+        cx.fillStyle = '#f6e6c8'; cx.fillRect(hx, SUELO - 30, 34, 30); cx.fillStyle = '#c8343f'; cx.beginPath(); cx.moveTo(hx - 4, SUELO - 30); cx.lineTo(hx + 17, SUELO - 46); cx.lineTo(hx + 38, SUELO - 30); cx.fill();
+        cx.fillStyle = '#ffd44a'; cx.fillRect(hx + 6, SUELO - 22, 7, 7); cx.fillStyle = '#7a4a2a'; cx.fillRect(hx + 20, SUELO - 16, 8, 16);
+        cx.fillStyle = '#ff5a5a'; for (let k = 0; k < 6; k++) { cx.fillStyle = ['#ff5a5a', '#ffd44a', '#7ee0a0'][k % 3]; cx.fillRect(hx + k * 6, SUELO - 31, 2, 2); }
+      }
+    }
+    function choca(it) {
+      const [w, h] = [it.w, it.h], oy = it.tipo === 'gaviota' ? it.alto : it.alto || 0;
+      const ax0 = AX - 7, ax1 = AX + 7, ay0 = y + 2, ay1 = y + 17;   // alturas sobre el suelo
+      return it.x - w / 2 < ax1 && it.x + w / 2 > ax0 && oy < ay1 && oy + h > ay0;
+    }
+    function paso(ts) {
+      if (!vivo) return;
+      if (!antes) antes = ts;
+      const dt = Math.min(.05, (ts - antes) / 1000); antes = ts;
+      const vel = F.vel * (op.dificil ? 1.12 : 1);
+      corrido += vel * dt; invul = Math.max(0, invul - dt);
+      fuegos = fuegos.filter(fw => (fw.t += dt * .9) < 1);
+      if (saltos || y > 0) { y += vy * dt; vy -= 500 * dt; if (y <= 0) { y = 0; vy = 0; saltos = 0; } }
+      if (pausa > 0) pausa -= dt;
+      else {
+        avance = Math.min(1, avance + dt / F.largo);
+        if ((prox -= dt) <= 0 && avance < .9) { prox = azar(...F.cada); soltar(); }
+      }
+      for (const it of items) {
+        it.x -= vel * dt;
+        if (it.hecho || !choca(it)) continue;
+        if (it.tipo === 'regalo') { it.hecho = it.fuera = true; puntos++; chispa('+1', '#fff3a0'); continue; }
+        if (it.tipo === 'corazon') { it.hecho = it.fuera = true; vidas = Math.min(3, vidas + 1); chispa('+❤️', '#ffd2d2'); continue; }
+        if (invul > 0) continue;
+        it.hecho = true; vidas--; invul = 1.2; vibra(); chispa('¡Auch!', '#ff9a9a');
+      }
+      items = items.filter(it => !it.fuera && it.x > -30);
+      chispas = chispas.filter(c => (c.t -= dt) > 0);
+      // dibujo
+      fondo(ts);
+      for (const it of items) {
+        const px = Math.round(it.x);
+        if (it.tipo === 'castillo') castillo(px);
+        else if (it.tipo === 'pelota') pelota(px, ts);
+        else if (it.tipo === 'ola') ola(px, ts);
+        else if (it.tipo === 'gaviota') gaviota(px, Math.round(SUELO - it.alto - 4), ts, it.f);
+        else if (it.tipo === 'regalo') dibAdorno(cx, adornos, 19, px, Math.round(SUELO - it.alto - 6), 13);
+        else if (it.tipo === 'corazon') corazon(px, Math.round(SUELO - it.alto - 5));
+      }
+      if (!(invul > 0 && Math.floor(ts / 90) % 2)) {
+        cx.fillStyle = 'rgba(0,0,0,.18)'; cx.fillRect(AX - 7 + Math.min(3, y / 10), SUELO - 1, 14 - Math.min(6, y / 5), 2);
+        dibAle(cx, ale, y > 0 ? 0 : 5, Math.floor(ts / 70) % 12, AX, SUELO + 3 - y, .42, false);
+      }
+      cx.font = 'bold 11px sans-serif'; cx.textAlign = 'center';
+      for (const c of chispas) {
+        cx.fillStyle = 'rgba(30,20,40,.55)'; cx.fillText(c.txt, c.x + 1, c.y - (0.9 - c.t) * 30 + 1);
+        cx.fillStyle = c.c; cx.fillText(c.txt, c.x, c.y - (0.9 - c.t) * 30);
+      }
+      hud.izq.textContent = `🎁 ${puntos}`;
+      hud.fz.textContent = `Fase ${fase + 1}/3`;
+      hud.der.textContent = '❤️'.repeat(Math.max(0, vidas)) + '🤍'.repeat(3 - Math.max(0, vidas));
+      hud.barra.style.width = `${Math.round(avance * 100)}%`;
+      if (vidas <= 0) return terminar(false);
+      if (avance >= 1 && !items.some(it => !it.hecho && it.x > AX - 20 && it.tipo !== 'regalo' && it.tipo !== 'corazon')) {
+        if (fase < 2) empezar(fase + 1);
+        else return terminar(true);
+      }
+      raf = requestAnimationFrame(paso);
+    }
+    Promise.all([cargar(DISF + 'sueter-navideno.png?v=2'), cargar(R + 'adornos.png' + V)]).then(([a, b]) => {
+      ale = a; adornos = b;
+      if (vivo) { empezar(fase, true); raf = requestAnimationFrame(paso); }
+    });
+    return () => { vivo = false; cancelAnimationFrame(raf); document.removeEventListener('keydown', saltar); };
+  }
+
   return {
-    cerezas, copos: cerezas, trineo, regalos, memorice, arbol,
+    cerezas, copos: cerezas, trineo, regalos, memorice, arbol, carrera,
     // fase desde la que partirá el próximo intento (0 = desde el principio)
     faseGuardada: (juego, dificil) => llegada[claveDe(juego, dificil)] || 0,
   };

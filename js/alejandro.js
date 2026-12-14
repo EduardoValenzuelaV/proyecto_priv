@@ -4,11 +4,11 @@
    Se abre solo una vez por versión; después se puede tocar a Alejandro para volver a verlas.
    ============================================================ */
 const NOVEDADES = {
-  version: '2026-12-14c',
+  version: '2026-12-14d',
   mensajes: [
     '🎬 ¡Mamá! Abrí mi propio cine: el Cine Alejandro. Están todos nuestros recuerdos pixel (ya sin regalarme sonrisas) y cada película nueva del taller se estrena ahí con la cinta de «¡Estreno!» 🍿',
     '📖 En «Nuestros momentos» ahora hay un álbum de verdad: tócale la tapa y pasa las hojas con el dedo… y papá le puso fotos nuevas de ustedes dos 💞',
-    '🕹️ ¡Y abrí una sala de juegos! Están todos mis minijuegos juntos y cuento cada vez que ganas. Los del taller se suman cuando abres su puertita',
+    '🕹️ ¡Y abrí una sala de juegos! Están todos mis minijuegos juntos, cuento cada vez que ganas y estrené uno nuevo: ¡Carrera a Nochebuena! Corro por la playa hasta la casa 🏖️',
     '🍬 En mi juego del taller ya no caen cerezas: ¡ahora llueven turrones! Papá dice que son tus favoritos',
     '📺 Vi películas navideñas y aprendí travesuras nuevas 😇 Dragoncitos, un muñeco de nieve, carteles… ¡y 25.000 lucecitas!',
     '🪟 ¿Cómo funcionan? Mientras miras la ventana de mi taller hago una travesura tras otra: termino una y a los 5 segundos empiezo la siguiente (si la tocas, parto al tiro). No repito ninguna hasta que las veas todas 🦀'

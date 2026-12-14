@@ -101,4 +101,20 @@ def arbol():
     ale(im, 'navidad', 6, 2, 98, 88, .45)
     guardar(im, 'arbol')
 
-corazones(); turrones(); turrones('turrones2', True); regalos(); trineo(); memorice(); arbol()
+def carrera():
+    im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im); cielo(d, (255, 150, 120), (255, 224, 168), 62)
+    d.ellipse([88, 34, 112, 58], fill=(255, 184, 74)); nube(d, 12, 16); nube(d, 58, 10)
+    d.rectangle([0, 56, W, 66], fill=(90, 143, 200)); d.rectangle([0, 66, W, H], fill=(241, 215, 154))
+    for x in range(3, W, 8): d.point((x, 59 + x % 3 * 2), fill=(200, 225, 250))
+    for x in range(5, W, 11): d.point((x, 72 + x % 4 * 4), fill=(226, 194, 126))
+    # castillo de arena y gaviota
+    d.rectangle([84, 72, 100, 80], fill=(217, 176, 106)); d.rectangle([87, 68, 97, 72], fill=(217, 176, 106)); d.line([92, 61, 92, 68], fill=(224, 50, 60)); d.rectangle([93, 61, 96, 63], fill=(224, 50, 60))
+    d.rectangle([70, 30, 79, 33], fill='white'); d.line([62, 28, 70, 31], fill=(125, 135, 153)); d.line([79, 31, 87, 28], fill=(125, 135, 153)); d.point((68, 32), fill=(242, 163, 58))
+    # casa al fondo y regalos
+    d.rectangle([104, 48, 118, 60], fill=(246, 230, 200)); d.polygon([(102, 48), (111, 40), (120, 48)], fill=(200, 52, 63)); d.rectangle([107, 52, 110, 55], fill=(255, 212, 74))
+    regalo(d, 46, 22, 8, 7, (60, 150, 90), cinta=(230, 60, 70)); regalo(d, 20, 38, 8, 7, (70, 120, 210))
+    ale(im, 'sueter-navideno', 0, 3, 38, 82, .55)
+    for k in range(3): d.line([12 - k * 3, 64 + k * 4, 22 - k * 3, 64 + k * 4], fill=(255, 255, 255))
+    guardar(im, 'carrera')
+
+carrera(); corazones(); turrones(); turrones('turrones2', True); regalos(); trineo(); memorice(); arbol()
