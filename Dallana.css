@@ -519,7 +519,8 @@ main>header.cover{background:radial-gradient(circle,rgba(209,52,63,.08) 0 1px,tr
 .progress-heading>span{flex:none;color:var(--vino);font:600 26px/1 var(--firma);font-variant-numeric:tabular-nums}
 .progress-label{margin:10px 0;color:var(--tinta-suave);font-size:15px}
 #progressLabel{font:italic 17px/1.5 var(--serif)}
-.progress-hearts{display:flex;justify-content:space-between;gap:4px;max-width:520px}
+.progress-hearts{display:flex;justify-content:space-between;gap:4px;max-width:520px;margin-inline:auto}
+@media (min-width:900px){.progress-hearts{max-width:720px}}
 .ph-corazon{flex:1 1 0;max-width:40px;aspect-ratio:24/22;display:block}
 .ph-corazon svg{display:block;width:100%;height:100%;overflow:visible}
 .ph-corazon path{fill:#fff;stroke:#e9a3a8;stroke-width:1.6;stroke-linejoin:round;transition:fill .45s ease,stroke .45s ease}
@@ -638,6 +639,7 @@ main>header.cover{background:radial-gradient(circle,rgba(209,52,63,.08) 0 1px,tr
 
 /* ============ 04 · ÁBREME CUANDO… ============ */
 .letter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+@media (min-width:600px){.letter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:900px){.letter-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 16px}}
 
 /* ============ 07 · NUESTROS MOMENTOS: el álbum (estilos al final, «ÁLBUM») ============ */
@@ -664,8 +666,9 @@ main>header.cover{background:radial-gradient(circle,rgba(209,52,63,.08) 0 1px,tr
 /* Al pie de la galería: cordón de terciopelo entre postes dorados */
 .museum-grid::after{content:"";grid-column:1/-1;height:46px;margin-top:-6px;border-bottom:8px solid var(--madera);border-radius:0 0 4px 4px;background:var(--cordon) left bottom/auto 38px repeat-x,var(--poste) right bottom/auto 38px no-repeat}
 @media (min-width:600px){.museum-grid{gap:38px 22px}}
-@media (max-width:899px){.obra:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}}
-@media (min-width:900px){.museum-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:599px){.obra:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}}
+@media (min-width:600px){.museum-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1200px){.museum-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 .obra{--giro:-1.5deg;--mat:#fdece6;--tinta-obra:var(--vino);position:relative;padding-top:12px;perspective:900px;rotate:var(--giro);transition:rotate .35s ease,translate .35s ease}
 .obra[data-tono="1"]{--giro:1deg;--mat:var(--azul-claro);--tinta-obra:var(--azul)}
@@ -760,7 +763,7 @@ main>section.letter-feature{
   box-shadow:0 2px 4px rgba(120,48,40,.12),0 30px 60px -24px rgba(120,30,40,.55);
 }
 .letter-feature .chapter-kicker{color:var(--mantequilla)}
-.letter-feature h2{margin:4px 0 30px;color:var(--tarjeta);font-size:clamp(28px,5vw,40px);text-shadow:0 2px 0 rgba(90,16,24,.35)}
+.letter-feature h2{position:relative;z-index:2;margin:4px 0 30px;color:var(--tarjeta);font-size:clamp(28px,5vw,40px);text-shadow:0 2px 0 rgba(90,16,24,.35)}
 .letter-feature h2 em{color:var(--tarjeta)}
 
 .carta-sellada{position:relative;display:block;width:var(--cs-w);aspect-ratio:3/2;padding:0;border:0;background:none;cursor:pointer;rotate:-2deg;
@@ -1630,8 +1633,10 @@ dialog.libro-dialog::backdrop{background:radial-gradient(circle at 50% 40%,rgba(
 .libro-dialog:is([data-estilo="cristales"],[data-estilo="ventana"],[data-estilo="luna"],[data-estilo="nudos"],[data-estilo="nudos-azul"]) .lh-particulas i{top:var(--y);width:9px;height:9px;border-radius:0;
   clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:brilla-estrella 3.4s ease-in-out infinite;animation-delay:var(--d)}
 @keyframes brilla-estrella{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:.85;transform:scale(1)}}
-.libro-dialog[data-estilo="nubes"] .lh-particulas i{top:var(--y);width:26px;height:10px;border-radius:50%;opacity:.55;filter:blur(1px);animation:nube-pasa 14s linear infinite;animation-delay:var(--d)}
-@keyframes nube-pasa{from{transform:translateX(-60px)}to{transform:translateX(160px)}}
+.libro-dialog[data-estilo="nubes"] .lh-particulas i{top:var(--y);width:26px;height:10px;border-radius:50%;opacity:.55;filter:blur(1px);animation:nube-libro 14s linear infinite;animation-delay:var(--d)}
+@keyframes nube-libro{from{transform:translateX(-60px)}to{transform:translateX(160px)}}
+/* nubes del cielo: cruzan la pantalla entera (parten en left:-240px y salen por la derecha) */
+@keyframes nube-pasa{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 480px))}}
 .libro-dialog[data-estilo="pergamino"] .lh-particulas i{width:8px;height:8px;border-radius:0;clip-path:path('M4 7.5C1 5 0 3.5 0 2.2 0 1 1 0 2.2 0 3 0 3.6.5 4 1.2 4.4.5 5 0 5.8 0 7 0 8 1 8 2.2 8 3.5 7 5 4 7.5Z')}
 .lh-dentro{z-index:2}
 /* stickers en frases y vales */
@@ -2804,3 +2809,13 @@ body.navidad .gift-head::after{background:url(assets/tulipanes/tulipan-mini.svg)
 .sala-maquina.bloqueada .sala-placa{color:#a79fc0}
 .sala-dlg h2{margin-top:2px}
 @media (prefers-reduced-motion:reduce){.sala-maquina{transition:none}}
+
+/* ============================================================
+   PANTALLAS GRANDES: en PC la columna crece y lo de adentro aprovecha el espacio
+   ============================================================ */
+@media (min-width:1200px){
+  main{width:min(100% - 64px,1060px)}
+  .alb-mesa{max-width:560px}
+}
+@media (min-width:900px) and (max-width:1199.98px){.alb-mesa{max-width:500px}}
+@media (min-width:600px){.sala-maquinas{grid-template-columns:repeat(4,minmax(0,1fr));max-width:820px}}
