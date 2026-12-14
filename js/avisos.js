@@ -13,7 +13,10 @@ const actividad = { recuerdos: 0, ultimaCancion: '' };
    - al salir o cambiar de app se usan sendBeacon (el navegador lo entrega aunque la página ya no exista);
    - si un aviso no sale (sin internet, ntfy ocupado), queda en una cola (dallanaAvisosPendientes) y se reintenta
      cada 30 s, al volver internet y en la próxima visita, con la hora en que pasó;
-   - lo chiquito (tocar stickers, pedir sonrisas, pasar por secciones…) se junta y llega en un solo aviso cada 20 s. */
+   - para que el celular de papá no suene a cada rato, solo sale al tiro lo importante (la visita, cartas y mensajes,
+     récords, puertitas, el respaldo); el resto de la actividad se junta y llega en el aviso de salida
+     («estuvo X min en la página · hizo: …»), o cada 10 min si la visita es larga. */
+const AVISO_IMPORTANTE = /carta|mensaje|papá|récord|puertita|cumplemes/i;
 const COLA_AVISOS = 'dallanaAvisosPendientes';
 const horaCorta = t => new Date(t).toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
 function colaAvisos() {   // lo que lleva más de 3 días sin poder salir se descarta
@@ -52,6 +55,11 @@ async function enviarPendientes() {
 
 function notificar(texto, tags = 'heart', titulo = 'Actividad en tu pagina', prioridad = 3) {
   registrarUso(texto);
+  // la actividad común se junta para el aviso de salida
+  if (titulo === 'Actividad en tu pagina' && !AVISO_IMPORTANTE.test(texto)) { juntar(texto); return; }
+  enviarAviso(texto, tags, titulo, prioridad);
+}
+function enviarAviso(texto, tags = 'heart', titulo = 'Actividad en tu pagina', prioridad = 3) {
   try {
     if (!avisosActivos) return;
     if (URL_RINCON) {
@@ -71,19 +79,26 @@ const loteAvisos = new Map();
 let loteTimer = 0;
 function anotar(texto) {
   registrarUso(texto);
+  juntar(texto);
+}
+function juntar(texto) {
   try {
-    if (!avisosActivos || document.visibilityState === 'hidden') return;
+    if (!avisosActivos) return;
     loteAvisos.set(texto, (loteAvisos.get(texto) || 0) + 1);
-    if (!loteTimer) loteTimer = setTimeout(enviarLote, 20000);
+    if (!loteTimer) loteTimer = setTimeout(enviarLote, 600000);
   } catch {}
 }
-function enviarLote() {
+// saca lo juntado como lista (máximo 30 líneas, para que el aviso no sea gigante)
+function sacarLote() {
   clearTimeout(loteTimer); loteTimer = 0;
-  if (!loteAvisos.size) return;
-  const lineas = [...loteAvisos].map(([t, n]) => n > 1 ? `${t} (${n} veces)` : t);
+  const lineas = [...loteAvisos].map(([t, n]) => (n > 1 ? `${t} (${n} veces)` : t).slice(0, 140));
   loteAvisos.clear();
-  if (lineas.length === 1) notificar(lineas[0], 'sparkles');
-  else notificar(`anduvo por la página:\n• ${lineas.join('\n• ')}`, 'sparkles');
+  return lineas.length > 30 ? [...lineas.slice(0, 29), `…y ${lineas.length - 29} cosas más`] : lineas;
+}
+const listaLote = l => `• ${l.join('\n• ')}`;
+function enviarLote() {
+  const l = sacarLote();
+  if (l.length) enviarAviso(l.length === 1 ? l[0] : `anduvo por la página:\n${listaLote(l)}`, 'sparkles');
 }
 
 function equipo() {
@@ -153,15 +168,15 @@ const formatoDuracion = ms => {
   return `${Math.floor(min / 60)} h ${min % 60} min`;
 };
 function cerrarTramo() {
-  enviarLote();
-  if (!visibleDesde) return;
+  if (!visibleDesde) { enviarLote(); return; }
   const tramo = Date.now() - visibleDesde;
   visibleDesde = 0;
   tiempoTotal += tramo;
-  if (tramo < 10000) return;
+  if (tramo < 10000) { enviarLote(); return; }
+  const lote = sacarLote(), hizo = lote.length ? `\nLo que hizo:\n${listaLote(lote)}` : '';
   const rec = actividad.recuerdos ? ` · vio ${actividad.recuerdos} ${actividad.recuerdos === 1 ? 'recuerdo' : 'recuerdos'}` : '';
   const total = tiempoTotal > tramo ? ` (total de la visita: ${formatoDuracion(tiempoTotal)})` : '';
-  notificar(`estuvo ${formatoDuracion(tramo)} en la página${total}${rec}`, 'hourglass', 'Salio de tu pagina');
+  enviarAviso(`estuvo ${formatoDuracion(tramo)} en la página${total}${rec}${hizo}`, 'hourglass', 'Salio de tu pagina');
 }
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') cerrarTramo();

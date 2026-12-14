@@ -1,6 +1,6 @@
 # Active context
 
-**Current focus**: Ronda 18 (en main): **Sala de juegos** «04 · Sala de juegos» (`js/sala.js`, `#salaSection`, diálogo `#salaDialog`): una maquinita arcade por juego (Atrapa corazones + los de TALLER, uno por juego/nivel; en diciembre se desbloquean al abrir su puertita; no da stickers). Atajo «🎮 Juegos» → sala. El juego 'cerezas' ahora es «Atrapa los turrones» (id interno sigue 'cerezas'). Secciones 05–10 renumeradas. NOVEDADES `2026-12-14b`. Ronda 17: travesuras de película en el taller.
+**Current focus**: Ronda 19 (en rama, esperando aprobación): limpieza + faltantes del análisis. Avisos ntfy: solo lo importante sale al tiro (`AVISO_IMPORTANTE` en avisos.js); el resto va en el aviso de salida «Lo que hizo» (o cada 10 min). Travesuras movidas a `js/travesuras.js` (`travesurasTaller(ventana)`), con la 12ª «Año Nuevo» (26-dic a enero, uvas y maleta); fuera de diciembre la ventana vive en la sala (`#salaVentana`). Sala: victorias por maquinita (`dallanaSalaVictorias`, en respaldo) y récord de Atrapa corazones; se quitó el botón #juegoAbrir (la sala abre el juego con el evento 'abrir-corazones'). Álbum: 4 fotos nuevas (abrazados, besitos, sonrisas, beso) y pesebre con `desde:'2026-12-16'`. Estadísticas: categorías sala, álbum y travesuras. NOVEDADES `2026-12-14c` (6 globos).
 
 **In progress**:
 

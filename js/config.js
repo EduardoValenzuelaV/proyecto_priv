@@ -100,13 +100,17 @@ const CONTENIDO_LOCAL = {
      {foto, palabra}                      → una foto grande con esquineros dorados
      {collage: [foto, foto, foto], palabra} → dos polaroids en un cordel y una foto con borde de estampilla
    palabra: lo único escrito a mano en la hoja (corto). La tapa usa TAPA_ALBUM.
+   desde: 'AAAA-MM-DD' (opcional) → la hoja aparece recién ese día (para no adelantar sorpresas del taller).
    Para sumar una foto: súbela a assets/fotos/ y agrega una línea aquí.
    ============================================================ */
 const TAPA_ALBUM = 'assets/fotos/Dallana2.jpg';
 const ALBUM = [
   {foto:'assets/fotos/Dallana2.jpg', palabra:'nosotros ♡'},
   {collage:['assets/fotos/Dallana1.jpg', 'assets/fotos/migeo.jpg', 'assets/fotos/Dallana3.jpg'], palabra:'tú ♡'},
-  {foto:'assets/fotos/Dallana4.jpg', palabra:'inolvidable ♡'}
+  {foto:'assets/fotos/Dallana4.jpg', palabra:'inolvidable ♡'},
+  {foto:'assets/fotos/abrazados.jpg', palabra:'mi lugar favorito ♡'},
+  {collage:['assets/fotos/besitos.jpg', 'assets/fotos/sonrisas.jpg', 'assets/fotos/beso.jpg'], palabra:'besitos ♡'},
+  {foto:'assets/fotos/pesebre.jpg', palabra:'nuestra Navidad ♡', desde:'2026-12-16'}
 ];
 
 /* ============================================================
@@ -354,13 +358,16 @@ const PLAYLIST = [
 
 /* Categorías de uso (las cuenta js/uso.js y las muestra estadisticas.html): [id, nombre, texto del aviso que la reconoce] */
 const USO_CATEGORIAS = [
+  ['sala', 'Sala de juegos', /sala de juegos|juegos de Alejandro/],
+  ['album', 'Álbum de fotos', /álbum/],
+  ['travesuras', 'Travesuras del taller', /travesura/],
   ['sobre', 'Abrir el sobre', /sobre de la portada/],
   ['dile', 'Dile algo a papá', /Dile algo a papá|te escribió|mensaje para papá/i],
   ['secretos', 'Secretos escondidos', /secreto|escondido/],
   ['libritos', 'Libritos «Ábreme cuando»', /librito|leyó la página/],
   ['carta', 'Carta principal', /carta principal/],
   ['buzon', 'Buzón de Alejandro', /buzón|abrió tu carta 💌|recibió/],
-  ['juego', 'Juegos (sala y Atrapa corazones)', /juego|Atrapa corazones|récord/],
+  ['juego', 'Juego Atrapa corazones', /juego|Atrapa corazones|récord/],
   ['musica', 'Música', /^puso «|pausó la música/],
   ['recuerdos', 'Cine Alejandro', /recuerdo pixel|Cine Alejandro/],
   ['sonrisas', 'Pedir sonrisas', /pidió una sonrisa|corazones de hoy/],

@@ -4,16 +4,14 @@
    Se abre solo una vez por versión; después se puede tocar a Alejandro para volver a verlas.
    ============================================================ */
 const NOVEDADES = {
-  version: '2026-12-14b',
+  version: '2026-12-14c',
   mensajes: [
-    '🎬 ¡Mamá! Abrí mi propio cine: el Cine Alejandro. Ahí están todos nuestros recuerdos pixel, ya no tienes que regalarme sonrisas para verlos 🍿',
-    '🎟️ Y cada película que sale de una puertita del taller se estrena en mi cine. Si ves la cinta de «¡Estreno!», es que hay una nueva esperándote',
-    '📖 En «Nuestros momentos» ahora hay un álbum de verdad: tócale la tapa de terciopelo y pasa las hojas con el dedo. Lo decoré yo mismo con tulipanes 🌷',
-    '🕹️ ¡Y abrí una sala de juegos! Ahí están todos mis minijuegos juntos, para jugarlos las veces que quieras. Los del taller se van sumando cuando abres su puertita',
-    '🍬 Ah, y en mi juego del taller ya no caen cerezas: ¡ahora llueven turrones! Papá dice que son tus favoritos',
-    '📺 Y estuve viendo películas navideñas… y aprendí travesuras nuevas 😇 Mira la ventana de mi taller: dragoncitos, un muñeco de nieve, carteles… ¡y 25.000 lucecitas!',
-    '🪟 ¿Cómo funcionan? Mientras miras la ventana de mi taller, hago una travesura cada 40 segundos. ¿No quieres esperar? Tócala y empiezo una al tiro',
-    '🎲 Son 11 travesuras y salen en desorden, pero no repito ninguna hasta que las veas todas. ¡A ver si las encuentras! 🦀'
+    '🎬 ¡Mamá! Abrí mi propio cine: el Cine Alejandro. Están todos nuestros recuerdos pixel (ya sin regalarme sonrisas) y cada película nueva del taller se estrena ahí con la cinta de «¡Estreno!» 🍿',
+    '📖 En «Nuestros momentos» ahora hay un álbum de verdad: tócale la tapa y pasa las hojas con el dedo… y papá le puso fotos nuevas de ustedes dos 💞',
+    '🕹️ ¡Y abrí una sala de juegos! Están todos mis minijuegos juntos y cuento cada vez que ganas. Los del taller se suman cuando abres su puertita',
+    '🍬 En mi juego del taller ya no caen cerezas: ¡ahora llueven turrones! Papá dice que son tus favoritos',
+    '📺 Vi películas navideñas y aprendí travesuras nuevas 😇 Dragoncitos, un muñeco de nieve, carteles… ¡y 25.000 lucecitas!',
+    '🪟 ¿Cómo funcionan? Mientras miras la ventana de mi taller hago una travesura cada 40 segundos; si la tocas, empiezo una al tiro. No repito ninguna hasta que las veas todas 🦀'
   ]
 };
 let alejandroPaso = 0;

@@ -1066,7 +1066,6 @@ dialog#letterDialog[open]{animation:letter-dialog-in .6s cubic-bezier(.18,.8,.25
 .corazon-gigante svg{width:100%;height:100%;filter:drop-shadow(0 10px 18px rgba(180,30,50,.35))}
 @keyframes corazon-gigante{0%{opacity:0;scale:.2}12%{opacity:1;scale:1.08}22%{scale:.95}34%{scale:1.12}46%{scale:.97}58%{scale:1.1}70%{scale:1}85%{opacity:1;scale:1}100%{opacity:0;scale:1.3}}
 
-
 /* 6. La carta de papá se escribe sola, con plumita */
 .carta-papa-texto .pluma{display:inline-block;width:18px;height:18px;margin-left:2px;vertical-align:-2px;animation:pluma-escribe .35s ease-in-out infinite alternate}
 .carta-papa-texto .pluma svg{width:100%;height:100%}
@@ -1076,7 +1075,6 @@ dialog#letterDialog[open]{animation:letter-dialog-in .6s cubic-bezier(.18,.8,.25
 /* 7. El mensaje para papá se vuelve avioncito y Alejandro corre a entregarlo */
 .avioncito{position:fixed;z-index:70;left:0;top:0;width:44px;height:34px;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(120,48,40,.3))}
 .avioncito svg{width:100%;height:100%}
-
 
 /* 9. Cielo de día y de noche detrás de la página */
 .cielo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
@@ -1165,10 +1163,7 @@ main>.pegada>.cinta-album{animation:cinta-pega .45s .35s ease-out forwards}
 @media (prefers-reduced-motion:reduce){.carga-alejandro{animation:none;left:calc(50% - 54px)}.carga-barra i{transition:none}}
 
 /* ============ MINI-JUEGO: Alejandro atrapa corazones ============ */
-.juego-abrir{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:14px;padding:8px 16px;border:2px solid var(--vino);border-radius:999px;background:var(--tarjeta);color:var(--vino);font:600 15px var(--sans);cursor:pointer;box-shadow:3px 3px 0 var(--vino);transition:translate .15s ease,box-shadow .15s ease}
-.juego-abrir:hover{translate:-1px -1px;box-shadow:4px 4px 0 var(--vino)}
-.juego-abrir:active{translate:2px 2px;box-shadow:1px 1px 0 var(--vino)}
-.juego-abrir span{color:var(--tinta-suave);font-weight:500}
+
 dialog.juego-dialog{width:min(420px,calc(100% - 20px));max-height:96dvh;padding:18px 16px 12px;text-align:center}
 .juego-dialog h2{margin:0 40px 8px;font:700 clamp(28px,7vw,34px)/1.1 var(--firma);color:var(--vino)}
 .juego-marcador{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;padding:6px 12px;border-radius:12px;background:var(--rosado);color:var(--tinta);font:600 15px var(--sans)}
@@ -2392,7 +2387,7 @@ body.navidad .btn{box-shadow:0 0 0 2px #f3d27a,0 8px 18px -8px rgba(120,20,30,.7
 .tv-globo{bottom:66%;width:max-content;max-width:62%;padding:3px 8px;border:1.5px solid #4a2a16;border-radius:9px;background:#fffaf0;color:#4a2a16;font:700 13px/1.15 var(--firma);text-align:center;box-shadow:0 2px 0 rgba(74,42,22,.25);opacity:0;translate:calc(var(--x,50) * 1cqw - 50%) 0;transition:opacity .25s}
 .tv-globo.on{opacity:1}
 /* travesuras de película (js/taller.js, arte en propuesta/taller_peliculas.py) */
-.tv-cosa.t2{background-image:url(assets/pixel/taller/travesuras2.png?v=1)}
+.tv-cosa.t2{background-image:url(assets/pixel/taller/travesuras2.png?v=2)}
 .tv-cosa.chispea{animation:tv-arde .1s steps(2) infinite alternate}
 .tv-cosa.brilla{filter:drop-shadow(0 0 4px #ffcf5a)}
 .tv>.tv-flash,.tv>.tv-oscuro{inset:0;translate:none;pointer-events:none}
@@ -2541,7 +2536,7 @@ body.navidad .gift-head::after{background:url(assets/tulipanes/tulipan-mini.svg)
    Sala con letrero de ampolletas, cartel de letras, telón de terciopelo que se recoge (transform),
    butacas pixel con Alejandro y sus cabritas, boleto con la frase y cartelera de afiches deslizable.
    ============================================================ */
-.cine-feature{--tinte:var(--tono-3);--oro:#e8b54a;--oro-l:#ffe08a;--oro-d:#8a5a12;--terciopelo:#b3122a}
+.cine-feature{--tinte:var(--tono-3);--oro:#e8b54a;--oro-l:#ffe08a;--oro-d:#8a5a12}
 .cine-cabeza{text-align:center}
 .cine-cabeza h2{margin:2px 0 6px;font-size:clamp(30px,6vw,42px)}
 .cine-cabeza p{margin:0 auto 14px;max-width:420px;color:var(--tinta-suave);font:italic 16px/1.45 var(--serif)}
@@ -2790,3 +2785,6 @@ body.navidad .gift-head::after{background:url(assets/tulipanes/tulipan-mini.svg)
 .sala-maquina.bloqueada{filter:grayscale(.8);opacity:.72;cursor:default}
 .sala-dlg h2{margin-top:2px}
 @media (prefers-reduced-motion:reduce){.sala-maquina{transition:none}}
+.sala-ventana{max-width:420px;margin:0 auto 20px}
+.sala-ventana .adv-ventana{aspect-ratio:1;border-radius:12px;box-shadow:0 8px 18px rgba(60,30,10,.25)}
+.sala-ventana-txt{margin:8px 0 0;color:var(--tinta-suave);font:400 18px/1.3 var(--firma);text-align:center}

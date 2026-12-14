@@ -24,7 +24,7 @@ const ATAJOS = [
     cinta.replaceChildren();
     botones.clear();
     for (const [id, icono, nombre] of ATAJOS) {
-      const destino = id === 'juego' ? $('juegoAbrir') : $(id);
+      const destino = $(id);
       if (!destino || destino.closest('[hidden]')) continue;
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'atajo';
@@ -32,12 +32,11 @@ const ATAJOS = [
       b.addEventListener('click', () => {
         vibrar();
         anotar(`usó el menú: ${nombre}`);
-        if (id === 'juego') { destino.click(); return; }
         destino.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
         marcar(id);
       });
       cinta.append(b);
-      if (id !== 'juego') botones.set(id, b);
+      botones.set(id, b);
     }
   }
   function marcar(id) {

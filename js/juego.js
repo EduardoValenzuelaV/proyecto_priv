@@ -80,7 +80,6 @@
   function pintarRecord() {
     const r = leerRecord();
     $('juegoRecord').textContent = r;
-    const t = $('juegoRecordTxt'); if (t) t.textContent = r ? `· récord ${r}` : '';
   }
   function pintarVidas() {
     const v = Math.max(0, vidas);
@@ -429,7 +428,7 @@
     sonido = !sonido; guardarJSON('dallanaJuegoSonido', sonido); pintarSonido();
     if (sonido) tono(880, .08);
   });
-  $('juegoAbrir')?.addEventListener('click', abrirJuego);
+  document.addEventListener('abrir-corazones', abrirJuego);   // lo abre la sala de juegos (js/sala.js)
   $('menuJuego')?.addEventListener('click', abrirJuego);
   pintarRecord();
 })();

@@ -1,6 +1,7 @@
 /* ============================================================
    04 · SALA DE JUEGOS: todos los minijuegos juntos, para jugarlos las veces que quiera.
-   - «Atrapa corazones» abre su propio diálogo (js/juego.js, botón #juegoAbrir).
+   - «Atrapa corazones» abre su propio diálogo (js/juego.js escucha el evento 'abrir-corazones'); muestra su récord.
+   - Cada maquinita cuenta sus victorias en la sala (dallanaSalaVictorias, va en el respaldo).
    - Los del taller (JUEGOS_TALLER, js/taller-juegos.js) salen de TALLER en config.js: uno por juego y nivel.
      En diciembre cada uno se desbloquea al abrir su puertita (así no se adelantan sorpresas);
      fuera de diciembre están todos. Jugar aquí no da stickers: esos se ganan en el taller.
@@ -11,16 +12,17 @@
   const ICONOS = { cerezas: '🍬', regalos: '🎁', trineo: '🛷', memorice: '🃏', arbol: '🎄' };
   const COLORES = ['#e8505a', '#4aa3df', '#57b36b', '#f0a83c', '#9a72bd', '#e86fa6', '#3fb5a8'];
   let detener = null;
+  const victorias = () => leerJSON('dallanaSalaVictorias', {}) || {};
 
   function lista() {
     const abiertas = leerSet('dallanaTaller'), ganados = leerSet('dallanaTallerJuegos'), vistos = new Set();
-    const out = [{ id: 'corazones', titulo: 'Atrapa corazones', icono: '💗' }];
+    const out = [{ id: 'corazones', titulo: 'Atrapa corazones', icono: '💗', record: Number(leerJSON('dallanaRecordJuego', 0)) || 0 }], v = victorias();
     (typeof TALLER === 'undefined' ? [] : TALLER).forEach((p, i) => {
       const clave = p.juego + (p.dificil ? '+' : '');
       if (p.tipo !== 'juego' || vistos.has(clave)) return;
       vistos.add(clave);
       out.push({ id: clave, p, dia: i + 1, titulo: p.titulo, icono: ICONOS[p.juego] || '🎮',
-        bloqueado: esDiciembre() && !abiertas.has(String(i + 1)), ganado: ganados.has(String(i + 1)) });
+        bloqueado: esDiciembre() && !abiertas.has(String(i + 1)), ganado: ganados.has(String(i + 1)), victorias: v[clave] || 0 });
     });
     return out;
   }
@@ -33,7 +35,9 @@
     b.querySelector('.sala-marquesina').textContent = j.bloqueado ? '★ ★ ★' : j.p?.dificil ? 'NIVEL 2' : 'ARCADE';
     b.querySelector('.sala-pantalla i').textContent = j.bloqueado ? '🔒' : j.icono;
     b.querySelector('b').textContent = j.bloqueado ? 'Próximamente' : j.titulo;
-    b.querySelector('small').textContent = j.bloqueado ? `se abre en la puertita ${j.dia}` : j.ganado ? '🏆 ya lo ganaste' : '▶ ¡a jugar!';
+    b.querySelector('small').textContent = j.bloqueado ? `se abre en la puertita ${j.dia}`
+      : j.record ? `🏆 récord: ${j.record}` : j.victorias ? `🏆 ${j.victorias} ${j.victorias === 1 ? 'victoria' : 'victorias'}`
+      : j.ganado ? '🏆 ganado en el taller' : '▶ ¡a jugar!';
     b.addEventListener('click', () => jugar(j));
     return b;
   }
@@ -46,7 +50,7 @@
       s?.classList.remove('tj-sacude'); void s?.offsetWidth; s?.classList.add('tj-sacude');
       return;
     }
-    if (j.id === 'corazones') { $('juegoAbrir')?.click(); return; }
+    if (j.id === 'corazones') { document.dispatchEvent(new Event('abrir-corazones')); return; }
     const fn = typeof JUEGOS_TALLER !== 'undefined' && JUEGOS_TALLER[j.p.juego];
     if (!fn) return;
     detener?.();
@@ -61,9 +65,11 @@
     detener = null;
     if (!dlg.open) return;
     const fase = !gano && JUEGOS_TALLER.faseGuardada ? JUEGOS_TALLER.faseGuardada(j.p.juego, j.p.dificil) : 0;
-    anotar(gano ? `ganó «${j.titulo}» en la sala de juegos 🏆` : `perdió «${j.titulo}» en la sala de juegos (fase ${fase + 1} de 3)`);
+    let n = 0;
+    if (gano) { const v = victorias(); n = v[j.id] = (v[j.id] || 0) + 1; guardarJSON('dallanaSalaVictorias', v); if (typeof marcarRespaldo === 'function') marcarRespaldo(); }
+    anotar(gano ? `ganó «${j.titulo}» en la sala de juegos (victoria ${n}) 🏆` : `perdió «${j.titulo}» en la sala de juegos (fase ${fase + 1} de 3)`);
     zona.innerHTML = `<p class="tl-gano${gano ? '' : ' casi'}">${gano ? '¡Ganaste, mamá! 🏆' : '¡Casi, mamá!'}</p>
-      <p class="tl-texto">${gano ? '«¡Eres la campeona de mi sala de juegos!» 🦀' : `«¡Otra vez! Tú puedes 💪»${fase ? `<br><small>El próximo intento parte desde la fase ${fase + 1}</small>` : ''}`}</p>
+      <p class="tl-texto">${gano ? `«¡Eres la campeona de mi sala de juegos!» 🦀<br><small>🏆 ${n} ${n === 1 ? 'victoria' : 'victorias'} en esta maquinita</small>` : `«¡Otra vez! Tú puedes 💪»${fase ? `<br><small>El próximo intento parte desde la fase ${fase + 1}</small>` : ''}`}</p>
       <div class="tl-botones"><button class="btn" type="button" data-otra>Jugar otra vez 🎮</button>
       <button class="btn secondary" type="button" data-sala>Volver a la sala</button></div>`;
     zona.querySelector('[data-otra]').onclick = () => jugar(j);
@@ -71,7 +77,18 @@
     if (gano && typeof lanzarCelebracion === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches) lanzarCelebracion();
   }
 
+  // fuera de diciembre el taller no está: su ventana con las travesuras se queda aquí, en la sala
+  const caja2 = $('salaVentana');
+  if (caja2 && !esDiciembre() && typeof travesurasTaller === 'function') {
+    const v = document.createElement('div');
+    v.className = 'adv-ventana'; v.setAttribute('aria-hidden', 'true');
+    v.innerHTML = '<span class="adv-pared"></span><div class="adv-tallercito"><div class="tl-escena tl-envuelve"><img class="fondo" src="assets/pixel/taller/taller.gif?v=2" alt="" decoding="async"><span class="tl-ale" style="--fila:2;left:50%"></span></div></div>';
+    caja2.prepend(v); caja2.hidden = false;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) travesurasTaller(v);
+  }
+
   dlg.addEventListener('close', () => { detener?.(); detener = null; zona.replaceChildren(); pintar(); });
   document.addEventListener('taller-abierta', pintar);
+  $('juegoDialog')?.addEventListener('close', pintar);   // por si hizo un récord nuevo
   pintar();
 })();

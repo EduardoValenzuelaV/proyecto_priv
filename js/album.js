@@ -16,7 +16,8 @@
     + '<i class="alb-cora c1" aria-hidden="true">♥</i><i class="alb-cora c2" aria-hidden="true">♥</i>';
   const fotoTapa = $('albTapaFoto'); if (fotoTapa && typeof TAPA_ALBUM === 'string') fotoTapa.src = TAPA_ALBUM;
 
-  const hojas = ALBUM.map((h, k) => {
+  const hoy = new Date(), visible = h => !h.desde || hoy >= new Date(`${h.desde}T00:00:00`);
+  const hojas = ALBUM.filter(visible).map((h, k) => {
     const palabra = `<span class="alb-palabra">${escapar(h.palabra)}</span>`;
     if (h.collage) {
       const [a, b, c] = h.collage;

@@ -1,7 +1,8 @@
 """Arte pixel para las travesuras «de película» del taller (js/taller.js).
 Uso: python propuesta/taller_peliculas.py
   -> assets/pixel/taller/travesuras2.png (16 cuadros de 16x16: enchufe, chispa, tetera, regadera, gota, sol,
-                                           sombrero de copa, lengua, vela, reloj, zzz, nota musical)
+                                           sombrero de copa, lengua, vela, reloj, zzz, nota musical,
+                                           racimo de uvas y maleta)
   -> assets/pixel/taller/poste.png       (12x64: farol congelado con escarcha y carámbanos)
   -> assets/pixel/taller/muneco.png      (4 cuadros de 30x40: muñeco de nieve quieto, vivo con sombrero,
                                            derritiéndose y charquito)
@@ -48,6 +49,13 @@ def cosas():
     for (a, b, s) in [(1, 9, 4), (6, 4, 4), (11, 0, 3)]: d.line([x + a, b, x + a + s, b, x + a, b + s, x + a + s, b + s], fill=col)
     # 11 nota musical
     x = c(11); d.line([x + 9, 2, x + 9, 11], fill=OSC); d.line([x + 9, 2, x + 13, 4], fill=OSC, width=2); d.ellipse([x + 4, 9, x + 9, 13], fill=OSC)
+    # 12 racimo de uvas (las 12 uvas de Año Nuevo)
+    x = c(12); d.line([x + 8, 1, x + 8, 3], fill=(110, 70, 40)); d.polygon([(x + 9, 2), (x + 13, 1), (x + 11, 4)], fill=(80, 160, 70))
+    for (a, b) in [(4, 4), (8, 4), (12, 4), (6, 7), (10, 7), (5, 10), (9, 10), (7, 13)]:
+        d.ellipse([x + a - 2, b - 2, x + a + 2, b + 2], fill=(140, 70, 170), outline=(80, 30, 110)); d.point((x + a - 1, b - 1), fill=(210, 160, 230))
+    # 13 maleta con stickers
+    x = c(13); d.rectangle([x + 6, 2, x + 10, 4], outline=(70, 40, 20)); d.rectangle([x + 1, 4, x + 15, 14], fill=(176, 112, 60), outline=(70, 40, 20))
+    d.line([x + 1, 8, x + 15, 8], fill=(120, 70, 36)); d.rectangle([x + 3, 10, x + 6, 12], fill=(230, 80, 90)); d.rectangle([x + 10, 5, x + 13, 7], fill=(90, 170, 230)); d.point([(x + 4, 15), (x + 12, 15)], fill=(40, 30, 30))
     im.save(os.path.join(RAIZ, 'travesuras2.png'))
 
 def poste():
