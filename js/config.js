@@ -95,6 +95,29 @@ const CONTENIDO_LOCAL = {
 };
 
 /* ============================================================
+   TEMPORADAS: la página y Alejandro se visten solos según la fecha (js/temporadas.js y, la Navidad, js/navidad.js).
+   desde / hasta: 'MM-DD' (si hasta es antes que desde, la temporada cruza el Año Nuevo). Si dos se juntan
+   (Año Nuevo cae dentro de la Navidad), manda la que va más arriba en la lista y la otra sigue decorando debajo.
+   saludo: lo que dice la portada («…, mi Dallana ♥») · disfraces: los únicos que Alejandro usa en esos días
+   (fuera de su temporada no salen) · frases: lo que le dice a mamá el primer rato de cada día de la temporada.
+   Para ver cualquier día: Dallana.html?de=prueba&fecha=2027-02-14
+   ============================================================ */
+const TEMPORADAS = [
+  { id: 'anonuevo', nombre: 'Año Nuevo', desde: '12-31', hasta: '01-02', saludo: 'Feliz Año Nuevo', disfraces: ['ano-nuevo'],
+    frases: ['¡Mamá, brindemos! 🥂 Que este año venga con muchos abrazos, risas y paseos de la mano con papá.',
+      '¡Feliz año nuevo, mamá! 🎆 Mi propósito es quererte todavía más (y comerme las 12 uvas sin atorarme).'] },
+  { id: 'sanvalentin', nombre: 'San Valentín', desde: '02-08', hasta: '02-15', saludo: 'Feliz San Valentín', disfraces: ['san-valentin'],
+    frases: ['Mamá, ¿quieres ser mi San Valentín? 💘 Papá dice que él te lo pidió primero… pero yo te traje corazones.',
+      'Hoy el cartero soy yo: te traigo una carta llena de besitos de parte de papá 💌',
+      '¿Sabías que papá sonríe más cuando piensa en ti? Yo lo vi, mamá 🥰'] },
+  { id: 'halloween', nombre: 'Halloween', desde: '10-25', hasta: '11-01', saludo: 'Feliz Halloween', disfraces: ['murcielago', 'fantasmita', 'brujita-de-pociones'],
+    frases: ['¡Dulce o truco, mamá! 🎃 Yo elijo… ¡abrazo!', '¡Buuu! ¿Te asusté? 👻 Tranquila, soy el fantasmita más tierno del mundo.',
+      'Hice una poción mágica: tres gotitas de amor de papá y una calabaza. ¡Pruébala! 🧪'] },
+  { id: 'navidad', nombre: 'Navidad', desde: '12-01', hasta: '01-14', saludo: null,
+    disfraces: ['navidad', 'reno', 'viejito-pascuero', 'duende-ayudante', 'grunon-verde', 'mi-pobre-angelito', 'sueter-navideno'], frases: [] },
+];
+
+/* ============================================================
    07 · NUESTROS MOMENTOS: el álbum de fotos (js/album.js)
    Cada elemento es una hoja:
      {foto, palabra}                      → una foto grande con esquineros dorados

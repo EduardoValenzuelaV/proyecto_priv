@@ -4,13 +4,14 @@
    Se abre solo una vez por versión; después se puede tocar a Alejandro para volver a verlas.
    ============================================================ */
 const NOVEDADES = {
-  version: '2026-12-15',
+  version: '2026-12-15b',
   mensajes: [
     '📖 ¡Mamá, tu álbum ahora se abre como un libro de verdad! En el computador se ven dos páginas, la hoja gira al pasarla y si tocas una foto la ves en grande 🔍',
     '📷 Papá le puso fotos nuevas de ustedes dos, y ahora se ven completitas, sin cortarse. Y el 16 aparece una hoja sorpresa… 💞',
     '⭐ El 24 pongo yo mismo la estrella en la punta de tu árbol: es de cristal dorado y brilla muchísimo. ¡Y el 31 hay una travesura de Año Nuevo con 12 uvas! 🍇',
     '🕹️ En la sala de juegos hay 8 maquinitas y cuento cada vez que ganas. ¿Ya probaste la Carrera a Nochebuena? 🏖️',
     '🪟 En la ventana de mi taller hago una travesura tras otra: termino una y a los 5 segundos empiezo la siguiente (si la tocas, parto al tiro) 😇',
+    '📅 ¡Y ahora la página se viste sola según la fecha! Halloween 🎃, Navidad 🎄, Año Nuevo 🥂 y San Valentín 💘… y yo tengo un disfraz para cada una. ¡Te voy a sorprender todo el año, mamá!',
     '🦀 Y ya no me quedo dormido: te acompaño a cualquier hora. Eso sí, si entras muy tarde me voy a preocupar… ¡a descansar, mamá! 😴💗'
   ]
 };
@@ -439,16 +440,16 @@ const DISFRACES = [
   ['abejita', 'abejita', 'Bzzz… mamá, eres más dulce que la miel. 🐝'],
   ['marinero', 'marinero', '¡Ahoy, mamá! Navegué todos los mares y no encontré a nadie como tú. ⚓']
 ].map(([id, nombre, frase]) => ({ id, nombre, frase }));
-// Disfraces navideños: solo se usan en la temporada navideña (1 de diciembre al 14 de enero, ver temporadaNavidad en base.js).
-// El suéter navideño también es de la temporada. El muñeco de nieve solo sale en invierno (junio a agosto): en Chile la Navidad es en verano.
-const DISFRACES_NAVIDAD = ['navidad', 'reno', 'viejito-pascuero', 'duende-ayudante', 'grunon-verde', 'mi-pobre-angelito', 'sueter-navideno'];
+// Disfraces de temporada (TEMPORADAS en config.js): en cada temporada (Halloween, Navidad, Año Nuevo, San Valentín)
+// Alejandro usa solo los suyos; fuera de ellas, todos los demás. El muñeco de nieve solo sale en invierno (junio a agosto):
+// en Chile la Navidad es en verano. El pijama nunca se sortea.
 const DISFRACES_INVIERNO = ['muneco-de-nieve'];
-/* Los disfraces que se pueden sortear hoy: en temporada solo los navideños; el resto del año todos menos los navideños.
-   El pijama nunca se sortea (es para dormir). */
+const DISFRACES_DE_TEMPORADA = new Set((typeof TEMPORADAS === 'undefined' ? [] : TEMPORADAS).flatMap(t => t.disfraces || []));
 function disfracesDeTemporada() {
-  const navidad = temporadaNavidad();
+  const t = temporadaActual();
+  if (t?.disfraces?.length) return DISFRACES.filter(d => t.disfraces.includes(d.id));
   const invierno = [5, 6, 7].includes(new Date().getMonth());
-  return DISFRACES.filter(d => d.id !== 'pijama' && DISFRACES_NAVIDAD.includes(d.id) === navidad && (invierno || !DISFRACES_INVIERNO.includes(d.id)));
+  return DISFRACES.filter(d => d.id !== 'pijama' && !DISFRACES_DE_TEMPORADA.has(d.id) && (invierno || !DISFRACES_INVIERNO.includes(d.id)));
 }
 let disfrazActual = null, disfrazBolsa = [], disfracesIniciados = false, alejandroDiceTimer = 0, disfrazTimer = 0;
 
@@ -554,7 +555,7 @@ function empezarDisfraces() {
   disfracesIniciados = true;
   if (estadoPorHora() === 'dormir') ponerDisfraz(DISFRACES.find(d => d.id === 'pijama'), false);
   else if (disfrazDelDia()) ponerDisfraz(disfrazDelDia(), false);
-  else if (temporadaNavidad()) ponerDisfraz(siguienteDisfraz(), false);   // en Navidad aparece vestido desde el principio
+  else if (temporadaActual()) ponerDisfraz(siguienteDisfraz(), false);   // en temporada aparece vestido desde el principio
   programarDisfraz(15000 + Math.random() * 25000);      // el primero, al ratito de entrar
 }
 

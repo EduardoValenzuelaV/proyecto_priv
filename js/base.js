@@ -13,6 +13,17 @@ const guardarJSON = (key, value) => { try { localStorage.setItem(key, JSON.strin
 const esSaludo = id => String(id).startsWith('saludo-');
 const vibrar = () => { if (navigator.vibrate) navigator.vibrate([30, 20, 42]); };
 
+/* Para ver la página otro día: Dallana.html?fecha=2027-02-14 (cree que es ese día, a la hora de ahora). Solo para probar. */
+(() => {
+  const f = new URLSearchParams(location.search).get('fecha');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(f || '')) return;
+  const Real = Date, ahora = new Real(), dos = n => String(n).padStart(2, '0');
+  const diff = new Real(`${f}T${dos(ahora.getHours())}:${dos(ahora.getMinutes())}:${dos(ahora.getSeconds())}`) - ahora;
+  if (!isFinite(diff)) return;
+  class Fecha extends Real { constructor(...a) { if (a.length) super(...a); else super(Real.now() + diff); } static now() { return Real.now() + diff; } }
+  window.Date = Fecha;
+})();
+
 /* Temporada navideña:
    - temporadaNavidad (1 de diciembre al 14 de enero): decoraciones navideñas (js/navidad.js), corona del contador
      y disfraces navideños de Alejandro. Desde el 15 de enero todo eso se quita solo y Alejandro vuelve a sus disfraces de siempre.
@@ -20,8 +31,17 @@ const vibrar = () => { if (navigator.vibrate) navigator.vibrate([30, 20, 42]); }
    Para probar en otra fecha: Dallana.html?navidad=1 (fuerza la Navidad) o ?navidad=0 (la apaga). */
 const FORZAR_NAVIDAD = new URLSearchParams(location.search).get('navidad');
 const esDiciembre = (f = new Date()) => FORZAR_NAVIDAD ? FORZAR_NAVIDAD === '1' : f.getMonth() === 11;
-const temporadaNavidad = (f = new Date()) => FORZAR_NAVIDAD ? FORZAR_NAVIDAD === '1'
-  : f.getMonth() === 11 || (f.getMonth() === 0 && f.getDate() < 15);
+
+/* Temporadas (datos en TEMPORADAS, config.js): cuáles están activas hoy y cuál manda (la primera de la lista) */
+const enRangoFechas = (f, desde, hasta) => {
+  const md = (f.getMonth() + 1) * 100 + f.getDate(), [a, b] = [desde, hasta].map(t => +t.replace('-', ''));
+  return a <= b ? md >= a && md <= b : md >= a || md <= b;
+};
+const temporadasActivas = (f = new Date()) => (typeof TEMPORADAS === 'undefined' ? [] : TEMPORADAS)
+  .filter(t => t.id === 'navidad' && FORZAR_NAVIDAD ? FORZAR_NAVIDAD === '1' : enRangoFechas(f, t.desde, t.hasta));
+const temporadaActual = (f = new Date()) => temporadasActivas(f)[0] || null;
+const enTemporada = (id, f = new Date()) => temporadasActivas(f).some(t => t.id === id);
+const temporadaNavidad = (f = new Date()) => enTemporada('navidad', f);
 /* Días que faltan para Navidad (0 el 25, negativo después) */
 const diasParaNavidad = (f = new Date()) => Math.round((new Date(f.getFullYear(), 11, 25) - new Date(f.getFullYear(), f.getMonth(), f.getDate())) / 864e5);
 
@@ -50,7 +70,10 @@ if (!HTMLDialogElement.prototype.showModal) {
    ============================================================ */
 const heartDrift = $('heartDrift');
 if (heartDrift && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const heartColors = ['#e0303f', '#3d72c4', '#4f9a4a', '#ff5a5f', '#6fa0e8', '#7cc46a'];
+  // los corazones que suben cambian de color con la temporada
+  const heartColors = enTemporada('sanvalentin') ? ['#e8404f', '#ff8fb1', '#b896d4', '#ff5a7a', '#ffc2d4', '#e0303f']
+    : enTemporada('halloween') ? ['#ff9a3a', '#b896d4', '#ffd84a', '#f28a2a', '#8a68ae', '#ff7a3a']
+    : ['#e0303f', '#3d72c4', '#4f9a4a', '#ff5a5f', '#6fa0e8', '#7cc46a'];
   const bienvenidaAbierta = () => { const w = $('welcome'); return !!w && !w.classList.contains('closed'); };
   /* Corazones que suben solos: un grupo fijo con animación infinita (sin crear ni borrar elementos cada rato,
      que obligaba al navegador a recalcular todas las animaciones de la página). Los de la portada (.solo-portada)
@@ -100,6 +123,7 @@ function actualizarContador() {
   hito.textContent = meses <= 0 ? '' : faltan === 0 ? `¡Hoy cumplimos ${nombreMeses}! 🎉` : `faltan ${faltan} ${faltan === 1 ? 'día' : 'días'} para los ${nombreMeses} 💗`;
   // diciembre: cuenta regresiva a Navidad
   const nav = $('coverNavidad'); if (!nav) return;
+  if (enTemporada('anonuevo', ahora)) { nav.hidden = false; nav.innerHTML = '🥂 ¡Feliz <b>Año Nuevo</b>, mi amor!'; return; }
   const n = diasParaNavidad(ahora);
   nav.hidden = !esDiciembre(ahora) || n < 0;
   nav.innerHTML = n > 1 ? `🎄 Faltan <b>${n}</b> días para Navidad` : n === 1 ? '🎄 ¡Mañana es <b>Navidad</b>!' : '🎁 ¡Feliz <b>Navidad</b>, mi amor!';
