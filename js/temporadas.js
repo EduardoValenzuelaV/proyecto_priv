@@ -35,7 +35,8 @@
   if (activas.includes('halloween')) {
     secciones.forEach((s, k) => {
       s.append(banderin(k % 2 ? [3, 0, 4, 1, 4, 0, 3] : [0, 1, 3, 4, 3, 1, 0], 'hw'));
-      if (s.tagName !== 'HEADER' && !s.classList.contains('letter-feature')) s.append(deco('hw-telarana'));   // en el encabezado taparía el texto
+      if (s.tagName !== 'HEADER' && !s.classList.contains('letter-feature')) { const t = deco('hw-telarana'); if (movimiento) t.append(deco('hw-arana')); s.append(t); }   // en el encabezado taparía el texto
+      if (k % 3 === 1) s.append(deco('hw-espia'));   // un fantasmita que se asoma por el borde (solo en pantallas anchas)
       if (!s.classList.contains('letter-feature')) { const c = deco('hw-esquina'); c.append(sprite(0, 'grande'), sprite(4), sprite(k % 2 ? 3 : 0)); s.append(c); }
     });
     const cielo = capa('hw-cielo'); cielo.append(deco('hw-luna'));
@@ -60,6 +61,7 @@
     secciones.forEach((s, k) => {
       s.append(banderin(k % 2 ? [6, 5, 7, 8, 7, 5, 6] : [5, 7, 6, 8, 6, 7, 5], 'sv'));
       if (!s.classList.contains('letter-feature')) { const r = deco('sv-ramito'); r.append(el('i'), sprite(k % 3 === 2 ? 7 : 5)); s.append(r); }
+      if (k % 2 && !s.classList.contains('letter-feature')) { const c = deco('sv-carta'); c.append(sprite(8)); s.append(c); }
     });
     if (movimiento) {
       const petalos = capa('sv-petalos');
@@ -69,7 +71,11 @@
         petalos.append(p);
       }
     }
-    if (portada) { portada.prepend(deco('sv-portada-fondo')); portada.append(banderin([5, 6, 7, 5, 8, 5, 7, 6, 5], 'sv sv-portada')); }
+    if (portada) {
+      portada.prepend(deco('sv-portada-fondo')); portada.append(banderin([5, 6, 7, 5, 8, 5, 7, 6, 5], 'sv sv-portada'));
+      // globos de corazón que suben despacio por los costados
+      if (movimiento) { const g = deco('sv-globos'); [[8, 5, 0], [86, 6, -7], [16, 7, -13]].forEach(([x, i, r]) => { const b = el('i'); b.append(sprite(i, 'grande')); b.style.cssText = `--x:${x}%;--r:${r}s`; g.append(b); }); portada.append(g); }
+    }
   }
 
   /* ---------- Año Nuevo: fuegos artificiales, banderín «¡Feliz año!» y copas que brindan ---------- */
@@ -90,8 +96,11 @@
       [...`¡FELIZ ${ano}!`].forEach((ch, k) => { const i = el('i', ch === ' ' ? 'esp' : `k${k % 3}`); i.textContent = ch === ' ' ? '' : ch; b.append(i); });
       return b;
     };
-    if (portada) { portada.append(letrero()); if (movimiento) fuegos(portada, MOVIL ? 2 : 4); }
-    secciones.forEach((s, k) => { if (k % 2 && !s.classList.contains('letter-feature')) { const c = deco('an-copas'); c.append(sprite(9, 'izq'), sprite(9, 'der')); s.append(c); } });
+    if (portada) { portada.append(letrero()); if (movimiento) fuegos(portada, MOVIL ? 2 : 4); const c = deco('an-copas grande'); c.append(sprite(9, 'grande izq'), sprite(9, 'grande der')); portada.append(c); }
+    secciones.forEach((s, k) => {
+      if (k % 2 && !s.classList.contains('letter-feature')) { const c = deco('an-copas'); c.append(sprite(9, 'izq'), sprite(9, 'der')); s.append(c); }
+      if (s.tagName !== 'HEADER') s.append(deco(`an-serpentina${k % 2 ? ' otra' : ''}`));
+    });
   }
 
   /* ---------- Alejandro saluda con una frase de la temporada (una vez al día) ---------- */

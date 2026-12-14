@@ -1055,6 +1055,125 @@ def angelito():
         d.ellipse([cx + 10, y(-3), cx + 12, y(0)], fill=(150, 200, 250))
     return armar(None, adel, det, tenir=tenir, ojos='abiertos', boca=('bostezo', 5), gl=(11, 14), gr=(11, 14))
 
+# ---------------- TEMPORADAS (Halloween, San Valentín, Año Nuevo) ----------------
+NARANJA, NARANJA_OSC, VERDE_TALLO = (242, 138, 42), (196, 90, 26), (84, 140, 60)
+
+def calabaza():
+    """Halloween: Alejandro vestido de calabaza encendida, con tallo y hojita en la cabeza."""
+    def adel(d):
+        d.rectangle([cx - 2, y(-7), cx + 2, y(0)], fill=VERDE_TALLO)
+        d.ellipse([cx + 1, y(-10), cx + 10, y(-4)], fill=(110, 170, 70))
+        d.arc([cx - 9, y(-12), cx - 1, y(-4)], 200, 340, fill=VERDE_TALLO, width=1)
+        bx, by = en_pinza_der(4)   # baldecito de dulces
+        d.rectangle([bx - 5, by - 1, bx + 5, by + 7], fill=(120, 80, 160))
+        d.arc([bx - 5, by - 7, bx + 5, by + 3], 180, 360, fill=(60, 40, 80))
+    def det(d):
+        for (x0, x1) in ((cx - 9, cx - 11), (cx - 3, cx - 3), (cx + 3, cx + 3), (cx + 9, cx + 11)):   # gajos de la calabaza
+            d.line([x0, y(15), x1, y(29)], fill=NARANJA_OSC)
+        for (x0, yy) in ((cx - 8, y(17)), (cx + 6, y(18)), (cx - 1, y(16))):   # brillo de la cáscara
+            d.line([x0, yy, x0 + 1, yy], fill=(255, 210, 140))
+        bx, by = en_pinza_der(4)
+        for (dx, c) in ((-3, (255, 120, 60)), (0, (255, 220, 90)), (3, (120, 200, 120))):
+            d.rectangle([bx + dx - 1, by - 3, bx + dx + 1, by - 1], fill=c)
+        chispa(d, cx - 24, y(-8), (255, 200, 90)); chispa(d, cx - 18, y(-16), (255, 160, 60))
+    return armar(None, adel, det, tenir=cuerpo_color(NARANJA, panza=NARANJA, patas=NARANJA_OSC), ojos='felices', gr=(19, 4))
+
+def vampirito():
+    """Halloween: capa negra con forro rojo y cuello alto, corbatín de murciélago y colmillitos."""
+    def atras(d):
+        capa(d, (34, 28, 44), (190, 30, 50), ancho=21, alto=38)
+        for sx in (-1, 1):   # cuello alto de la capa, detrás de la cabeza
+            d.polygon([(cx + sx * 12, y(14)), (cx + sx * 19, y(-6)), (cx + sx * 10, y(4))], fill=(34, 28, 44))
+            d.polygon([(cx + sx * 13, y(12)), (cx + sx * 17, y(-2)), (cx + sx * 11, y(5))], fill=(190, 30, 50))
+    def adel(d):
+        d.polygon([(cx - 6, y(15)), (cx - 1, y(17)), (cx - 6, y(19))], fill=(40, 34, 50))
+        d.polygon([(cx + 6, y(15)), (cx + 1, y(17)), (cx + 6, y(19))], fill=(40, 34, 50))
+        d.ellipse([cx - 2, y(16), cx + 2, y(18)], fill=(190, 30, 50))
+        d.ellipse([cx - 3, y(23), cx + 3, y(29)], fill=(200, 160, 60))
+    def det(d):
+        d.point([(cx - 2, y(12)), (cx + 2, y(12))], fill=BLANCO)
+        d.point([(cx - 2, y(13)), (cx + 2, y(13))], fill=BLANCO)
+        d.point((cx, y(26)), fill=(190, 30, 50))
+        for (bx, by) in ((cx - 24, y(-12)), (cx + 22, y(-18))):   # murcielaguitos
+            d.polygon([(bx - 4, by), (bx, by + 2), (bx + 4, by), (bx + 2, by + 3), (bx - 2, by + 3)], fill=(60, 50, 80))
+    return armar(atras, adel, det, boca='sonrisa', ojos_encima=False)
+
+def ramo_tulipanes():
+    """San Valentín: moño rojo en la cabeza y un ramo de tulipanes lila envuelto en papel kraft."""
+    def adel(d):
+        for sx in (-1, 1):   # moño
+            d.polygon([(cx, y(-3)), (cx + sx * 8, y(-8)), (cx + sx * 8, y(1))], fill=(226, 50, 80))
+        d.ellipse([cx - 2, y(-5), cx + 2, y(-1)], fill=(190, 30, 60))
+        bx, by = en_pinza_der(0)
+        for (dx, dy, c) in ((-4, -14, (184, 150, 212)), (1, -17, (154, 114, 189)), (5, -13, (210, 184, 230))):
+            d.line([bx + dx, by + dy + 4, bx, by + 4], fill=VERDE_TALLO)
+            d.ellipse([bx + dx - 3, by + dy - 3, bx + dx + 3, by + dy + 4], fill=c)
+            d.polygon([(bx + dx - 3, by + dy - 1), (bx + dx - 2, by + dy - 5), (bx + dx, by + dy - 2), (bx + dx + 2, by + dy - 5), (bx + dx + 3, by + dy - 1)], fill=c)
+        d.polygon([(bx - 6, by - 4), (bx + 7, by - 4), (bx + 2, by + 8), (bx - 1, by + 8)], fill=(214, 176, 120))
+    def det(d):
+        bx, by = en_pinza_der(0)
+        d.line([bx - 3, by + 1, bx + 4, by + 1], fill=(226, 50, 80))
+        for sx in (-1, 1):
+            d.ellipse([cx + sx * 9 - 2, y(9), cx + sx * 9 + 2, y(11)], fill=(255, 150, 175))
+        corazon(d, cx - 25, y(-10), (236, 60, 90), True); corazon(d, cx - 18, y(-20), (255, 150, 180))
+    return armar(None, adel, det, ojos='felices', gr=(18, 2))
+
+def lentes_corazon():
+    """San Valentín: lentes con forma de corazón y un globo de corazón amarrado a la pinza."""
+    def adel(d):
+        bx, by = en_pinza_der(2)
+        d.line([bx, by, bx + 3, by - 16], fill=(120, 110, 130))
+        gx, gy = bx + 3, by - 26
+        for (ox, oy) in ((-5, -3), (1, -3)):
+            d.ellipse([gx + ox - 1, gy + oy, gx + ox + 6, gy + oy + 7], fill=(236, 50, 80))
+        d.polygon([(gx - 6, gy + 1), (gx + 8, gy + 1), (gx + 1, gy + 11)], fill=(236, 50, 80))
+    def det(d):
+        for sx in (-1, 1):   # lentes de corazón sobre los ojitos
+            ex = cx + sx * 6
+            d.ellipse([ex - 5, y(0), ex, y(5)], fill=(255, 60, 110)); d.ellipse([ex - 1, y(0), ex + 4, y(5)], fill=(255, 60, 110))
+            d.polygon([(ex - 5, y(3)), (ex + 4, y(3)), (ex, y(9))], fill=(255, 60, 110))
+            d.point((ex - 3, y(2)), fill=(255, 220, 230))
+        d.line([cx - 1, y(3), cx + 1, y(3)], fill=(200, 40, 80))
+        bx, by = en_pinza_der(2)
+        d.point((bx, by - 26), fill=(255, 200, 215))
+        chispa(d, cx - 23, y(-8), (255, 170, 200))
+    return armar(None, adel, det, boca='sonrisa', gr=(19, 4), ojos_encima=False)
+
+def fiesta_ano_nuevo():
+    """Año Nuevo: gorrito de fiesta dorado con estrellas, espantasuegras, serpentinas y papel picado."""
+    def adel(d):
+        d.polygon([(cx - 8, y(0)), (cx + 8, y(0)), (cx + 1, y(-18))], fill=(244, 196, 64))
+        d.ellipse([cx - 2, y(-22), cx + 4, y(-16)], fill=(255, 120, 160))
+        d.rectangle([cx - 9, y(-2), cx + 9, y(1)], fill=(60, 50, 90))
+        bx, by = cx + 10, y(12)   # espantasuegras que sale de la boca
+        d.line([cx + 2, y(12), bx + 8, by], fill=(120, 176, 244), width=3)
+        d.ellipse([bx + 6, by - 3, bx + 13, by + 4], fill=(255, 120, 160))
+    def det(d):
+        for k in range(3):
+            d.point([(cx - 3 + k * 2, y(-6 - k * 4)), (cx + 2 - k, y(-3 - k * 4))], fill=(255, 255, 230))
+        for (x, yy, c) in ((cx - 24, y(-12), (255, 120, 160)), (cx - 16, y(-21), (120, 200, 255)), (cx + 14, y(-20), (255, 220, 90)),
+                           (cx + 26, y(-4), (160, 230, 140)), (cx - 27, y(2), (255, 220, 90)), (cx + 22, y(-14), (190, 140, 240))):
+            d.rectangle([x, yy, x + 1, yy + 1], fill=c)
+        for k in range(6):   # serpentina en espiral
+            d.point((cx - 20 + k, y(-4) + int(2 * math.sin(k * 1.3))), fill=(120, 176, 244))
+    return armar(None, adel, det, ojos='felices', gr=(18, 6))
+
+def brindis():
+    """Año Nuevo: corbatín dorado y una copa de champaña burbujeante para brindar con mamá."""
+    def adel(d):
+        for sx in (-1, 1):
+            d.polygon([(cx, y(17)), (cx + sx * 6, y(14)), (cx + sx * 6, y(20))], fill=ORO)
+        d.ellipse([cx - 2, y(15), cx + 2, y(19)], fill=ORO_OSC)
+        bx, by = en_pinza_der(-2)
+        d.polygon([(bx - 4, by - 12), (bx + 4, by - 12), (bx + 2, by - 2), (bx - 2, by - 2)], fill=(230, 242, 255))
+        d.polygon([(bx - 3, by - 10), (bx + 3, by - 10), (bx + 2, by - 3), (bx - 2, by - 3)], fill=(255, 216, 106))
+        d.line([bx, by - 2, bx, by + 4], fill=(230, 242, 255)); d.line([bx - 3, by + 4, bx + 3, by + 4], fill=(230, 242, 255))
+    def det(d):
+        bx, by = en_pinza_der(-2)
+        d.point([(bx - 1, by - 8), (bx + 1, by - 6), (bx, by - 15), (bx + 2, by - 18), (bx - 2, by - 20)], fill=BLANCO)
+        estrella5(d, cx - 22, y(-12), 4, (255, 220, 90)); chispa(d, cx - 14, y(-20)); chispa(d, cx + 12, y(-18), (255, 200, 120))
+    return armar(None, adel, det, ojos='felices', gr=(19, 2))
+
 CATEGORIAS = [
     ('Magia', [('Aprendiz de mago', aprendiz_mago), ('Sombrero que habla', sombrero_seleccionador),
                ('Buscador en escoba', buscador_escoba), ('Brujita de pociones', bruja_pociones)]),
@@ -1070,6 +1189,8 @@ CATEGORIAS = [
     ('Otros', [('Chef', chef), ('Pirata', pirata), ('Astronauta', astronauta), ('Graduado', graduado),
                ('Vaquero', vaquero), ('Rey', rey), ('Hada', hada), ('Abejita', abejita), ('Marinero', marinero),
                ('Guía de museo', guia_museo), ('Cartero', cartero)]),
+    ('Temporadas', [('Calabaza', calabaza), ('Vampirito', vampirito), ('Ramo de tulipanes', ramo_tulipanes),
+                    ('Lentes de corazon', lentes_corazon), ('Fiesta de ano nuevo', fiesta_ano_nuevo), ('Brindis', brindis)]),
     ('Navidad', [('Reno', reno), ('Viejito pascuero', pascuero), ('Duende ayudante', duende),
                  ('Muñeco de nieve', muneco_nieve), ('Suéter navideño', sueter), ('Gruñón verde', grinch),
                  ('Mi pobre angelito', angelito)]),

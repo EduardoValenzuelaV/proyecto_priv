@@ -2885,8 +2885,8 @@ body.navidad .gift-head::after{background:url(assets/tulipanes/tulipan-mini.svg)
 
 /* ---------- Halloween ---------- */
 body.halloween .chapter-kicker{color:#b5541a}
-.hw-telarana{position:absolute;z-index:1;top:6px;left:6px;width:72px;height:72px;pointer-events:none;opacity:.7;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%238a7a9a' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M0 0L80 6M0 0L74 38M0 0L46 72M0 0L8 80'/%3E%3Cpath d='M15 1Q16 9 13 14Q8 16 1 15'/%3E%3Cpath d='M31 2Q33 18 27 28Q17 33 2 31'/%3E%3Cpath d='M48 4Q51 28 42 44Q27 51 5 47'/%3E%3Cpath d='M66 5Q67 36 57 58Q37 67 7 63'/%3E%3Cpath d='M58 40V52' stroke='%235a4a6a'/%3E%3Cpath d='M53 53l-4-3M53 56l-5 0M63 53l4-3M63 56l5 0' stroke='%233a2a4a' stroke-width='1.4'/%3E%3C/g%3E%3Ccircle cx='58' cy='55' r='4' fill='%233a2a4a'/%3E%3Ccircle cx='56.5' cy='54' r='1' fill='%23ffd24a'/%3E%3Ccircle cx='59.5' cy='54' r='1' fill='%23ffd24a'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.hw-telarana{position:absolute;z-index:7;top:6px;left:6px;width:72px;height:72px;pointer-events:none;opacity:.7;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%238a7a9a' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M0 0L80 6M0 0L74 38M0 0L46 72M0 0L8 80'/%3E%3Cpath d='M15 1Q16 9 13 14Q8 16 1 15'/%3E%3Cpath d='M31 2Q33 18 27 28Q17 33 2 31'/%3E%3Cpath d='M48 4Q51 28 42 44Q27 51 5 47'/%3E%3Cpath d='M66 5Q67 36 57 58Q37 67 7 63'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
 .hw-esquina{position:absolute;z-index:1;right:10px;bottom:6px;display:flex;align-items:flex-end;gap:0;pointer-events:none}
 .hw-esquina .tp-sp{position:relative}
 .hw-esquina .tp-sp+.tp-sp{margin-left:-6px}
@@ -2943,3 +2943,24 @@ main>header .an-banderin{top:auto;bottom:10px;scale:.85}
 .an-copas::after{content:"✦";position:absolute;left:21px;top:-10px;color:#ffd86a;font-size:13px;text-shadow:0 0 6px #fff3c4}
 @media (min-width:900px){.hw-telarana{width:92px;height:92px}.tp-banderin{width:min(62%,420px)}}
 @media (prefers-reduced-motion:reduce){.tp-sp.mece,.hw-portada .tp-sp.flota{animation:none}}
+
+/* ---------- detalles de temporada (ronda 24) ---------- */
+.hw-arana{position:absolute;left:58%;top:34%;width:16px;height:16px;animation:hw-arana 3.8s ease-in-out infinite alternate}
+.hw-arana::before{content:"";position:absolute;left:7.5px;bottom:70%;width:1px;height:46px;background:#8a7a9a}
+.hw-arana::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg stroke='%233a2a4a' stroke-width='1.3' fill='none' stroke-linecap='round'%3E%3Cpath d='M7 9L2 6M7 11L1 11M7 13L2 16M8 14L5 19M13 9L18 6M13 11L19 11M13 13L18 16M12 14L15 19'/%3E%3C/g%3E%3Cellipse cx='10' cy='12' rx='4.2' ry='4.6' fill='%233a2a4a'/%3E%3Ccircle cx='10' cy='7' r='2.8' fill='%233a2a4a'/%3E%3Ccircle cx='8.9' cy='6.6' r='.9' fill='%23ffd24a'/%3E%3Ccircle cx='11.1' cy='6.6' r='.9' fill='%23ffd24a'/%3E%3Cpath d='M8 13.5q2 1.4 4 0' stroke='%23ff9db0' stroke-width='.8' fill='none'/%3E%3C/svg%3E") center/contain no-repeat}
+@keyframes hw-arana{from{transform:translateY(-8px)}to{transform:translateY(14px)}}
+.hw-esquina::before{content:"";position:absolute;z-index:-1;inset:-14px -10px -6px;background:radial-gradient(ellipse at 50% 72%,rgba(255,170,60,.38),transparent 68%)}
+.hw-espia{display:none}
+@media (min-width:900px){.hw-espia{display:block;position:absolute;z-index:0;left:-20px;top:46%;width:32px;height:32px;rotate:-14deg;pointer-events:none;
+  background:url(assets/pixel/temporadas.png?v=1) -96px 0/320px 32px no-repeat;image-rendering:pixelated}}
+.sv-carta{position:absolute;z-index:1;left:14px;bottom:12px;width:32px;height:32px;rotate:-10deg;pointer-events:none}
+.sv-globos{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.sv-globos i{position:absolute;left:var(--x);bottom:-110px;width:48px;height:96px;animation:sv-sube 19s linear var(--r) infinite}
+.sv-globos i .tp-sp{left:0;top:0}
+.sv-globos i::after{content:"";position:absolute;left:23px;top:44px;width:1px;height:50px;background:rgba(150,70,100,.55)}
+@keyframes sv-sube{0%{transform:translate(0,0)}50%{transform:translate(16px,-58vh)}100%{transform:translate(-8px,-118vh)}}
+.an-serpentina{position:absolute;z-index:1;top:10px;right:12px;width:72px;height:58px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 64'%3E%3Cg fill='none' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M76 4C60 10 70 22 56 26S48 44 34 44' stroke='%23e8b54a'/%3E%3Cpath d='M74 18C64 26 72 36 60 42S52 58 40 60' stroke='%23ff8fb1'/%3E%3Cpath d='M62 2C52 6 54 16 44 18S34 30 22 28' stroke='%237ab8f0'/%3E%3C/g%3E%3Cg%3E%3Crect x='20' y='6' width='4' height='4' fill='%23ffd86a' transform='rotate(20 22 8)'/%3E%3Crect x='30' y='52' width='4' height='3' fill='%23b896d4'/%3E%3Crect x='10' y='36' width='3' height='4' fill='%23ff8fb1'/%3E%3Ccircle cx='48' cy='8' r='2' fill='%2390e0a0'/%3E%3Ccircle cx='70' cy='52' r='2' fill='%23ffd86a'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+.an-serpentina.otra{right:auto;left:12px;scale:-1 1}
+.an-copas.grande{left:auto;right:7%;bottom:13%;width:100px;height:56px;z-index:2}
+.an-copas.grande::after{left:40px;top:-16px;font-size:20px}
+@media (prefers-reduced-motion:reduce){.hw-arana,.sv-globos i{animation:none}}
