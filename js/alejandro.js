@@ -906,7 +906,7 @@ $('paraPapaForm')?.addEventListener('submit', async e => {
     if (URL_RINCON) {
       await rincon('/api/aviso', { method: 'POST', body: JSON.stringify({ titulo: 'Mensaje de Dallana 💌', texto, tags: 'love_letter,crab' }) });
     } else {
-      const r = await fetch('https://ntfy.sh/', {
+      const r = await fetch(URL_AVISOS, {
         method: 'POST',
         body: JSON.stringify({ topic: NTFY_TEMA, title: 'Mensaje de Dallana 💌', message: texto, tags: ['love_letter', 'crab'], priority: 4 })
       });

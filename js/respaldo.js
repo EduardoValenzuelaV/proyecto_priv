@@ -149,7 +149,7 @@ async function enviarRespaldo() {
     const leidos = leerSet('dallanaLibrosLeidos').size;
     const cuerpo = JSON.stringify({ topic: NTFY_RESPALDO, title: 'Resumen y respaldo de Dallana', tags: ['bar_chart'], priority: 2, ...(enlace.length < 1500 ? { click: enlace } : {}),
       message: `${new Date().toLocaleDateString('es-CL')} · ${leidos} libritos leídos.\n${resumenUso()}\nSus estadísticas (y el respaldo si cambia de teléfono):\n${enlace}` });
-    const r = await fetch('https://ntfy.sh/', { method: 'POST', body: cuerpo });
+    const r = await fetch(URL_AVISOS, { method: 'POST', body: cuerpo });
     if (r.ok) guardarJSON('dallanaRespaldoEnviado', { t: Date.now(), h: huella });
   } catch {} finally { enviandoRespaldo = false; }
 }

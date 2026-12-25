@@ -6,6 +6,7 @@ const FECHA_INICIO = '2026-10-17';
 // Con servidor: los temas de ntfy quedan ocultos, el buzón pide la clave de Dallana, las cartas no se pierden y su progreso se respalda.
 const URL_RINCON = '';
 // Aviso de visitas por ntfy.sh: suscríbete a este tema en la app ntfy. Vacío = sin aviso.
+const URL_AVISOS = 'https://avisos.e-valenzuelavliz.workers.dev/';
 const NTFY_TEMA = 'dallana-aviso-0232a591a0';
 // Respaldo diario del progreso de Dallana (Eduardo se suscribe a este tema en la app ntfy). Vacío = sin respaldo.
 const NTFY_RESPALDO = 'dallana-respaldo-76a4c45d94';

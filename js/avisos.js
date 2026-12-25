@@ -30,9 +30,9 @@ function publicarAviso(a, alSalir = false) {
   const tarde = Date.now() - a.t > 120000 ? ` (a las ${horaCorta(a.t)})` : '';
   const cuerpo = JSON.stringify({ topic: NTFY_TEMA, title: a.titulo, message: a.texto + tarde, tags: String(a.tags || 'heart').split(','), priority: a.prioridad || 3 });
   if (alSalir && navigator.sendBeacon) {
-    try { if (navigator.sendBeacon('https://ntfy.sh/', new Blob([cuerpo], { type: 'text/plain' }))) return Promise.resolve(true); } catch {}
+    try { if (navigator.sendBeacon(URL_AVISOS, new Blob([cuerpo], { type: 'text/plain' }))) return Promise.resolve(true); } catch {}
   }
-  return fetch('https://ntfy.sh/', { method: 'POST', body: cuerpo, keepalive: cuerpo.length < 60000 })
+  return fetch(URL_AVISOS, { method: 'POST', body: cuerpo, keepalive: cuerpo.length < 60000 })
     .then(r => r.ok).catch(() => false);
 }
 
