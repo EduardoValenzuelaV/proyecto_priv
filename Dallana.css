@@ -3,6 +3,14 @@
    Concepto: álbum de recuerdos impreso. Un acento (vino),
    dos familias (Fraunces + DM Sans) y Caveat como firma.
    Breakpoints: 600px y 900px.
+
+   GUÍA DE EDICIÓN:
+   - :root contiene los colores, fuentes y variables globales.
+   - Las secciones numeradas corresponden a los capítulos de Dallana.html.
+   - Los bloques con nombres como .an-, .sv- y .hw- son decoraciones
+     de Año Nuevo, San Valentín y Halloween.
+   - Los bloques .ale-* corresponden a Alejandro.
+   - Las reglas al final incluyen ajustes de celular y rendimiento.
    ============================================================ */
 
 :root{

@@ -119,3 +119,6 @@ _Keep bullets factual and small; link issues or PRs when useful._
 - 2026-12-15 (ronda 22, en main): temporada navideña hasta el 14 de enero y versión sin Navidad desde el 15 (probado con fechas simuladas 10/15-ene); estrella 3D nueva desde el 24; Alejandro sin dormir y preocupado de madrugada; fotos del álbum completas; novedades nuevas. CSS v14.1, JS v4.33, caché v4.57.
 - 2026-12-14 4:30 (ronda 23, en main, trabajo programado): temporadas Halloween, San Valentín y Año Nuevo + Navidad integrada; probado con ?fecha= en 390/820/1440 px sin errores ni desbordes; rendimiento: Halloween y San Valentín ≈ día normal (scroll 3,4–4,5 s de tareas, p95 33–50 ms, CPU×4). CSS v14.2, JS v4.34, caché v4.58.
 - 2026-12-14 (ronda 24, en main): 6 disfraces de temporada (calabaza, vampirito, ramo de tulipanes, lentes de corazón, fiesta de Año Nuevo, brindis) y más detalles por temporada (arañita, fantasmita espía, cartitas, globos, serpentinas, copas). CSS v14.3, JS v4.35, caché v4.59.
+- 2026-12-28: período de Año Nuevo ampliado del 29 de diciembre al 15 de enero.
+- 2026-12-28: creada una versión independiente y comentada de Año Nuevo (`ano-nuevo.html`, `ano-nuevo.css`, `ano-nuevo.js`) para edición directa en Visual Studio.
+- 2026-12-28: agregada `GUIA_EDICION_DALLANA.md` con el mapa completo del proyecto para editar HTML, CSS, JavaScript, assets, 3D y publicación.

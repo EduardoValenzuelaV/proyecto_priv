@@ -104,7 +104,7 @@ const CONTENIDO_LOCAL = {
    Para ver cualquier día: Dallana.html?de=prueba&fecha=2027-02-14
    ============================================================ */
 const TEMPORADAS = [
-  { id: 'anonuevo', nombre: 'Año Nuevo', desde: '12-31', hasta: '01-02', saludo: 'Feliz Año Nuevo', disfraces: ['ano-nuevo', 'fiesta-de-ano-nuevo', 'brindis'],
+  { id: 'anonuevo', nombre: 'Año Nuevo', desde: '12-29', hasta: '01-15', saludo: 'Feliz Año Nuevo', disfraces: ['ano-nuevo', 'fiesta-de-ano-nuevo', 'brindis'],
     frases: ['¡Mamá, brindemos! 🥂 Que este año venga con muchos abrazos, risas y paseos de la mano con papá.',
       '¡Feliz año nuevo, mamá! 🎆 Mi propósito es quererte todavía más (y comerme las 12 uvas sin atorarme).'] },
   { id: 'sanvalentin', nombre: 'San Valentín', desde: '02-08', hasta: '02-15', saludo: 'Feliz San Valentín', disfraces: ['san-valentin', 'ramo-de-tulipanes', 'lentes-de-corazon'],

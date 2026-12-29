@@ -1,0 +1,487 @@
+/*
+  ARCHIVO CSS - DISEÑO VISUAL DE AÑO NUEVO
+
+  Aquí se editan colores, tipografías, tamaños, posiciones, fondos,
+  bordes, sombras y animaciones.
+
+  Los comentarios separan cada parte del diseño para facilitar la edición.
+*/
+
+/* -------------------- VARIABLES EDITABLES -------------------- */
+:root {
+  /* Cambia estos colores para modificar todo el diseño. */
+  --crema: #fff8e9;
+  --crema-suave: #f8e5cf;
+  --rosa: #f5bec7;
+  --vino: #b52d4d;
+  --vino-oscuro: #432344;
+  --dorado: #d8a63c;
+  --dorado-claro: #fff1bd;
+  --azul: #87bee8;
+  --blanco: #fffdf7;
+  --texto: #372640;
+
+  /* Tipografías principales. */
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: Arial, Helvetica, sans-serif;
+}
+
+/* -------------------- BASE DE LA PÁGINA -------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--crema-suave), var(--rosa));
+  color: var(--texto);
+  font-family: var(--serif);
+}
+
+button {
+  font: inherit;
+}
+
+/* -------------------- PORTADA -------------------- */
+.portada {
+  position: relative;
+  min-height: 720px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 90px 24px 70px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,.72), transparent 25%),
+    radial-gradient(circle at 80% 25%, rgba(255,241,189,.65), transparent 22%),
+    linear-gradient(180deg, #cfe8f4, #f4d6cb 58%, #f1bfc7);
+}
+
+.portada-contenido {
+  position: relative;
+  z-index: 5;
+  width: min(720px, 100%);
+  padding: 58px 32px 42px;
+  text-align: center;
+  border: 1px solid rgba(67,35,68,.16);
+  border-radius: 28px;
+  background: rgba(255,248,233,.91);
+  box-shadow: 0 24px 70px rgba(67,35,68,.18);
+}
+
+.etiqueta,
+.numero {
+  margin: 0 0 10px;
+  color: var(--vino);
+  font: 700 12px/1.2 var(--sans);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  color: var(--vino-oscuro);
+  font-size: clamp(42px, 9vw, 78px);
+  line-height: .95;
+}
+
+h1 em {
+  color: var(--vino);
+  font-weight: 400;
+}
+
+.subtitulo {
+  width: min(520px, 100%);
+  margin: 22px auto 0;
+  font-size: clamp(18px, 3vw, 23px);
+  line-height: 1.45;
+}
+
+/* -------------------- BANDERÍN -------------------- */
+.banderin {
+  position: absolute;
+  z-index: 8;
+  top: 16px;
+  left: 50%;
+  display: flex;
+  gap: 4px;
+  transform: translateX(-50%);
+  padding-top: 8px;
+  border-top: 2px solid #6a5a3a;
+}
+
+.banderin i {
+  display: grid;
+  width: clamp(24px, 5vw, 34px);
+  height: clamp(34px, 7vw, 48px);
+  place-items: start center;
+  padding-top: 5px;
+  clip-path: polygon(0 0,100% 0,50% 100%);
+  color: var(--vino-oscuro);
+  background: linear-gradient(160deg, var(--blanco), var(--dorado));
+  font: 800 clamp(13px, 3vw, 18px)/1 var(--sans);
+  font-style: normal;
+}
+
+.banderin i:nth-child(3n + 2) {
+  color: var(--dorado-claro);
+  background: linear-gradient(160deg, #5b4a80, var(--vino-oscuro));
+}
+
+.banderin i:nth-child(3n) {
+  color: var(--vino);
+  background: linear-gradient(160deg, var(--blanco), #eadff2);
+}
+
+.banderin i.espacio {
+  width: 10px;
+  background: none;
+}
+
+/* -------------------- COPAS -------------------- */
+.copas {
+  position: relative;
+  width: 130px;
+  height: 84px;
+  margin: 24px auto 12px;
+}
+
+.copa {
+  position: absolute;
+  bottom: 8px;
+  width: 42px;
+  height: 50px;
+  border: 4px solid var(--dorado);
+  border-top-width: 7px;
+  border-radius: 4px 4px 18px 18px;
+  background: linear-gradient(180deg, #fff6c5, #e7b64b);
+}
+
+.copa::after {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 47px;
+  width: 6px;
+  height: 24px;
+  background: var(--dorado);
+}
+
+.copa-izquierda {
+  left: 8px;
+  transform: rotate(16deg);
+}
+
+.copa-derecha {
+  right: 8px;
+  transform: rotate(-16deg);
+}
+
+.chispa {
+  position: absolute;
+  top: -12px;
+  left: 52px;
+  color: var(--dorado);
+  font-size: 28px;
+  animation: brillar 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes brillar {
+  from { opacity: .45; transform: scale(.8) rotate(-8deg); }
+  to { opacity: 1; transform: scale(1.15) rotate(8deg); }
+}
+
+/* -------------------- SERPENTINAS -------------------- */
+.serpentina {
+  position: absolute;
+  z-index: 3;
+  top: 170px;
+  width: 190px;
+  height: 150px;
+  opacity: .9;
+  background:
+    radial-gradient(circle at 12px 12px, var(--dorado) 0 3px, transparent 4px),
+    repeating-radial-gradient(circle at 10px 10px,
+      transparent 0 12px,
+      var(--vino) 13px 16px,
+      transparent 17px 28px);
+  mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+}
+
+.serpentina-izquierda {
+  left: -35px;
+  transform: rotate(-12deg);
+}
+
+.serpentina-derecha {
+  right: -35px;
+  transform: scaleX(-1) rotate(-12deg);
+}
+
+/* -------------------- BOTÓN -------------------- */
+.boton-brindar {
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--vino);
+  color: var(--blanco);
+  cursor: pointer;
+  font: 700 15px/1 var(--sans);
+  box-shadow: 0 8px 22px rgba(181,45,77,.28);
+}
+
+.boton-brindar:hover {
+  background: #94203f;
+}
+
+.boton-brindar:focus-visible {
+  outline: 3px solid var(--dorado);
+  outline-offset: 4px;
+}
+
+/* -------------------- FUEGOS ARTIFICIALES -------------------- */
+.fuegos-fondo {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fuego {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  opacity: 0;
+  background:
+    radial-gradient(circle, var(--dorado-claro) 0 3px, transparent 4px),
+    repeating-conic-gradient(from 0deg,
+      var(--dorado) 0deg 2deg,
+      transparent 2deg 22deg);
+  animation: estallar 4.4s ease-out var(--retraso) infinite;
+}
+
+.fuego:nth-child(3n + 2) {
+  filter: hue-rotate(150deg);
+}
+
+.fuego:nth-child(3n) {
+  filter: hue-rotate(300deg);
+}
+
+@keyframes estallar {
+  0% { opacity: 0; transform: scale(.12); }
+  8% { opacity: 1; }
+  70% { opacity: .9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+
+/* -------------------- SECCIONES -------------------- */
+main {
+  position: relative;
+  z-index: 2;
+  padding: 34px 18px 80px;
+}
+
+.seccion {
+  width: min(760px, 100%);
+  margin: 28px auto;
+  padding: clamp(28px, 7vw, 58px);
+  border: 1px solid rgba(67,35,68,.12);
+  border-radius: 24px;
+  background: rgba(255,248,233,.94);
+  box-shadow: 0 18px 50px rgba(67,35,68,.12);
+}
+
+.seccion h2 {
+  margin: 0;
+  color: var(--vino-oscuro);
+  font-size: clamp(32px, 6vw, 52px);
+  line-height: 1.05;
+}
+
+.descripcion {
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+/* -------------------- CONTADOR Y UVAS -------------------- */
+.contador {
+  display: grid;
+  place-items: center;
+  width: 180px;
+  height: 180px;
+  margin: 34px auto;
+  border: 7px solid var(--dorado);
+  border-radius: 50%;
+  background: var(--vino-oscuro);
+  color: var(--blanco);
+  text-align: center;
+}
+
+.contador span {
+  display: block;
+  font: 700 74px/1 var(--sans);
+}
+
+.contador small {
+  display: block;
+  width: 120px;
+  font: 600 12px/1.35 var(--sans);
+}
+
+.uvas {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  max-width: 430px;
+  margin: 28px auto 0;
+}
+
+.uva {
+  width: 34px;
+  height: 34px;
+  margin: auto;
+  border: 3px solid #5a2a68;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d9b7ff, #71368a 65%, #432344);
+  box-shadow: 0 6px 12px rgba(67,35,68,.22);
+}
+
+/* -------------------- MENSAJE -------------------- */
+.seccion-mensaje {
+  background: linear-gradient(145deg, #5b4a80, var(--vino-oscuro));
+  color: var(--blanco);
+}
+
+.seccion-mensaje h2,
+.seccion-mensaje .numero {
+  color: var(--dorado-claro);
+}
+
+blockquote {
+  margin: 34px 0 20px;
+  font-size: clamp(25px, 5vw, 38px);
+  line-height: 1.35;
+}
+
+.firma {
+  margin: 0;
+  text-align: right;
+  font-style: italic;
+}
+
+/* -------------------- MALETA -------------------- */
+.seccion-viaje {
+  text-align: center;
+}
+
+.maleta {
+  position: relative;
+  width: 210px;
+  height: 150px;
+  margin: 42px auto 10px;
+}
+
+.maleta-cuerpo {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 0;
+  height: 112px;
+  border: 8px solid var(--vino-oscuro);
+  border-radius: 16px;
+  background:
+    linear-gradient(90deg, transparent 46%, rgba(255,255,255,.2) 47% 53%, transparent 54%),
+    linear-gradient(135deg, var(--vino), #8d2450);
+  box-shadow: 0 16px 28px rgba(67,35,68,.22);
+}
+
+.maleta-asas {
+  position: absolute;
+  z-index: 2;
+  left: 70px;
+  top: 8px;
+  width: 70px;
+  height: 48px;
+  border: 8px solid var(--vino-oscuro);
+  border-bottom: 0;
+  border-radius: 18px 18px 0 0;
+}
+
+.maleta-etiqueta {
+  position: absolute;
+  z-index: 3;
+  right: 32px;
+  bottom: 28px;
+  padding: 7px 9px;
+  border-radius: 4px;
+  background: var(--dorado-claro);
+  color: var(--vino-oscuro);
+  font: 700 11px/1 var(--sans);
+  transform: rotate(-5deg);
+}
+
+/* -------------------- CIERRE -------------------- */
+.cierre {
+  position: relative;
+  z-index: 2;
+  padding: 70px 24px;
+  text-align: center;
+  background: var(--vino-oscuro);
+  color: var(--blanco);
+}
+
+.cierre p {
+  max-width: 640px;
+  margin: 0 auto 18px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.cierre strong {
+  color: var(--dorado-claro);
+  font-size: clamp(38px, 8vw, 72px);
+}
+
+/* -------------------- CELULARES -------------------- */
+@media (max-width: 600px) {
+  .portada {
+    min-height: 660px;
+    padding: 82px 14px 52px;
+  }
+
+  .portada-contenido {
+    padding: 54px 18px 34px;
+  }
+
+  .serpentina {
+    width: 120px;
+  }
+
+  .uvas {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .seccion {
+    padding: 28px 20px;
+  }
+}
+
+/* -------------------- REDUCIR MOVIMIENTO -------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .fuego,
+  .chispa {
+    animation: none;
+  }
+}

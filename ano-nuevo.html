@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!--
+  ARCHIVO HTML - ESTRUCTURA DEL DISEÑO DE AÑO NUEVO
+
+  Aquí se editan:
+  - Los textos visibles: títulos, mensajes, nombres y botones.
+  - Las secciones: portada, actividades, mensajes y cierre.
+  - Los elementos que JavaScript va a crear, como fuegos y serpentinas.
+
+  Para cambiar colores, tamaños, posiciones y animaciones, edita ano-nuevo.css.
+  Para cambiar fechas, textos dinámicos y efectos, edita ano-nuevo.js.
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8e5cf">
+
+  <!-- Título que aparece en la pestaña del navegador. -->
+  <title>Año Nuevo - Diseño editable</title>
+
+  <!-- Archivo de estilos. Cambia este nombre si renombraste ano-nuevo.css. -->
+  <link rel="stylesheet" href="ano-nuevo.css">
+</head>
+
+<!--
+  La clase "ano-nuevo" activa el diseño en CSS.
+  Puedes quitarla para probar el diseño normal del sitio.
+-->
+<body class="ano-nuevo">
+
+  <!--
+    Este contenedor recibe los fuegos artificiales creados por ano-nuevo.js.
+    aria-hidden evita que lectores de pantalla intenten leer decoraciones.
+  -->
+  <div id="fuegos-fondo" class="fuegos-fondo" aria-hidden="true"></div>
+
+  <!-- PORTADA PRINCIPAL -->
+  <header class="portada">
+    <!-- Banderín dinámico: JavaScript escribe las letras de FELIZ 2027 aquí. -->
+    <div id="banderin" class="banderin" aria-label="Feliz Año Nuevo"></div>
+
+    <!-- Decoración de serpentinas. -->
+    <div class="serpentina serpentina-izquierda" aria-hidden="true"></div>
+    <div class="serpentina serpentina-derecha" aria-hidden="true"></div>
+
+    <div class="portada-contenido">
+      <p class="etiqueta">29 diciembre · 15 enero</p>
+      <h1 id="titulo-anio">Feliz Año Nuevo,<br><em>mi amor</em></h1>
+      <p class="subtitulo">Un año más para quererte, abrazarte y viajar contigo.</p>
+
+      <!-- Copas que brindan: el diseño está en ano-nuevo.css. -->
+      <div class="copas" aria-hidden="true">
+        <span class="copa copa-izquierda"></span>
+        <span class="copa copa-derecha"></span>
+        <span class="chispa">✦</span>
+      </div>
+
+      <!-- Botón editable: JavaScript agrega un efecto al tocarlo. -->
+      <button id="boton-brindar" class="boton-brindar" type="button">
+        Brindemos juntos 🥂
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECCIÓN 1: ACTIVIDAD PRINCIPAL -->
+    <section class="seccion seccion-actividad">
+      <p class="numero">01 · La travesura</p>
+      <h2>Cuenta regresiva y 12 uvas</h2>
+      <p class="descripcion">
+        Alejandro cuenta los últimos segundos del año, celebra el comienzo
+        nuevo y se come una uva por cada mes juntos.
+      </p>
+
+      <!-- Contador visual editable. JavaScript puede cambiar este número. -->
+      <div class="contador" aria-label="Cuenta regresiva">
+        <span id="contador-numero">3</span>
+        <small id="contador-texto">segundos para celebrar</small>
+      </div>
+
+      <!-- Las 12 uvas se crean con JavaScript. -->
+      <div id="uvas" class="uvas" aria-label="Doce uvas de Año Nuevo"></div>
+    </section>
+
+    <!-- SECCIÓN 2: MENSAJE ESPECIAL -->
+    <section class="seccion seccion-mensaje">
+      <p class="numero">02 · Para ti</p>
+      <h2>Mi propósito para este año</h2>
+      <blockquote>
+        “Quiero seguir cuidándote, haciéndote reír y eligiéndote todos los días.”
+      </blockquote>
+      <p class="firma">— Eduardo, con todo mi amor</p>
+    </section>
+
+    <!-- SECCIÓN 3: ACTIVIDAD DE VIAJE -->
+    <section class="seccion seccion-viaje">
+      <p class="numero">03 · Nuevo viaje</p>
+      <h2>Una maleta para todo el año</h2>
+      <p class="descripcion">
+        El último detalle de la travesura: una maleta para viajar juntos,
+        visitar nuevos lugares y guardar nuevos recuerdos.
+      </p>
+
+      <!-- Maleta dibujada solo con HTML y CSS. -->
+      <div class="maleta" aria-hidden="true">
+        <span class="maleta-asas"></span>
+        <span class="maleta-cuerpo"></span>
+        <span class="maleta-etiqueta">JUNTOS</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- CIERRE -->
+  <footer class="cierre">
+    <p>Que este año venga con muchos abrazos, risas y paseos de la mano.</p>
+    <strong id="anio-cierre">Feliz 2027</strong>
+  </footer>
+
+  <!--
+    Archivo JavaScript.
+    Debe cargarse al final para que HTML exista antes de que JavaScript lo use.
+  -->
+  <script src="ano-nuevo.js"></script>
+</body>
+</html>
