@@ -1,0 +1,65 @@
+/* PROPUESTA AÑO NUEVO «Medianoche dorada»: solo apariencia. Para quitarla, borra su <link> en Dallana.html */
+body.anonuevo{--noche:#14163f;--violeta:#3b2a6e;--champan:#f6d98a;--rosa-fiesta:#ff8fb1;
+  --tono-1:#fffaf0;--tono-2:#f6f1ff;--tono-3:#fff5f7;--tono-4:#f1f4ff}
+
+/* ---- Carta de afuera: cielo de medianoche con confeti dorado ---- */
+body.anonuevo .envelope,body.anonuevo .envelope.manana,body.anonuevo .envelope.noche{
+  --mantel:var(--violeta);--fondo-mantel:var(--noche);
+  background:
+    radial-gradient(circle,#ffe9a8 1.4px,transparent 2px) 0 0/63px 71px,
+    radial-gradient(circle,#ff8fb1 1.6px,transparent 2.2px) 29px 37px/97px 89px,
+    radial-gradient(circle,#9fe6ff 1.2px,transparent 1.8px) 11px 53px/113px 103px,
+    radial-gradient(120% 70% at 50% 108%,rgba(255,170,110,.55),transparent 60%),
+    linear-gradient(180deg,#0d0f30 0%,#1f1c55 45%,#4a2f7a 100%)!important}
+body.anonuevo .envelope::before{opacity:0}
+body.anonuevo .envelope .welcome-resalte{color:var(--champan)!important;text-shadow:0 0 18px rgba(246,217,138,.55)!important}
+body.anonuevo .sobre-fondo,body.anonuevo .sobre-bolsillo,body.anonuevo .sobre-solapa{filter:sepia(.15) saturate(1.2) brightness(1.04)}
+body.anonuevo .env{filter:drop-shadow(0 0 22px rgba(246,217,138,.45))}
+body.anonuevo .sello-mitad{background:radial-gradient(circle at 35% 30%,#fff1b8,#d9a640 55%,#8f6218)!important;color:#4a2f0a!important}
+/* la guirnalda, el arbolito y las esferas navideñas pasan a dorado */
+body.anonuevo .envelope :is(.nav-guirnalda,.nav-esferas,.nav-arbolito){filter:sepia(1) saturate(2.4) brightness(1.08)}
+
+/* ---- Página principal ---- */
+body.anonuevo,body.anonuevo.navidad{background:#14163f}
+body.anonuevo.navidad::before{background:linear-gradient(180deg,#0d0f30,#2a2262 55%,#6b4a8c)}
+body.anonuevo main>header,body.anonuevo.navidad main>section:not(.letter-feature),body.anonuevo.navidad main>header{
+  background:
+    radial-gradient(circle,rgba(217,166,64,.30) 1.5px,transparent 2.2px) 0 0/46px 52px,
+    radial-gradient(circle,rgba(255,143,177,.26) 1.5px,transparent 2.2px) 23px 29px/71px 67px,
+    linear-gradient(165deg,#fffdf8,var(--tinte,#fbf4ff));
+  border:2px solid #e8c468;
+  box-shadow:0 0 0 5px rgba(246,217,138,.18),0 18px 44px -18px rgba(0,0,0,.6)}
+body.anonuevo main h1 .cover-nombre-texto{background:linear-gradient(100deg,#c9343f,#b0468f 50%,#5a3fa8);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.anonuevo .cover-subrayado path{stroke:#d9a640}
+/* contador: reloj de medianoche en vez de la corona */
+body.anonuevo .corona-contador .corona-dias{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;width:200px;height:200px;border-radius:50%;
+  background:
+    radial-gradient(circle,#1c1b4d 0 64%,transparent 65%),
+    repeating-conic-gradient(from -1deg,#fff1b8 0 2deg,transparent 2deg 30deg),
+    linear-gradient(135deg,#b07d24,#f3d27a 35%,#fff1b8 50%,#a87420)!important;
+  box-shadow:0 0 26px rgba(246,217,138,.6);color:#fff1c4}
+body.anonuevo .corona-contador .corona-dias :is(b,small){color:#fff1c4}
+body.anonuevo.navidad .cover-navidad{background:linear-gradient(120deg,#2a2262,#4a2f7a);border:1px solid #e8c468}
+body.anonuevo .atajos{border-color:#e8c468}
+
+/* ---- Cielo de la página (también el 15 de enero, cuando ya no hay Navidad) ---- */
+body.anonuevo::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(circle,#ffe9a8 1.2px,transparent 2px) 0 0/83px 97px,
+    radial-gradient(circle,#ff8fb1 1.3px,transparent 2px) 37px 51px/131px 113px,
+    linear-gradient(180deg,#0d0f30,#2a2262 55%,#6b4a8c)!important}
+/* títulos con una cinta dorada y rosa */
+body.anonuevo main>section:not(.letter-feature) h2{color:#2a2262;padding-bottom:12px;
+  background:linear-gradient(90deg,#d9a640,#ff8fb1,#8d6fd6) bottom center/72px 4px no-repeat}
+/* barra de atajos de medianoche */
+body.anonuevo .atajos{background:rgba(20,22,63,.94);border:1px solid #e8c468;box-shadow:0 8px 24px -10px #000}
+body.anonuevo .atajos :is(a,button){background:#fffaf0;color:#2a2262;border-color:#e8c468}
+/* destello que cruza el nombre y halo que late en el sello */
+@media (prefers-reduced-motion:no-preference){
+  body.anonuevo main h1 .cover-nombre-texto{background-image:linear-gradient(100deg,#c9343f 20%,#b0468f 40%,#e8b64c 50%,#5a3fa8 62%);background-size:250% 100%;animation:an-brillo 6s linear infinite}
+  body.anonuevo .sello-mitad{animation:an-halo 2.4s ease-in-out infinite alternate}
+}
+@keyframes an-brillo{from{background-position:100% 0}to{background-position:-150% 0}}
+@keyframes an-halo{to{filter:brightness(1.18) drop-shadow(0 0 7px #ffe9a8)}}
+/* texto claro de la portada, con o sin Navidad */
+body.anonuevo .envelope .welcome-label,body.anonuevo .envelope .welcome-copy,body.anonuevo .envelope .portada-pista{color:#fff8ea!important;text-shadow:0 2px 6px rgba(0,0,0,.55)!important}
